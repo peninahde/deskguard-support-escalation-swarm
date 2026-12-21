@@ -4,6 +4,7 @@ from collections.abc import Awaitable, Callable
 
 from deskguard.comparison.common import ComparisonRow
 from deskguard.logging_setup import redact
+from deskguard.style import paint
 
 Runner = Callable[[str], Awaitable[ComparisonRow]]
 COLUMNS = ("Input", "Framework", "Success", "Model calls", "Time (s)", "Tokens")
@@ -31,10 +32,19 @@ def _cells(row: ComparisonRow) -> tuple[str, ...]:
     return (row.scenario, row.framework, success, str(row.model_calls), f"{row.seconds:.1f}", f"{row.total_tokens:,}")
 
 
-def format_table(rows: list[ComparisonRow]) -> str:
+def format_table(rows: list[ComparisonRow], color: bool = False) -> str:
+    """Aligned columns; on a terminal the header is bold and each success is green or red (padding is done before colouring)."""
     lines = [COLUMNS, *(_cells(row) for row in rows)]
     widths = [max(len(line[column]) for line in lines) for column in range(len(COLUMNS))]
-    return "\n".join("  ".join(cell.ljust(width) for cell, width in zip(line, widths)).rstrip() for line in lines)
+    shown = []
+    for number, line in enumerate(lines):
+        cells = [cell.ljust(width) for cell, width in zip(line, widths)]
+        if color and number == 0:
+            cells = [paint(cell, "bold", enabled=True) for cell in cells]
+        elif color:
+            cells[2] = paint(cells[2], "bright_green" if rows[number - 1].success else "bright_red", enabled=True)
+        shown.append("  ".join(cells).rstrip())
+    return "\n".join(shown)
 
 
 def format_markdown(rows: list[ComparisonRow]) -> str:

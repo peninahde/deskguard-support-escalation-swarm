@@ -15,9 +15,11 @@ from deskguard.datadog_logs import DatadogLogHandler
 from deskguard.datadog_metrics import DatadogMetrics
 from deskguard.datadog_setup import DatadogSetup, DatadogSetupError
 from deskguard.logging_setup import configure_logging
-from deskguard.report import BANNER, LAUNCH_COMMANDS, exit_code, format_concurrency, format_summary
+from deskguard.report import (BANNER, LAUNCH_COMMANDS, banner, exit_code, format_concurrency, format_summary, progress_line,
+                              starting_line, team_roster, welcome)
 from deskguard.runner import ROOT, RunConfig, run_swarm, write_run_record
 from deskguard.settings import DEFAULT_MAX_CALLS, Settings
+from deskguard.style import color_enabled, paint
 from deskguard.tracing import make_tracer_factory
 
 DEFAULT_TASK = "Handle today's support tickets and tell me if there is an outage"
@@ -31,7 +33,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="deskguard", description=BANNER + "\nGive DeskGuard a task and a set of tickets; six agents handle them together.",
         epilog=LAUNCH_COMMANDS, formatter_class=argparse.RawDescriptionHelpFormatter)
-    commands = parser.add_subparsers(dest="command", required=True)
+    commands = parser.add_subparsers(dest="command")  # with no command, the welcome page is shown
     run = commands.add_parser("run", help="run one task, or two at the same time", description=BANNER, epilog=LAUNCH_COMMANDS,
                               formatter_class=argparse.RawDescriptionHelpFormatter)
     run.add_argument("--scenario", action="append", help="scenario to handle (repeat it, with a matching --task, to run two at once)")
@@ -78,31 +80,36 @@ def _configs(arguments, scenarios: list[str]) -> list[RunConfig]:
 
 
 def _show_progress(run_id: str, agent: str, seconds: float) -> None:
-    print(f"  [{run_id}] {agent} finished ({seconds:.1f}s)", flush=True)
+    print(progress_line(run_id, agent, seconds, color_enabled()), flush=True)
 
 
 async def _run_all(configs, settings: Settings, transport_for, tracer_factory=None, metrics=None):
     for config in configs:
         config.model = settings.model
-    print(BANNER)
+    color = color_enabled()
+    print(banner(color))
+    print(team_roster(color) + "\n")
     jobs = []
     for config in configs:
         transport = transport_for(config.scenario) if transport_for else None
-        print(f"Starting: {config.scenario}  | task: {config.task}  | call limit {config.max_calls}", flush=True)
+        print(starting_line(config.scenario, config.task, config.max_calls, color), flush=True)
         jobs.append(run_swarm(config, settings.openrouter_api_key, transport=transport, progress=_show_progress,
                               tracer_factory=tracer_factory, metrics=metrics))
     results = await asyncio.gather(*jobs)
     for result in results:
         write_run_record(result)
-        print(format_summary(result))
+        print(format_summary(result, color))
     if len(results) > 1:
-        print(format_concurrency(results))
+        print(format_concurrency(results, color))
     return results
 
 
 def main(argv: list[str] | None = None, *, transport_for=None, input_function=input, comparison_runners=None) -> int:
     arguments = build_parser().parse_args(argv)
     scenarios = list_scenarios()
+    if arguments.command is None:
+        print(welcome(scenarios, color_enabled()))
+        return 0
     if arguments.command == "scenarios":
         print("\n".join(scenarios))
         return 0
@@ -137,21 +144,25 @@ def _compare(arguments, scenarios: list[str], settings: Settings, runners_for=No
                    simulate_tool_failure=arguments.simulate_tool_failure,
                    tracer_factory=None if runners_for or arguments.no_trace else _tracer_factory(settings, arguments, None))
 
+    color = color_enabled()
+
     def announced(framework, run):
         async def run_and_say(scenario):
-            print(f"  running {framework} on {scenario} ...", flush=True)
+            print(f"  {paint('...', 'dim', enabled=color)} {framework.ljust(10)}{scenario}", flush=True)
             row = await run(scenario)
-            print(f"  {framework} on {scenario}: {'success' if row.success else 'no success (' + row.status + ')'}, "
-                  f"{row.model_calls} calls, {row.seconds:.1f}s  [run {row.run_id}]", flush=True)
+            mark = paint("✓", "bright_green", enabled=color) if row.success else paint("✗", "bright_red", enabled=color)
+            outcome = "success" if row.success else f"no success ({row.status})"
+            print(f"  {mark} {framework.ljust(10)}{scenario.ljust(18)}{outcome.ljust(22)}{row.model_calls:>3} calls {row.seconds:>6.1f}s   "
+                  f"{paint('run ' + row.run_id, 'dim', enabled=color)}", flush=True)
             if row.trace_url:
-                print(f"      trace: {row.trace_url}", flush=True)
+                print(paint(f"      trace: {row.trace_url}", "dim", enabled=color), flush=True)
             return row
         return run_and_say
 
-    print(BANNER)
-    print(f"Comparing {' and '.join(frameworks)} on {len(inputs)} input(s), one run at a time, each with its own {arguments.max_calls}-call allowance.")
+    print(banner(color))
+    print(f"Comparing {' and '.join(frameworks)} on {len(inputs)} input(s), one run at a time, each with its own {arguments.max_calls}-call allowance.\n")
     rows = asyncio.run(run_comparison(inputs, {name: announced(name, run) for name, run in runners.items()}))
-    print("\n" + format_table(rows))
+    print("\n" + format_table(rows, color))
     output = Path(arguments.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(format_markdown(rows) + "\n", encoding="utf-8")
@@ -214,17 +225,19 @@ def _tracer_factory(settings: Settings, arguments, transport_for):
 
 
 def _interactive(arguments, scenarios, settings, transport_for, input_function) -> int:
-    print(BANNER)
-    print("Available scenarios: " + ", ".join(scenarios) + "\nType a scenario name, then a task. Press Enter on an empty scenario or type 'quit' to leave.")
+    color = color_enabled()
+    print(welcome(scenarios, color))
+    print("Available scenarios: " + ", ".join(scenarios))
+    print(paint("Type a scenario name, then a task. Press Enter on an empty scenario or type 'quit' to leave.", "dim", enabled=color))
     code = 0
     while True:
-        scenario = input_function("\nScenario> ").strip()
+        scenario = input_function("\n" + paint("Scenario> ", "bold", "cyan", enabled=color)).strip()
         if scenario in ("", "quit", "exit"):
             return code
         if scenario not in scenarios:
-            print(f"Unknown scenario {scenario!r}. Choose from: {', '.join(scenarios)}")
+            print(paint(f"Unknown scenario {scenario!r}. Choose from: {', '.join(scenarios)}", "yellow", enabled=color))
             continue
-        task = input_function("Task> ").strip() or DEFAULT_TASK
+        task = input_function(paint("Task> ", "bold", "cyan", enabled=color)).strip() or DEFAULT_TASK
         results = asyncio.run(_run_all([RunConfig(scenario, task, max_calls=arguments.max_calls)], settings, transport_for,
                                        _tracer_factory(settings, arguments, transport_for), _metrics(settings, arguments, transport_for)))
         code = max(code, exit_code(results[0]))
