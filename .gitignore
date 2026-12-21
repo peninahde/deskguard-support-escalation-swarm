@@ -1,0 +1,15 @@
+# Secrets: never commit these
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Application logs (JSON lines written at run time)
+logs/
+
+# macOS
+.DS_Store
