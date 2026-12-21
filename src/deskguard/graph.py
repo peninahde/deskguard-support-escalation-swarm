@@ -44,6 +44,7 @@ class SwarmState(TypedDict, total=False):
     revision_count: int
     # appended to by several agents
     handoffs: Annotated[list[dict], operator.add]   # {"from_agent", "to_agent", "discovered", "info"}
+    revision_trail: Annotated[list[dict], operator.add]  # per rewritten draft: {"round", "ticket_id", "feedback", "before", "after"}
     timeline: Annotated[list[dict], operator.add]   # {"agent", "start", "end"} per node execution
 
 

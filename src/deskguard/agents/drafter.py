@@ -12,6 +12,7 @@ Test hook: with inject_flaw=True the first draft round deliberately gets one fla
 Critic's catch-and-revise behaviour can be demonstrated."""
 
 import json
+import logging
 
 from pydantic import BaseModel, Field
 
@@ -64,6 +65,9 @@ def _rules_text(rules: list[Rule]) -> str:
     return "\n".join(f"- {rule.title}" for rule in rules)
 
 
+logger = logging.getLogger("deskguard.drafter")
+
+
 def make_drafter(model_client: ModelClient, rules: list[Rule], batch_size: int = BATCH_SIZE, inject_flaw: bool = False):
     async def drafter(state: dict) -> dict:
         tickets = {ticket["id"]: ticket for ticket in state["tickets"]}
@@ -106,6 +110,11 @@ def make_drafter(model_client: ModelClient, rules: list[Rule], batch_size: int =
                                                  "text": "The Drafter produced no text for this ticket; a person should write the reply"}
 
         update: dict = {"drafts": drafts, "revision_count": revision_round}
+        trail = [{"round": revision_round, "ticket_id": i, "feedback": feedback[i], "before": previous[i]["text"], "after": drafts[i]["text"]}
+                 for i in to_write if i in feedback and i in previous]
+        if trail:  # what the Critic asked for and what the Drafter changed, so a revision can be shown afterwards
+            update["revision_trail"] = trail
+            logger.info("draft revised after critic feedback: %d ticket(s) rewritten", len(trail), extra={"agent": AGENT, "status": "revised"})
         if inject_flaw and revision_round == 1:
             victim = next((i for i in to_write if drafts[i]["kind"] == "reply" and drafts[i]["basis"].startswith("kb:")), None)
             if victim:

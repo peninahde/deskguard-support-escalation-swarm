@@ -101,7 +101,8 @@ def _summary(state: dict) -> dict:
             "causal_deploy_id": incident.get("causal_deploy_id") if incident else None,
             "explanation": incident.get("explanation") if incident else None,
             "revisions": max(state.get("revision_count", 1) - 1, 0), "injected_flaw": state.get("injected_flaw"),
-            "critic_approved": (state.get("critic_verdict") or {}).get("approved")}
+            "critic_approved": (state.get("critic_verdict") or {}).get("approved"),
+            "revision_trail": state.get("revision_trail", [])}
 
 
 def _now() -> str:
