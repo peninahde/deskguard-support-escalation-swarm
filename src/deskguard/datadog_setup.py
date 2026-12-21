@@ -58,12 +58,12 @@ class DatadogSetup:
     def export(self, folder: Path | None = None) -> list[Path]:
         """Save the live dashboard and monitor as JSON, without personal fields."""
         folder = folder or self._directory / "exported"
-        folder.mkdir(parents=True, exist_ok=True)
         written = []
         dashboard_id = self.find_dashboard(self._load("dashboard")["title"])
         monitor_id = self.find_monitor(self._load("monitor")["name"])
         if not dashboard_id or not monitor_id:
             raise DatadogSetupError("Nothing to export yet: run the setup first so the dashboard and monitor exist")
+        folder.mkdir(parents=True, exist_ok=True)  # only once there is something to write
         for name, live in (("dashboard", self._call("GET", f"/api/v1/dashboard/{dashboard_id}")),
                            ("monitor", self._call("GET", f"/api/v1/monitor/{monitor_id}"))):
             clean = {key: value for key, value in live.items() if key not in PERSONAL_FIELDS}
