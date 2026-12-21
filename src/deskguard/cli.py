@@ -1,0 +1,114 @@
+"""The DeskGuard command line."""
+
+import argparse
+import asyncio
+import sys
+from pathlib import Path
+
+from deskguard.logging_setup import configure_logging
+from deskguard.report import BANNER, LAUNCH_COMMANDS, exit_code, format_concurrency, format_summary
+from deskguard.runner import ROOT, RunConfig, run_swarm, write_run_record
+from deskguard.settings import DEFAULT_MAX_CALLS, Settings
+
+DEFAULT_TASK = "Handle today's support tickets and tell me if there is an outage"
+
+
+def list_scenarios() -> list[str]:
+    return sorted(path.name for path in (ROOT / "data" / "scenarios").iterdir() if (path / "tickets.json").is_file())
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="deskguard", description=BANNER + "\nGive DeskGuard a task and a set of tickets; six agents handle them together.",
+        epilog=LAUNCH_COMMANDS, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True)
+    run = commands.add_parser("run", help="run one task, or two at the same time", description=BANNER, epilog=LAUNCH_COMMANDS,
+                              formatter_class=argparse.RawDescriptionHelpFormatter)
+    run.add_argument("--scenario", action="append", help="scenario to handle (repeat it, with a matching --task, to run two at once)")
+    run.add_argument("--task", action="append", help="what you want done, in your own words")
+    run.add_argument("--max-calls", type=int, default=DEFAULT_MAX_CALLS, help=f"limit on model calls for each run (default {DEFAULT_MAX_CALLS})")
+    run.add_argument("--simulate-tool-failure", action="store_true", help="make the log tool fail, to test failure handling")
+    run.add_argument("--inject-flawed-draft", action="store_true", help="labelled test: one first draft is made flawed on purpose")
+    run.add_argument("--model", help="override the model (default from DESKGUARD_MODEL or the built-in default)")
+    interactive = commands.add_parser("interactive", help="type tasks one after another", description=BANNER, epilog=LAUNCH_COMMANDS,
+                                      formatter_class=argparse.RawDescriptionHelpFormatter)
+    interactive.add_argument("--max-calls", type=int, default=DEFAULT_MAX_CALLS)
+    commands.add_parser("scenarios", help="list the available scenarios")
+    return parser
+
+
+def _configs(arguments, scenarios: list[str]) -> list[RunConfig]:
+    chosen = arguments.scenario or []
+    tasks = arguments.task or []
+    if not chosen:
+        raise SystemExit("Please give --scenario (one of: " + ", ".join(scenarios) + ")")
+    if len(tasks) not in (0, 1, len(chosen)) or len(chosen) > 2:
+        raise SystemExit("Give one --task per --scenario, and at most two runs at a time")
+    unknown = [name for name in chosen if name not in scenarios]
+    if unknown:
+        raise SystemExit(f"Unknown scenario {unknown[0]!r}. Choose from: {', '.join(scenarios)}")
+    tasks = (tasks * len(chosen)) if len(tasks) <= 1 else tasks
+    tasks = tasks or [DEFAULT_TASK] * len(chosen)
+    return [RunConfig(scenario=name, task=task, max_calls=arguments.max_calls, simulate_tool_failure=arguments.simulate_tool_failure,
+                      inject_flawed_draft=arguments.inject_flawed_draft) for name, task in zip(chosen, tasks)]
+
+
+def _show_progress(run_id: str, agent: str, seconds: float) -> None:
+    print(f"  [{run_id}] {agent} finished ({seconds:.1f}s)", flush=True)
+
+
+async def _run_all(configs, settings: Settings, transport_for):
+    for config in configs:
+        config.model = settings.model
+    print(BANNER)
+    jobs = []
+    for config in configs:
+        transport = transport_for(config.scenario) if transport_for else None
+        print(f"Starting: {config.scenario}  | task: {config.task}  | call limit {config.max_calls}", flush=True)
+        jobs.append(run_swarm(config, settings.openrouter_api_key, transport=transport, progress=_show_progress))
+    results = await asyncio.gather(*jobs)
+    for result in results:
+        write_run_record(result)
+        print(format_summary(result))
+    if len(results) > 1:
+        print(format_concurrency(results))
+    return results
+
+
+def main(argv: list[str] | None = None, *, transport_for=None, input_function=input) -> int:
+    arguments = build_parser().parse_args(argv)
+    scenarios = list_scenarios()
+    if arguments.command == "scenarios":
+        print("\n".join(scenarios))
+        return 0
+    settings = Settings.load()
+    if getattr(arguments, "model", None):
+        settings = Settings(**{**settings.__dict__, "model": arguments.model})
+    if not settings.openrouter_api_key and not transport_for:
+        print("OPENROUTER_API_KEY is not set. Put it in the .env file (see .env.example) or the environment.", file=sys.stderr)
+        return 2
+    configure_logging(log_dir=Path("logs"))
+    if arguments.command == "run":
+        results = asyncio.run(_run_all(_configs(arguments, scenarios), settings, transport_for))
+        return max(exit_code(result) for result in results)
+    return _interactive(arguments, scenarios, settings, transport_for, input_function)
+
+
+def _interactive(arguments, scenarios, settings, transport_for, input_function) -> int:
+    print(BANNER)
+    print("Available scenarios: " + ", ".join(scenarios) + "\nType a scenario name, then a task. Press Enter on an empty scenario or type 'quit' to leave.")
+    code = 0
+    while True:
+        scenario = input_function("\nScenario> ").strip()
+        if scenario in ("", "quit", "exit"):
+            return code
+        if scenario not in scenarios:
+            print(f"Unknown scenario {scenario!r}. Choose from: {', '.join(scenarios)}")
+            continue
+        task = input_function("Task> ").strip() or DEFAULT_TASK
+        results = asyncio.run(_run_all([RunConfig(scenario, task, max_calls=arguments.max_calls)], settings, transport_for))
+        code = max(code, exit_code(results[0]))
+
+
+def cli() -> None:
+    sys.exit(main())
