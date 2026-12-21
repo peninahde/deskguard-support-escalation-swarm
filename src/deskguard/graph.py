@@ -1,0 +1,89 @@
+"""The DeskGuard swarm as a LangGraph graph: the wiring only. The agents are passed in, so the wiring is testable without a model.
+
+    triage ─┬─> knowledge_responder ───────────────────────┐
+            └─> pattern_detector ─(cluster confirmed?)─┐    ├─> drafter ─> critic ─(approved or out of revisions)─> END
+                                   yes: incident_analyst ┴─> findings_ready ┘          └─(needs revision)─> drafter
+                                   no: ───────────────────────^
+
+Course method reused: LangGraph worker/evaluator loop with conditional edges, as in the course's sidekick (here the
+Critic evaluates the Drafter's replies and sends them back for revision, bounded by max_revisions)."""
+
+import operator
+import time
+from datetime import datetime, timezone
+from typing import Annotated, Any, Awaitable, Callable, TypedDict
+
+from langgraph.graph import END, START, StateGraph
+
+AGENT_NAMES = ("triage", "knowledge_responder", "pattern_detector", "incident_analyst", "drafter", "critic")
+AgentFunction = Callable[[dict], Awaitable[dict]]
+
+
+class SwarmState(TypedDict, total=False):
+    """Shared run state. Parallel agents write different keys; lists that several agents append to merge by concatenation."""
+    run_id: str
+    task: str                                   # the user's task text, passed to the agents as context
+    tickets: list[dict]
+    logs_scenario: str                          # which scenario the log tool should search
+    max_revisions: int
+    # written by one agent each
+    triage: dict                                # ticket id -> decision
+    kb_notes: dict                              # ticket id -> knowledge coverage and answer notes
+    confirmed_clusters: list[dict]              # clusters the Pattern Detector confirmed or merged
+    incident: dict | None                       # the Incident Analyst's finding
+    drafts: dict                                # ticket id -> latest draft (reply or escalation)
+    critic_verdict: dict                        # {"approved": bool, "feedback": str}
+    revision_count: int
+    # appended to by several agents
+    handoffs: Annotated[list[dict], operator.add]   # {"from_agent", "to_agent", "discovered", "info"}
+    timeline: Annotated[list[dict], operator.add]   # {"agent", "start", "end"} per node execution
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+
+def _timed(name: str, agent: AgentFunction) -> AgentFunction:
+    """Run an agent and record when it started and ended, so concurrency can be shown from the run itself."""
+    async def run(state: dict) -> dict:
+        start, began = _now(), time.monotonic()
+        update = await agent(state)
+        entry = {"agent": name, "start": start, "end": _now(), "seconds": round(time.monotonic() - began, 3)}
+        return {**update, "timeline": [entry]}
+    return run
+
+
+async def _findings_ready(state: dict) -> dict:
+    return {}  # a meeting point: the pattern branch ends here whether or not an incident was found
+
+
+def route_after_pattern(state: dict) -> str:
+    return "incident_analyst" if state.get("confirmed_clusters") else "findings_ready"
+
+
+def route_after_critic(state: dict) -> str:
+    if state.get("critic_verdict", {}).get("approved"):
+        return END
+    return "drafter" if state.get("revision_count", 0) <= state.get("max_revisions", 2) else END
+
+
+def build_graph(agents: dict[str, AgentFunction]):
+    """Compile the swarm. `agents` maps each name in AGENT_NAMES to an async function taking the state and returning updates."""
+    missing = [name for name in AGENT_NAMES if name not in agents]
+    if missing:
+        raise ValueError(f"Missing agents: {', '.join(missing)}")
+
+    graph = StateGraph(SwarmState)
+    for name in AGENT_NAMES:
+        graph.add_node(name, _timed(name, agents[name]))
+    graph.add_node("findings_ready", _findings_ready)
+
+    graph.add_edge(START, "triage")
+    graph.add_edge("triage", "knowledge_responder")      # these two run at the same time
+    graph.add_edge("triage", "pattern_detector")
+    graph.add_conditional_edges("pattern_detector", route_after_pattern, ["incident_analyst", "findings_ready"])
+    graph.add_edge("incident_analyst", "findings_ready")
+    graph.add_edge(["knowledge_responder", "findings_ready"], "drafter")   # the join: waits for both branches
+    graph.add_edge("drafter", "critic")
+    graph.add_conditional_edges("critic", route_after_critic, ["drafter", END])
+    return graph.compile()
