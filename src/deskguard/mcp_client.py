@@ -28,6 +28,14 @@ class ToolCallRecord:
     duration_ms: int = 0
 
 
+def preview(result: Any) -> str | None:
+    """A short text view of a tool's answer for the run record and the trace; the full data stays in the app's memory."""
+    if result is None:
+        return None
+    text = json.dumps(result, ensure_ascii=False, default=str)
+    return text if len(text) <= RESULT_PREVIEW_CHARS else text[:RESULT_PREVIEW_CHARS] + "…"
+
+
 def _plain_result(outcome) -> Any:
     """The tool's answer as plain JSON data, whichever way the server packaged it."""
     structured = outcome.structured_content
@@ -78,7 +86,7 @@ class LogToolClient:
                 if outcome.is_error:
                     raise ToolFailed(" ".join(getattr(part, "text", "") for part in outcome.content) or "the tool reported an error")
                 record.ok, record.result = True, _plain_result(outcome)
-                span.done(output={"ok": True})  # the result itself stays out of the trace
+                span.done(output={"ok": True, "result_preview": preview(record.result)})  # only a short preview goes into the trace
                 return record.result
         except Exception as problem:
             record.error = str(problem) or type(problem).__name__

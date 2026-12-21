@@ -24,7 +24,7 @@ from deskguard.graph import build_graph
 from deskguard.incident_score import IncidentFinding, score_incident
 from deskguard.kb_search import KbIndex, load_articles
 from deskguard.logging_setup import new_run_id, redact, set_run_id
-from deskguard.mcp_client import LogToolClient
+from deskguard.mcp_client import LogToolClient, preview
 from deskguard.model_client import ModelClient, UsageTracker
 from deskguard.policy_checker import Rule, load_rules
 from deskguard.settings import DEFAULT_MAX_CALLS, DEFAULT_MODEL
@@ -164,7 +164,7 @@ async def _execute(config, api_key, run_id, tracer, transport, data_dir, answer_
                 reason = "; ".join(verdict.reasons) if verdict.reasons else "Both task checks passed"
             finally:
                 tool_records = [{"caller": r.caller, "tool": r.tool, "arguments": r.arguments, "ok": r.ok,
-                                 "error": r.error, "duration_ms": r.duration_ms} for r in tools.records]
+                                 "result": preview(r.result), "error": r.error, "duration_ms": r.duration_ms} for r in tools.records]
     except BudgetExhausted as limit:
         verdict = judge_run(None, None, stop_reason=str(limit))
         status, reason = "stopped", str(limit)
