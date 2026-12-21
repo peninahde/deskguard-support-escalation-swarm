@@ -35,22 +35,24 @@ def _instruction(schema: type[BaseModel]) -> str:
             + json.dumps(schema.model_json_schema()))
 
 
-async def ask_structured(model_client: ModelClient, agent: str, messages: list[dict], schema: type[T]) -> T:
+async def ask_structured(model_client: ModelClient, agent: str, messages: list[dict], schema: type[T], max_tokens: int | None = None) -> T:
     """One call, plus at most one repair call if the answer is not valid. Both are counted against the budget."""
     conversation = messages + [{"role": "system", "content": _instruction(schema)}]
-    first = await model_client.chat(agent, conversation)
+    first = await model_client.chat(agent, conversation, max_tokens=max_tokens)
     try:
         return _parse(schema, first.text)
     except (ValueError, ValidationError) as problem:
         repair = conversation + [
             {"role": "assistant", "content": first.text},
             {"role": "user", "content": f"That answer was not valid ({_short(problem)}). "
-                                        "Reply again with ONLY the corrected JSON object."}]
-    second = await model_client.chat(agent, repair)
+                                        + ("It was cut off by the output limit: make it shorter. " if first.finish_reason == "length" else "")
+                                        + "Reply again with ONLY the corrected JSON object."}]
+    second = await model_client.chat(agent, repair, max_tokens=max_tokens)
     try:
         return _parse(schema, second.text)
     except (ValueError, ValidationError) as problem:
-        raise StructuredOutputFailed(f"{agent}: the answer did not fit {schema.__name__} after a repair attempt: {_short(problem)}") from problem
+        raise StructuredOutputFailed(f"{agent}: the answer did not fit {schema.__name__} after a repair attempt: {_short(problem)}"
+                                     + (" (the answer was cut off by the output limit)" if second.finish_reason == "length" else "")) from problem
 
 
 def _short(problem: Exception) -> str:

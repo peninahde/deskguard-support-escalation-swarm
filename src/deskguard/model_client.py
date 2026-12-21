@@ -55,6 +55,7 @@ class ModelReply:
     prompt_tokens: int = 0
     completion_tokens: int = 0
     cost: float = 0.0
+    finish_reason: str = ""  # "length" means the answer was cut off by the output limit
 
 
 class ModelClient:
@@ -71,8 +72,10 @@ class ModelClient:
     async def aclose(self) -> None:
         await self._http.aclose()
 
-    async def chat(self, agent: str, messages: list[dict], tools: list[dict] | None = None) -> ModelReply:
+    async def chat(self, agent: str, messages: list[dict], tools: list[dict] | None = None, max_tokens: int | None = None) -> ModelReply:
         body: dict = {"model": self.model, "messages": messages, "usage": {"include": True}}
+        if max_tokens:
+            body["max_tokens"] = max_tokens  # this call's own output limit; the HTTP layer still enforces the overall ceiling
         if tools:
             body["tools"] = tools
         last_problem = "unknown error"
@@ -105,7 +108,7 @@ class ModelClient:
             tool_calls=[{"name": call["function"]["name"], "arguments": _parse_arguments(call["function"].get("arguments"))}
                         for call in message.get("tool_calls") or []],
             prompt_tokens=usage.get("prompt_tokens", 0), completion_tokens=usage.get("completion_tokens", 0),
-            cost=float(usage.get("cost") or 0.0))
+            cost=float(usage.get("cost") or 0.0), finish_reason=data["choices"][0].get("finish_reason") or "")
         self.usage.add(agent, reply.prompt_tokens, reply.completion_tokens, reply.cost)
         return reply
 

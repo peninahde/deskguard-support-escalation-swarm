@@ -10,7 +10,7 @@ import httpx
 from deskguard.call_budget import CallBudget
 
 DEFAULT_TIMEOUT_SECONDS = 60.0
-DEFAULT_MAX_OUTPUT_TOKENS = 600
+DEFAULT_MAX_OUTPUT_TOKENS = 2000  # the ceiling for any single call; each agent asks for what it needs below it
 
 
 def cap_output_tokens(request: httpx.Request, max_output_tokens: int) -> httpx.Request:
