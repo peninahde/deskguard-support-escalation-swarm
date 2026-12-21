@@ -17,6 +17,8 @@ from deskguard.budgeted_http import DEFAULT_MAX_OUTPUT_TOKENS, DEFAULT_TIMEOUT_S
 logger = logging.getLogger("deskguard.model")
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
+# Hidden reasoning tokens count against max_tokens and can leave no room for the JSON answer, so it is switched off by default.
+NO_REASONING = {"enabled": False}
 
 
 class ModelCallFailed(Exception):
@@ -62,8 +64,8 @@ class ModelClient:
     def __init__(self, api_key: str, model: str, budget: CallBudget, usage: UsageTracker | None = None,
                  url: str = OPENROUTER_URL, max_attempts: int = 3, retry_delay_seconds: float = 1.0,
                  timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS, max_output_tokens: int = DEFAULT_MAX_OUTPUT_TOKENS,
-                 **transport_options) -> None:
-        self.model, self.url = model, url
+                 reasoning: dict | None = NO_REASONING, **transport_options) -> None:
+        self.model, self.url, self._reasoning = model, url, reasoning
         self.usage = usage or UsageTracker()
         self._max_attempts, self._retry_delay = max_attempts, retry_delay_seconds
         self._http = build_async_client(budget, timeout_seconds, max_output_tokens, **transport_options)
@@ -74,6 +76,8 @@ class ModelClient:
 
     async def chat(self, agent: str, messages: list[dict], tools: list[dict] | None = None, max_tokens: int | None = None) -> ModelReply:
         body: dict = {"model": self.model, "messages": messages, "usage": {"include": True}}
+        if self._reasoning is not None:
+            body["reasoning"] = self._reasoning
         if max_tokens:
             body["max_tokens"] = max_tokens  # this call's own output limit; the HTTP layer still enforces the overall ceiling
         if tools:
