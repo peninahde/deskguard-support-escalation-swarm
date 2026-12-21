@@ -34,7 +34,8 @@ class SwarmState(TypedDict, total=False):
     proposed_cluster_count: int                 # bursts the cluster function proposed
     incident: dict | None                       # the Incident Analyst's finding
     drafts: dict                                # ticket id -> latest draft (reply or escalation)
-    critic_verdict: dict                        # {"approved": bool, "feedback": str}
+    critic_verdict: dict                        # {"approved": bool, "feedback": str, "ticket_feedback": {ticket id: what to fix}}
+    injected_flaw: dict                         # test hook only: which draft was made flawed on purpose, and the label
     revision_count: int
     # appended to by several agents
     handoffs: Annotated[list[dict], operator.add]   # {"from_agent", "to_agent", "discovered", "info"}
