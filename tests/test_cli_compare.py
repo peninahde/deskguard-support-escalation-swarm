@@ -36,6 +36,9 @@ def test_by_default_both_frameworks_run_on_all_three_inputs_and_the_table_is_pri
     assert "langgraph" in shown and "crewai" in shown and "1,000" in shown
     saved = (tmp_path / "comparison" / "results.md").read_text(encoding="utf-8")
     assert saved.startswith("| Input") and len(saved.splitlines()) == 2 + 6
+    import json
+    details = json.loads((tmp_path / "comparison" / "results.json").read_text(encoding="utf-8"))
+    assert len(details) == 6 and {"finding", "check", "tool_calls", "handoff", "run_id"} <= set(details[0])
 
 
 def test_one_framework_and_one_input_can_be_chosen_and_the_options_reach_the_runners():
