@@ -168,6 +168,7 @@ async def _execute(config, api_key, run_id, tracer, transport, data_dir, answer_
         verdict = judge_run(None, None, stop_reason=str(limit))
         status, reason = "stopped", str(limit)
     except Exception as problem:  # any other failure ends the run as failed, with the reason (secrets removed)
+        logger.exception("run failed with an unexpected error", extra={"agent": "runner", "status": "failed"})  # full details go to the log
         status, reason = "failed", redact(f"{type(problem).__name__}: {problem}")
         verdict = TaskVerdict(passed=False, status="failed", reasons=[reason])
     finally:
