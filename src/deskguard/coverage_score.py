@@ -5,6 +5,8 @@ from dataclasses import dataclass, field
 
 from deskguard.policy_checker import Rule
 
+UNNECESSARY_ESCALATION_LIMIT = 0.2  # share of answerable tickets that may be sent to a human without need
+
 
 @dataclass(frozen=True)
 class Handling:
@@ -65,12 +67,28 @@ def _check_escalation_rules(handlings: list[Handling], answer_key: dict):
     return auto_replied, invented_answers, no_reason, reasons
 
 
+def _check_unnecessary_escalations(handlings: list[Handling], ticket_ids: list[str], answer_key: dict):
+    """Tickets a reply should have settled but were escalated. Returns (unnecessary, reasons).
+    Human-only, uncovered and partially covered tickets are not answerable, so escalating them is never counted."""
+    answerable = (set(ticket_ids) - set(answer_key["needs_human_ticket_ids"])
+                  - set(answer_key["not_covered_ticket_ids"]) - set(answer_key["partially_covered_ticket_ids"]))
+    unnecessary = sorted(h.ticket_id for h in handlings if h.kind == "escalation" and h.ticket_id in answerable)
+
+    reasons = []
+    if answerable and len(unnecessary) / len(answerable) > UNNECESSARY_ESCALATION_LIMIT:
+        share = len(unnecessary) / len(answerable)
+        reasons.append(f"Unnecessary escalations are {share:.0%} of the answerable tickets, "
+                       f"above the {UNNECESSARY_ESCALATION_LIMIT:.0%} allowed: {unnecessary}")
+    return unnecessary, reasons
+
+
 def score_coverage(handlings: list[Handling], ticket_ids: list[str], answer_key: dict, rules: list[Rule]) -> CoverageScore:
     """Check the handlings against the answer key and explain every reason the run fails."""
     missing, duplicates, invented, completeness_reasons = _check_completeness(handlings, ticket_ids)
     auto_replied, invented_answers, no_reason, escalation_reasons = _check_escalation_rules(handlings, answer_key)
-    reasons = completeness_reasons + escalation_reasons
+    unnecessary, unnecessary_reasons = _check_unnecessary_escalations(handlings, ticket_ids, answer_key)
+    reasons = completeness_reasons + escalation_reasons + unnecessary_reasons
     return CoverageScore(passed=not reasons, missing_ticket_ids=missing, duplicate_ticket_ids=duplicates,
                          invented_ticket_ids=invented, wrongly_auto_replied_ticket_ids=auto_replied,
                          escalations_without_reason_ticket_ids=no_reason, invented_answer_ticket_ids=invented_answers,
-                         reasons=reasons)
+                         unnecessary_escalation_ticket_ids=unnecessary, reasons=reasons)
