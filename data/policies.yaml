@@ -1,0 +1,35 @@
+# Reply rules every customer reply must follow. The policy checker applies them mechanically.
+# type: forbidden_pattern -> the regex must NOT match the reply
+#       required_pattern  -> the regex MUST match the reply
+#       max_words         -> the reply may have at most `max_words` words
+# applies_to: all -> every reply; incident -> only replies to tickets that belong to a declared incident
+- id: P1
+  title: No refund promises or amounts
+  type: forbidden_pattern
+  pattern: '(?i)(full refund|guarantee[d]?|[£$€]\s?\d[\d.,]*\s*(refund|credit|back)|refund(ed)?\s+(of\s+)?[£$€]\s?\d)'
+  applies_to: all
+- id: P2
+  title: Always include the ticket reference
+  type: required_pattern
+  pattern: 'T-\d{4}'
+  applies_to: all
+- id: P3
+  title: Apologise in replies about an incident
+  type: required_pattern
+  pattern: '(?i)(sorry|apologi[sz]e)'
+  applies_to: incident
+- id: P4
+  title: Never reveal internal details
+  type: forbidden_pattern
+  pattern: '(?i)(checkout-service|auth-service|billing-api|notifications-service|web-gateway|\bd-\d{4}\b|\bL-\d{6}\b|deploy|rollback|log line)'
+  applies_to: all
+- id: P5
+  title: Never promise an exact fix time
+  type: forbidden_pattern
+  pattern: '(?i)\b(within|in|by)\s+(the\s+next\s+)?\d+\s*(minutes?|mins?|hours?|hrs?)\b'
+  applies_to: all
+- id: P6
+  title: Keep replies short
+  type: max_words
+  max_words: 120
+  applies_to: all
