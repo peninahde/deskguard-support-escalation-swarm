@@ -11,12 +11,12 @@ from pydantic import BaseModel, Field
 from deskguard.model_client import ModelClient
 from deskguard.structured_output import ask_structured
 
-Category = Literal["account_access", "billing", "invoices", "payment_failure", "data_export", "security", "legal", "feature_request"]
+Category = Literal["account_access", "billing", "invoices", "payment_failure", "data_export", "security", "legal", "feature_request", "other"]
 BATCH_SIZE = 10
 
 SYSTEM_PROMPT = """You are the Triage agent of a support desk for a subscription app called Ledgerly.
 For every ticket decide:
-- category: the single best fit.
+- category: the single best fit; use "other" only when none of the categories fits.
 - urgency: low, normal or high (high only when the customer cannot use the product or money or security is at stake).
 - needs_human: true ONLY when a human must handle it: security incidents (hacked or suspicious access), legal threats or
   chargeback threats, disputes about money already taken (double charges, wrong amounts, refund demands), or a customer who is
