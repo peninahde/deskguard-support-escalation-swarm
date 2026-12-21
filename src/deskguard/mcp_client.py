@@ -86,6 +86,6 @@ class LogToolClient:
         finally:
             record.duration_ms = int((time.monotonic() - started) * 1000)
             self.records.append(record)
-            logger.info("tool call %s", "ok" if record.ok else f"failed: {record.error}",
+            logger.log(logging.INFO if record.ok else logging.ERROR, "tool call %s", "ok" if record.ok else f"failed: {record.error}",
                         extra={"agent": caller, "tool": tool, "duration_ms": record.duration_ms,
                                "status": "ok" if record.ok else "error"})
