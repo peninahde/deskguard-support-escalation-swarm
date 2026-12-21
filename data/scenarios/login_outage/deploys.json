@@ -1,0 +1,23 @@
+[
+  {
+    "id": "d-4003",
+    "ts": "2026-03-16T06:30:00Z",
+    "service": "billing-api",
+    "version": "v4.9.2",
+    "change_summary": "Update invoice email template"
+  },
+  {
+    "id": "d-4004",
+    "ts": "2026-03-16T08:01:00Z",
+    "service": "auth-service",
+    "version": "v6.1.0",
+    "change_summary": "Rotate JWT signing key; new key id not yet published to the key endpoint"
+  },
+  {
+    "id": "d-4005",
+    "ts": "2026-03-16T09:42:00Z",
+    "service": "auth-service",
+    "version": "v6.1.1",
+    "change_summary": "Publish the new signing key to the key endpoint"
+  }
+]

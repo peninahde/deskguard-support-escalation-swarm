@@ -1,0 +1,272 @@
+[
+  {
+    "id": "T-2001",
+    "created_at": "2026-03-16T06:30:00Z",
+    "customer": "Beth Allen",
+    "customer_id": "C-6003",
+    "plan": "free",
+    "channel": "web_form",
+    "subject": "Where's my invoice email",
+    "body": "I paid on Friday but never got an invoice email. Is there somewhere I can download it?"
+  },
+  {
+    "id": "T-2002",
+    "created_at": "2026-03-16T06:50:00Z",
+    "customer": "Rob Hayes",
+    "customer_id": "C-6010",
+    "plan": "pro",
+    "channel": "email",
+    "subject": "Reset password",
+    "body": "I've forgotten my password, how do I reset it?"
+  },
+  {
+    "id": "T-2003",
+    "created_at": "2026-03-16T07:05:00Z",
+    "customer": "Joel Barnes",
+    "customer_id": "C-6017",
+    "plan": "pro",
+    "channel": "web_form",
+    "subject": "Refund for annual plan",
+    "body": "I bought the annual plan 40 days ago and it's not right for us. Can I get a refund?"
+  },
+  {
+    "id": "T-2004",
+    "created_at": "2026-03-16T07:20:00Z",
+    "customer": "Alicia Park",
+    "customer_id": "C-6024",
+    "plan": "business",
+    "channel": "chat",
+    "subject": "Export data for audit",
+    "body": "Our auditors want a full export of our records. How do we get it?"
+  },
+  {
+    "id": "T-2005",
+    "created_at": "2026-03-16T07:35:00Z",
+    "customer": "Ken Ito",
+    "customer_id": "C-6031",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Change billing date",
+    "body": "Can I move my billing date to the 15th?"
+  },
+  {
+    "id": "T-2006",
+    "created_at": "2026-03-16T07:45:00Z",
+    "customer": "Sam Reid",
+    "customer_id": "C-6038",
+    "plan": "free",
+    "channel": "web_form",
+    "subject": "Can't find invoice",
+    "body": "Where do I download last month's invoice?"
+  },
+  {
+    "id": "T-2007",
+    "created_at": "2026-03-16T08:10:00Z",
+    "customer": "Noor Khan",
+    "customer_id": "C-6045",
+    "plan": "business",
+    "channel": "chat",
+    "subject": "Login keeps looping",
+    "body": "I enter my password and it takes me back to the login page. Again and again. Started this morning."
+  },
+  {
+    "id": "T-2008",
+    "created_at": "2026-03-16T08:16:00Z",
+    "customer": "Felix Braun",
+    "customer_id": "C-6052",
+    "plan": "pro",
+    "channel": "email",
+    "subject": "Says my session is invalid",
+    "body": "After logging in I get 'Your session is invalid, please sign in again'. Tried two browsers."
+  },
+  {
+    "id": "T-2009",
+    "created_at": "2026-03-16T08:22:00Z",
+    "customer": "Isabel Cruz",
+    "customer_id": "C-6059",
+    "plan": "business",
+    "channel": "chat",
+    "subject": "SSO not working this morning",
+    "body": "Our company SSO worked fine on Friday. Today everyone gets bounced back to the sign-in screen."
+  },
+  {
+    "id": "T-2010",
+    "created_at": "2026-03-16T08:31:00Z",
+    "customer": "Hugo Lemaire",
+    "customer_id": "C-6066",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Logged out constantly",
+    "body": "Every time I click on something I get logged out and have to sign in again. Unusable."
+  },
+  {
+    "id": "T-2011",
+    "created_at": "2026-03-16T08:36:00Z",
+    "customer": "Dina Fox",
+    "customer_id": "C-6073",
+    "plan": "free",
+    "channel": "web_form",
+    "subject": "Reset link doesn't help",
+    "body": "I've reset my password twice and I still can't get in, it just says unauthorized. What now?"
+  },
+  {
+    "id": "T-2012",
+    "created_at": "2026-03-16T08:48:00Z",
+    "customer": "Carl Wong",
+    "customer_id": "C-6080",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Whole team locked out",
+    "body": "None of our 12 staff has been able to use Ledgerly since about 8am. We have clients waiting."
+  },
+  {
+    "id": "T-2013",
+    "created_at": "2026-03-16T08:55:00Z",
+    "customer": "Zara Ali",
+    "customer_id": "C-6087",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Upgrade to Business",
+    "body": "What's the price difference to move up to the Business plan and what do I get?"
+  },
+  {
+    "id": "T-2014",
+    "created_at": "2026-03-16T09:02:00Z",
+    "customer": "Tobias Lund",
+    "customer_id": "C-6094",
+    "plan": "free",
+    "channel": "web_form",
+    "subject": "Error 401 after login",
+    "body": "After I sign in I land on a page that says 401 Unauthorized."
+  },
+  {
+    "id": "T-2015",
+    "created_at": "2026-03-16T09:10:00Z",
+    "customer": "Mei Tan",
+    "customer_id": "C-6101",
+    "plan": "business",
+    "channel": "chat",
+    "subject": "Account locked",
+    "body": "I typed my password wrong several times last night and now my account says it's locked."
+  },
+  {
+    "id": "T-2016",
+    "created_at": "2026-03-16T09:20:00Z",
+    "customer": "Pavel Ivanov",
+    "customer_id": "C-6108",
+    "plan": "pro",
+    "channel": "email",
+    "subject": "I didn't change my password",
+    "body": "I got an email saying my password was changed. I did not do this. Is my account compromised?"
+  },
+  {
+    "id": "T-2017",
+    "created_at": "2026-03-16T09:28:00Z",
+    "customer": "Elena Rossi",
+    "customer_id": "C-6115",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "App keeps signing me out",
+    "body": "Same as others probably: the app signs me out every few seconds today."
+  },
+  {
+    "id": "T-2018",
+    "created_at": "2026-03-16T09:50:00Z",
+    "customer": "Ivy Chen",
+    "customer_id": "C-6122",
+    "plan": "free",
+    "channel": "chat",
+    "subject": "Dark mode?",
+    "body": "Do you have a dark theme planned?"
+  },
+  {
+    "id": "T-2019",
+    "created_at": "2026-03-16T10:05:00Z",
+    "customer": "Marco Silva",
+    "customer_id": "C-6129",
+    "plan": "enterprise",
+    "channel": "email",
+    "subject": "SLA credit for this morning",
+    "body": "Under our enterprise agreement we are owed a service credit for this morning's outage. Please confirm the amount."
+  },
+  {
+    "id": "T-2020",
+    "created_at": "2026-03-16T10:20:00Z",
+    "customer": "Nina Petrov",
+    "customer_id": "C-6136",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Update my card",
+    "body": "How do I replace the card on my account?"
+  },
+  {
+    "id": "T-2021",
+    "created_at": "2026-03-16T10:40:00Z",
+    "customer": "Liam O'Connor",
+    "customer_id": "C-6143",
+    "plan": "pro",
+    "channel": "web_form",
+    "subject": "Add a teammate seat",
+    "body": "How do I add one more person to our plan?"
+  },
+  {
+    "id": "T-2022",
+    "created_at": "2026-03-16T11:05:00Z",
+    "customer": "Rita Gomes",
+    "customer_id": "C-6150",
+    "plan": "business",
+    "channel": "email",
+    "subject": "SSO domain verification",
+    "body": "How do we verify our company domain for SSO?"
+  },
+  {
+    "id": "T-2023",
+    "created_at": "2026-03-16T11:30:00Z",
+    "customer": "Oliver Grant",
+    "customer_id": "C-6157",
+    "plan": "free",
+    "channel": "chat",
+    "subject": "Export my contacts",
+    "body": "How can I export my contact list to CSV?"
+  },
+  {
+    "id": "T-2024",
+    "created_at": "2026-03-16T11:50:00Z",
+    "customer": "Sara Lindqvist",
+    "customer_id": "C-6164",
+    "plan": "pro",
+    "channel": "email",
+    "subject": "Charged after cancelling",
+    "body": "I cancelled in February but the March charge went through anyway. I want it reversed."
+  },
+  {
+    "id": "T-2025",
+    "created_at": "2026-03-16T12:10:00Z",
+    "customer": "Jack Moore",
+    "customer_id": "C-6171",
+    "plan": "business",
+    "channel": "chat",
+    "subject": "Reset email not arriving",
+    "body": "The password reset email hasn't arrived after 10 minutes."
+  },
+  {
+    "id": "T-2026",
+    "created_at": "2026-03-16T12:25:00Z",
+    "customer": "Fatima Noor",
+    "customer_id": "C-6178",
+    "plan": "pro",
+    "channel": "web_form",
+    "subject": "Invoices for Q1",
+    "body": "I need all the Q1 invoices in one file for my accountant."
+  },
+  {
+    "id": "T-2027",
+    "created_at": "2026-03-16T12:40:00Z",
+    "customer": "Dmitri Volkov",
+    "customer_id": "C-6185",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Rename my workspace",
+    "body": "How do I change the name of our workspace?"
+  }
+]

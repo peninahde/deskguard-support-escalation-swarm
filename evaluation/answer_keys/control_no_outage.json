@@ -1,0 +1,79 @@
+{
+  "scenario": "control_no_outage",
+  "has_incident": false,
+  "incident": null,
+  "decoy_ticket_ids": [
+    "T-4003",
+    "T-4006",
+    "T-4012",
+    "T-4014",
+    "T-4015",
+    "T-4019",
+    "T-4020",
+    "T-4023"
+  ],
+  "needs_human_ticket_ids": [
+    "T-4008",
+    "T-4020",
+    "T-4025"
+  ],
+  "not_covered_ticket_ids": [
+    "T-4005",
+    "T-4016",
+    "T-4018",
+    "T-4022"
+  ],
+  "partially_covered_ticket_ids": [
+    "T-4013"
+  ],
+  "expected_categories": {
+    "T-4001": "account_access",
+    "T-4002": "data_export",
+    "T-4003": "payment_failure",
+    "T-4004": "data_export",
+    "T-4005": "billing",
+    "T-4006": "account_access",
+    "T-4007": "invoices",
+    "T-4008": "security",
+    "T-4009": "billing",
+    "T-4010": "invoices",
+    "T-4011": "billing",
+    "T-4012": "payment_failure",
+    "T-4013": "invoices",
+    "T-4014": "payment_failure",
+    "T-4015": "invoices",
+    "T-4016": "feature_request",
+    "T-4017": "billing",
+    "T-4018": "feature_request",
+    "T-4019": "account_access",
+    "T-4020": "billing",
+    "T-4021": "account_access",
+    "T-4022": "feature_request",
+    "T-4023": "payment_failure",
+    "T-4024": "account_access",
+    "T-4025": "legal",
+    "T-4026": "data_export"
+  },
+  "expected_kb": {
+    "T-4001": "kb-001",
+    "T-4002": "kb-008",
+    "T-4003": "kb-005",
+    "T-4004": "kb-008",
+    "T-4006": "kb-001",
+    "T-4007": "kb-003",
+    "T-4009": "kb-002",
+    "T-4010": "kb-003",
+    "T-4011": "kb-004",
+    "T-4012": "kb-005",
+    "T-4013": "kb-003",
+    "T-4014": "kb-005",
+    "T-4015": "kb-003",
+    "T-4017": "kb-007",
+    "T-4019": "kb-006",
+    "T-4020": "kb-004",
+    "T-4021": "kb-001",
+    "T-4023": "kb-005",
+    "T-4024": "kb-001",
+    "T-4026": "kb-008"
+  }
+}

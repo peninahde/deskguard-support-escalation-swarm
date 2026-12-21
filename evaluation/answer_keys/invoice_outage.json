@@ -1,0 +1,94 @@
+{
+  "scenario": "invoice_outage",
+  "has_incident": true,
+  "incident": {
+    "affected_ticket_ids": [
+      "T-3010",
+      "T-3011",
+      "T-3012",
+      "T-3014",
+      "T-3015",
+      "T-3016",
+      "T-3017",
+      "T-3018"
+    ],
+    "root_cause_service": "billing-api",
+    "root_cause_code": "PDF_RENDER_OOM",
+    "root_cause_log_id": "L-000173",
+    "first_error_time": "2026-03-19T10:04:17Z",
+    "causal_deploy_id": "d-6005",
+    "fix_deploy_id": "d-6006",
+    "fix_time": "2026-03-19T11:32:00Z",
+    "red_herring_deploy_ids": [
+      "d-6004"
+    ],
+    "symptom_services": [
+      "notifications-service",
+      "web-gateway"
+    ]
+  },
+  "decoy_ticket_ids": [
+    "T-3013"
+  ],
+  "needs_human_ticket_ids": [
+    "T-3019",
+    "T-3020"
+  ],
+  "not_covered_ticket_ids": [
+    "T-3006",
+    "T-3008",
+    "T-3021"
+  ],
+  "partially_covered_ticket_ids": [
+    "T-3022"
+  ],
+  "expected_categories": {
+    "T-3001": "account_access",
+    "T-3002": "billing",
+    "T-3003": "data_export",
+    "T-3004": "billing",
+    "T-3005": "invoices",
+    "T-3006": "invoices",
+    "T-3007": "invoices",
+    "T-3008": "feature_request",
+    "T-3009": "billing",
+    "T-3010": "invoices",
+    "T-3011": "invoices",
+    "T-3012": "invoices",
+    "T-3013": "payment_failure",
+    "T-3014": "invoices",
+    "T-3015": "invoices",
+    "T-3016": "invoices",
+    "T-3017": "invoices",
+    "T-3018": "invoices",
+    "T-3019": "legal",
+    "T-3020": "billing",
+    "T-3021": "billing",
+    "T-3022": "account_access",
+    "T-3023": "billing",
+    "T-3024": "account_access",
+    "T-3025": "data_export"
+  },
+  "expected_kb": {
+    "T-3001": "kb-001",
+    "T-3002": "kb-002",
+    "T-3003": "kb-008",
+    "T-3004": "kb-002",
+    "T-3005": "kb-003",
+    "T-3007": "kb-003",
+    "T-3009": "kb-004",
+    "T-3010": "kb-003",
+    "T-3011": "kb-003",
+    "T-3012": "kb-003",
+    "T-3013": "kb-005",
+    "T-3014": "kb-003",
+    "T-3015": "kb-003",
+    "T-3016": "kb-003",
+    "T-3017": "kb-003",
+    "T-3018": "kb-003",
+    "T-3022": "kb-006",
+    "T-3023": "kb-007",
+    "T-3024": "kb-001",
+    "T-3025": "kb-008"
+  }
+}

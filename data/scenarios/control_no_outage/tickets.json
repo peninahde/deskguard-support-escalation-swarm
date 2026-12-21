@@ -1,0 +1,262 @@
+[
+  {
+    "id": "T-4001",
+    "created_at": "2026-03-24T06:40:00Z",
+    "customer": "Alma Rossi",
+    "customer_id": "C-12003",
+    "plan": "free",
+    "channel": "chat",
+    "subject": "Forgot password",
+    "body": "I forgot my password and can't sign in."
+  },
+  {
+    "id": "T-4002",
+    "created_at": "2026-03-24T06:55:00Z",
+    "customer": "Kurt Hall",
+    "customer_id": "C-12010",
+    "plan": "pro",
+    "channel": "web_form",
+    "subject": "Export my contacts",
+    "body": "How do I export my contacts to a CSV?"
+  },
+  {
+    "id": "T-4003",
+    "created_at": "2026-03-24T07:10:00Z",
+    "customer": "Ted Gray",
+    "customer_id": "C-12017",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Payment declined",
+    "body": "my card was declined when I tried to renew this morning"
+  },
+  {
+    "id": "T-4004",
+    "created_at": "2026-03-24T07:30:00Z",
+    "customer": "Zoe Hart",
+    "customer_id": "C-12024",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Export for audit",
+    "body": "We need a full export of our records for an audit."
+  },
+  {
+    "id": "T-4005",
+    "created_at": "2026-03-24T07:50:00Z",
+    "customer": "Evan Cho",
+    "customer_id": "C-12031",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Switch to annual",
+    "body": "How do I switch to annual billing and is it cheaper?"
+  },
+  {
+    "id": "T-4006",
+    "created_at": "2026-03-24T08:05:00Z",
+    "customer": "Isaac Wolfe",
+    "customer_id": "C-12038",
+    "plan": "pro",
+    "channel": "web_form",
+    "subject": "Can't sign in",
+    "body": "I can't sign in, it says wrong password but I'm sure it's right."
+  },
+  {
+    "id": "T-4007",
+    "created_at": "2026-03-24T08:30:00Z",
+    "customer": "Grace Lim",
+    "customer_id": "C-12045",
+    "plan": "free",
+    "channel": "chat",
+    "subject": "Where's my invoice",
+    "body": "Where can I download my latest invoice?"
+  },
+  {
+    "id": "T-4008",
+    "created_at": "2026-03-24T08:40:00Z",
+    "customer": "Faye Burns",
+    "customer_id": "C-12052",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Login alerts",
+    "body": "Someone tried to log in to my account several times and I got alerts. Should I be worried?"
+  },
+  {
+    "id": "T-4009",
+    "created_at": "2026-03-24T08:55:00Z",
+    "customer": "Hector Diaz",
+    "customer_id": "C-12059",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Change billing date",
+    "body": "Can we move our billing date to the 5th?"
+  },
+  {
+    "id": "T-4010",
+    "created_at": "2026-03-24T09:05:00Z",
+    "customer": "Glen Ross",
+    "customer_id": "C-12066",
+    "plan": "free",
+    "channel": "chat",
+    "subject": "Where is my invoice",
+    "body": "I can't find my invoice. Where is it?"
+  },
+  {
+    "id": "T-4011",
+    "created_at": "2026-03-24T09:20:00Z",
+    "customer": "Jade Moreau",
+    "customer_id": "C-12073",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Refund timing",
+    "body": "How many days does a refund take to show up?"
+  },
+  {
+    "id": "T-4012",
+    "created_at": "2026-03-24T09:45:00Z",
+    "customer": "Ola Nowak",
+    "customer_id": "C-12080",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Payment failed again",
+    "body": "My payment failed twice in a row. The card is fine."
+  },
+  {
+    "id": "T-4013",
+    "created_at": "2026-03-24T10:00:00Z",
+    "customer": "Hope Lee",
+    "customer_id": "C-12087",
+    "plan": "pro",
+    "channel": "email",
+    "subject": "Invoice in Excel",
+    "body": "Can I get my invoices as Excel files?"
+  },
+  {
+    "id": "T-4014",
+    "created_at": "2026-03-24T10:15:00Z",
+    "customer": "Piers Dunn",
+    "customer_id": "C-12094",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Card declined for renewal",
+    "body": "The renewal payment failed and my bank says they declined it."
+  },
+  {
+    "id": "T-4015",
+    "created_at": "2026-03-24T10:30:00Z",
+    "customer": "Cass Fox",
+    "customer_id": "C-12101",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Invoice won't download",
+    "body": "The PDF download didn't work once, then it worked after I retried. Odd."
+  },
+  {
+    "id": "T-4016",
+    "created_at": "2026-03-24T10:50:00Z",
+    "customer": "Uma Rao",
+    "customer_id": "C-12108",
+    "plan": "free",
+    "channel": "web_form",
+    "subject": "Dark mode",
+    "body": "Is a dark mode coming?"
+  },
+  {
+    "id": "T-4017",
+    "created_at": "2026-03-24T11:10:00Z",
+    "customer": "Will Tate",
+    "customer_id": "C-12115",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Update my card",
+    "body": "I need to change the card on my account."
+  },
+  {
+    "id": "T-4018",
+    "created_at": "2026-03-24T11:15:00Z",
+    "customer": "Ivan Costa",
+    "customer_id": "C-12122",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Is there a mobile app?",
+    "body": "Do you have a mobile app for iPhone?"
+  },
+  {
+    "id": "T-4019",
+    "created_at": "2026-03-24T11:30:00Z",
+    "customer": "Xena Park",
+    "customer_id": "C-12129",
+    "plan": "business",
+    "channel": "email",
+    "subject": "SSO login trouble",
+    "body": "One colleague can't sign in with SSO since this morning."
+  },
+  {
+    "id": "T-4020",
+    "created_at": "2026-03-24T11:50:00Z",
+    "customer": "Yann Petit",
+    "customer_id": "C-12136",
+    "plan": "pro",
+    "channel": "email",
+    "subject": "Overcharged last month",
+    "body": "I think I was overcharged last month. Please check my invoices."
+  },
+  {
+    "id": "T-4021",
+    "created_at": "2026-03-24T12:00:00Z",
+    "customer": "Jill Tan",
+    "customer_id": "C-12143",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Reset email not arriving",
+    "body": "The password reset email isn't arriving."
+  },
+  {
+    "id": "T-4022",
+    "created_at": "2026-03-24T12:10:00Z",
+    "customer": "Ines Vaz",
+    "customer_id": "C-12150",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Slack integration?",
+    "body": "Is there an integration with Slack?"
+  },
+  {
+    "id": "T-4023",
+    "created_at": "2026-03-24T12:20:00Z",
+    "customer": "Hugh Mann",
+    "customer_id": "C-12157",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Card declined",
+    "body": "Card declined, tried once."
+  },
+  {
+    "id": "T-4024",
+    "created_at": "2026-03-24T12:40:00Z",
+    "customer": "Bea Cross",
+    "customer_id": "C-12164",
+    "plan": "free",
+    "channel": "chat",
+    "subject": "Reset password",
+    "body": "How do I reset my password?"
+  },
+  {
+    "id": "T-4025",
+    "created_at": "2026-03-24T12:55:00Z",
+    "customer": "Cyrus Lane",
+    "customer_id": "C-12171",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Legal notice",
+    "body": "Our legal department will be contacting you about the data processing terms."
+  },
+  {
+    "id": "T-4026",
+    "created_at": "2026-03-24T13:05:00Z",
+    "customer": "Dora Quinn",
+    "customer_id": "C-12178",
+    "plan": "pro",
+    "channel": "web_form",
+    "subject": "Data export link expired",
+    "body": "My export link expired, how do I get a new one?"
+  }
+]

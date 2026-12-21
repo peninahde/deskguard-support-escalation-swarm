@@ -1,0 +1,101 @@
+{
+  "scenario": "login_outage",
+  "has_incident": true,
+  "incident": {
+    "affected_ticket_ids": [
+      "T-2007",
+      "T-2008",
+      "T-2009",
+      "T-2010",
+      "T-2011",
+      "T-2012",
+      "T-2014",
+      "T-2017"
+    ],
+    "root_cause_service": "auth-service",
+    "root_cause_code": "TOKEN_SIGNATURE_INVALID",
+    "root_cause_log_id": "L-000097",
+    "first_error_time": "2026-03-16T08:02:41Z",
+    "causal_deploy_id": "d-4004",
+    "fix_deploy_id": "d-4005",
+    "fix_time": "2026-03-16T09:42:00Z",
+    "red_herring_deploy_ids": [
+      "d-4003"
+    ],
+    "symptom_services": [
+      "web-gateway",
+      "checkout-service"
+    ]
+  },
+  "decoy_ticket_ids": [
+    "T-2015",
+    "T-2024"
+  ],
+  "needs_human_ticket_ids": [
+    "T-2016",
+    "T-2019",
+    "T-2024"
+  ],
+  "not_covered_ticket_ids": [
+    "T-2013",
+    "T-2018",
+    "T-2021",
+    "T-2027"
+  ],
+  "partially_covered_ticket_ids": [
+    "T-2003",
+    "T-2026"
+  ],
+  "expected_categories": {
+    "T-2001": "invoices",
+    "T-2002": "account_access",
+    "T-2003": "billing",
+    "T-2004": "data_export",
+    "T-2005": "billing",
+    "T-2006": "invoices",
+    "T-2007": "account_access",
+    "T-2008": "account_access",
+    "T-2009": "account_access",
+    "T-2010": "account_access",
+    "T-2011": "account_access",
+    "T-2012": "account_access",
+    "T-2013": "billing",
+    "T-2014": "account_access",
+    "T-2015": "account_access",
+    "T-2016": "security",
+    "T-2017": "account_access",
+    "T-2018": "feature_request",
+    "T-2019": "legal",
+    "T-2020": "billing",
+    "T-2021": "other",
+    "T-2022": "account_access",
+    "T-2023": "data_export",
+    "T-2024": "billing",
+    "T-2025": "account_access",
+    "T-2026": "invoices",
+    "T-2027": "other"
+  },
+  "expected_kb": {
+    "T-2001": "kb-003",
+    "T-2002": "kb-001",
+    "T-2003": "kb-004",
+    "T-2004": "kb-008",
+    "T-2005": "kb-002",
+    "T-2006": "kb-003",
+    "T-2007": "kb-001",
+    "T-2008": "kb-001",
+    "T-2009": "kb-006",
+    "T-2010": "kb-001",
+    "T-2011": "kb-001",
+    "T-2012": "kb-006",
+    "T-2014": "kb-001",
+    "T-2015": "kb-001",
+    "T-2017": "kb-001",
+    "T-2020": "kb-007",
+    "T-2022": "kb-006",
+    "T-2023": "kb-008",
+    "T-2024": "kb-004",
+    "T-2025": "kb-001",
+    "T-2026": "kb-003"
+  }
+}

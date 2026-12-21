@@ -1,0 +1,252 @@
+[
+  {
+    "id": "T-3001",
+    "created_at": "2026-03-19T06:45:00Z",
+    "customer": "Bo Jensen",
+    "customer_id": "C-9003",
+    "plan": "free",
+    "channel": "web_form",
+    "subject": "Forgot my password",
+    "body": "Can't log in, I forgot my password."
+  },
+  {
+    "id": "T-3002",
+    "created_at": "2026-03-19T07:10:00Z",
+    "customer": "Hana Sato",
+    "customer_id": "C-9010",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Change billing email",
+    "body": "Please send my invoices to accounts@satodesign.example instead."
+  },
+  {
+    "id": "T-3003",
+    "created_at": "2026-03-19T07:40:00Z",
+    "customer": "Dev Patel",
+    "customer_id": "C-9017",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Export all records",
+    "body": "Need a full data export for our year-end review."
+  },
+  {
+    "id": "T-3004",
+    "created_at": "2026-03-19T08:05:00Z",
+    "customer": "Tessa Brown",
+    "customer_id": "C-9024",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Billing date",
+    "body": "I'd like to be billed on the 1st rather than the 20th."
+  },
+  {
+    "id": "T-3005",
+    "created_at": "2026-03-19T08:20:00Z",
+    "customer": "Lena Fischer",
+    "customer_id": "C-9031",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Where is the download button",
+    "body": "I can't find where to download my invoice. Can you point me to it?"
+  },
+  {
+    "id": "T-3006",
+    "created_at": "2026-03-19T08:55:00Z",
+    "customer": "Ruth Adler",
+    "customer_id": "C-9038",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Wrong VAT number on invoice",
+    "body": "The VAT number on our invoices is wrong. Can you correct it and reissue them?"
+  },
+  {
+    "id": "T-3007",
+    "created_at": "2026-03-19T09:15:00Z",
+    "customer": "Jorge Alves",
+    "customer_id": "C-9045",
+    "plan": "free",
+    "channel": "chat",
+    "subject": "Where do I see my invoices",
+    "body": "Is there a page that lists all my invoices?"
+  },
+  {
+    "id": "T-3008",
+    "created_at": "2026-03-19T09:30:00Z",
+    "customer": "Quentin Blake",
+    "customer_id": "C-9052",
+    "plan": "pro",
+    "channel": "web_form",
+    "subject": "Slack integration",
+    "body": "Is there a Slack integration for payment notifications?"
+  },
+  {
+    "id": "T-3009",
+    "created_at": "2026-03-19T09:50:00Z",
+    "customer": "Mina Park",
+    "customer_id": "C-9059",
+    "plan": "free",
+    "channel": "chat",
+    "subject": "How long do refunds take",
+    "body": "I was refunded last week, when will it appear on my card?"
+  },
+  {
+    "id": "T-3010",
+    "created_at": "2026-03-19T10:10:00Z",
+    "customer": "Arjun Mehta",
+    "customer_id": "C-9066",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Invoice stuck on Generating",
+    "body": "I click on the March invoice and it just says 'Generating...' forever."
+  },
+  {
+    "id": "T-3011",
+    "created_at": "2026-03-19T10:17:00Z",
+    "customer": "Claire Dubois",
+    "customer_id": "C-9073",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Download button spins",
+    "body": "The download PDF button spins and nothing happens. Tried reloading."
+  },
+  {
+    "id": "T-3012",
+    "created_at": "2026-03-19T10:24:00Z",
+    "customer": "Stefan Koch",
+    "customer_id": "C-9080",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Customers got invoices without the PDF",
+    "body": "Three of my customers say my invoice emails arrived with no PDF attached. This has never happened before."
+  },
+  {
+    "id": "T-3013",
+    "created_at": "2026-03-19T10:30:00Z",
+    "customer": "Fiona Walsh",
+    "customer_id": "C-9087",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Card payment failed",
+    "body": "My card payment failed this morning. My bank says they never received a request."
+  },
+  {
+    "id": "T-3014",
+    "created_at": "2026-03-19T10:36:00Z",
+    "customer": "Ibrahim Yusuf",
+    "customer_id": "C-9094",
+    "plan": "pro",
+    "channel": "web_form",
+    "subject": "Invoice PDF is empty",
+    "body": "I downloaded the invoice but the file is 0 KB and won't open."
+  },
+  {
+    "id": "T-3015",
+    "created_at": "2026-03-19T10:44:00Z",
+    "customer": "Camila Reyes",
+    "customer_id": "C-9101",
+    "plan": "business",
+    "channel": "chat",
+    "subject": "Need invoice for accountant today",
+    "body": "Month-end close is today. I can't get any invoice PDFs to load. Help please."
+  },
+  {
+    "id": "T-3016",
+    "created_at": "2026-03-19T10:52:00Z",
+    "customer": "Wei Zhang",
+    "customer_id": "C-9108",
+    "plan": "free",
+    "channel": "web_form",
+    "subject": "Could not render invoice",
+    "body": "I get an error 'Could not render invoice' when I open my receipt."
+  },
+  {
+    "id": "T-3017",
+    "created_at": "2026-03-19T11:02:00Z",
+    "customer": "Nils Andersen",
+    "customer_id": "C-9115",
+    "plan": "pro",
+    "channel": "email",
+    "subject": "Invoice email has no attachment",
+    "body": "Got the invoice email for my subscription but there's nothing attached."
+  },
+  {
+    "id": "T-3018",
+    "created_at": "2026-03-19T11:10:00Z",
+    "customer": "Emma Clarke",
+    "customer_id": "C-9122",
+    "plan": "business",
+    "channel": "chat",
+    "subject": "Invoice page times out",
+    "body": "The invoices page takes ages and then times out when I click View."
+  },
+  {
+    "id": "T-3019",
+    "created_at": "2026-03-19T11:20:00Z",
+    "customer": "Tariq Aziz",
+    "customer_id": "C-9129",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Delete all our data",
+    "body": "Under GDPR we request deletion of all personal data you hold on our company. Please confirm in writing."
+  },
+  {
+    "id": "T-3020",
+    "created_at": "2026-03-19T11:40:00Z",
+    "customer": "Joana Pires",
+    "customer_id": "C-9136",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Chargeback warning",
+    "body": "If I don't get an answer today I'll file a chargeback for the last three invoices."
+  },
+  {
+    "id": "T-3021",
+    "created_at": "2026-03-19T11:55:00Z",
+    "customer": "Karl Lindgren",
+    "customer_id": "C-9143",
+    "plan": "pro",
+    "channel": "web_form",
+    "subject": "Switch to annual billing",
+    "body": "Can I switch from monthly to annual billing? What's the process?"
+  },
+  {
+    "id": "T-3022",
+    "created_at": "2026-03-19T12:05:00Z",
+    "customer": "Selin Kaya",
+    "customer_id": "C-9150",
+    "plan": "free",
+    "channel": "chat",
+    "subject": "SSO on a free plan",
+    "body": "What is SSO and can I use it on a free plan?"
+  },
+  {
+    "id": "T-3023",
+    "created_at": "2026-03-19T12:15:00Z",
+    "customer": "Mateo Ruiz",
+    "customer_id": "C-9157",
+    "plan": "pro",
+    "channel": "email",
+    "subject": "Update card details",
+    "body": "Time to renew my card, how do I add the new one?"
+  },
+  {
+    "id": "T-3024",
+    "created_at": "2026-03-19T12:30:00Z",
+    "customer": "Olga Smirnova",
+    "customer_id": "C-9164",
+    "plan": "business",
+    "channel": "chat",
+    "subject": "Reset password",
+    "body": "How do I reset my password?"
+  },
+  {
+    "id": "T-3025",
+    "created_at": "2026-03-19T12:45:00Z",
+    "customer": "Ravi Shah",
+    "customer_id": "C-9171",
+    "plan": "pro",
+    "channel": "web_form",
+    "subject": "Export to CSV",
+    "body": "How do I get a CSV of everything?"
+  }
+]

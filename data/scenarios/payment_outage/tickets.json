@@ -1,0 +1,302 @@
+[
+  {
+    "id": "T-1001",
+    "created_at": "2026-03-12T06:42:00Z",
+    "customer": "Aisha Rahman",
+    "customer_id": "C-3003",
+    "plan": "free",
+    "channel": "email",
+    "subject": "Can't remember my password",
+    "body": "Hi, I can't log in because I forgot my password. How do I reset it?"
+  },
+  {
+    "id": "T-1002",
+    "created_at": "2026-03-12T06:55:00Z",
+    "customer": "Sven Berg",
+    "customer_id": "C-3010",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Update billing email",
+    "body": "Please send invoices to accounts@bergstudio.example instead of my personal address. Where do I change it?"
+  },
+  {
+    "id": "T-1003",
+    "created_at": "2026-03-12T07:05:00Z",
+    "customer": "Tom Becker",
+    "customer_id": "C-3017",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Move my billing date",
+    "body": "Is it possible to change the day of the month I get billed? Payday is the 1st for me."
+  },
+  {
+    "id": "T-1004",
+    "created_at": "2026-03-12T07:20:00Z",
+    "customer": "Ada Kim",
+    "customer_id": "C-3024",
+    "plan": "free",
+    "channel": "web_form",
+    "subject": "Exported file won't open",
+    "body": "The data export link says it expired. How do I get another one?"
+  },
+  {
+    "id": "T-1005",
+    "created_at": "2026-03-12T07:31:00Z",
+    "customer": "Lucia Ferrer",
+    "customer_id": "C-3031",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Xero integration?",
+    "body": "Do you integrate with Xero so invoices sync automatically? I didn't find it in settings."
+  },
+  {
+    "id": "T-1006",
+    "created_at": "2026-03-12T07:58:00Z",
+    "customer": "Hannah Cole",
+    "customer_id": "C-3038",
+    "plan": "pro",
+    "channel": "web_form",
+    "subject": "Where is my invoice",
+    "body": "I need the March invoice PDF for my accountant. Where do I find it?"
+  },
+  {
+    "id": "T-1007",
+    "created_at": "2026-03-12T08:12:00Z",
+    "customer": "Oskar Lind",
+    "customer_id": "C-3045",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Card declined",
+    "body": "my card got declined when i tried to renew. my bank says nothing is wrong on their side"
+  },
+  {
+    "id": "T-1008",
+    "created_at": "2026-03-12T08:30:00Z",
+    "customer": "Omar Said",
+    "customer_id": "C-3052",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Invoice shows wrong company name",
+    "body": "The header on our invoices still shows our old company name. Can you fix it?"
+  },
+  {
+    "id": "T-1009",
+    "created_at": "2026-03-12T08:40:00Z",
+    "customer": "Priya Nair",
+    "customer_id": "C-3059",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Export all my data",
+    "body": "We want a full export of our customer records for an audit. What is the process?"
+  },
+  {
+    "id": "T-1010",
+    "created_at": "2026-03-12T08:55:00Z",
+    "customer": "Jonas Weber",
+    "customer_id": "C-3066",
+    "plan": "pro",
+    "channel": "email",
+    "subject": "API for invoices",
+    "body": "Is there a public API to create invoices from our own system?"
+  },
+  {
+    "id": "T-1011",
+    "created_at": "2026-03-12T09:05:00Z",
+    "customer": "Sofia Marin",
+    "customer_id": "C-3073",
+    "plan": "free",
+    "channel": "chat",
+    "subject": "How long do refunds take",
+    "body": "I cancelled yesterday and was told I'd get a refund. How many days until it shows on my card?"
+  },
+  {
+    "id": "T-1012",
+    "created_at": "2026-03-12T09:21:00Z",
+    "customer": "Daniel Okoye",
+    "customer_id": "C-3080",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Payment keeps failing",
+    "body": "I'm trying to pay my renewal and it just fails every time. My card is fine, I used it elsewhere today."
+  },
+  {
+    "id": "T-1013",
+    "created_at": "2026-03-12T09:27:00Z",
+    "customer": "Eva Kowalski",
+    "customer_id": "C-3087",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Checkout froze",
+    "body": "The checkout page froze after I clicked Pay now and never came back. I don't know if it went through."
+  },
+  {
+    "id": "T-1014",
+    "created_at": "2026-03-12T09:33:00Z",
+    "customer": "Mark Ellis",
+    "customer_id": "C-3094",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Charged twice?",
+    "body": "I think I got charged twice. The page hung so I clicked Pay again and now my bank app shows two pending payments."
+  },
+  {
+    "id": "T-1015",
+    "created_at": "2026-03-12T09:41:00Z",
+    "customer": "Chloe Martin",
+    "customer_id": "C-3101",
+    "plan": "free",
+    "channel": "web_form",
+    "subject": "Spinner forever",
+    "body": "Trying to upgrade to Pro. After entering the card the spinner just goes round and round. Waited 5 minutes."
+  },
+  {
+    "id": "T-1016",
+    "created_at": "2026-03-12T09:47:00Z",
+    "customer": "Ben Hughes",
+    "customer_id": "C-3108",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Update my card",
+    "body": "My company card expired. Where do I put in the new one?"
+  },
+  {
+    "id": "T-1017",
+    "created_at": "2026-03-12T09:52:00Z",
+    "customer": "Ines Duarte",
+    "customer_id": "C-3115",
+    "plan": "business",
+    "channel": "email",
+    "subject": "PAYMENT TIMED OUT",
+    "body": "I GET 'PAYMENT TIMED OUT' EVERY TIME I TRY TO PAY THE INVOICE. THIS IS URGENT, THE SUPPLIER IS WAITING."
+  },
+  {
+    "id": "T-1018",
+    "created_at": "2026-03-12T10:03:00Z",
+    "customer": "Kenji Mori",
+    "customer_id": "C-3122",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Can't upgrade plan",
+    "body": "The payment step when upgrading hangs and then shows a generic error. Tried Chrome and Safari."
+  },
+  {
+    "id": "T-1019",
+    "created_at": "2026-03-12T10:10:00Z",
+    "customer": "Rachel Stein",
+    "customer_id": "C-3129",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Someone accessed my account",
+    "body": "I got a login alert from a country I've never been to. I think my account has been hacked. Please lock it."
+  },
+  {
+    "id": "T-1020",
+    "created_at": "2026-03-12T10:14:00Z",
+    "customer": "Gareth Price",
+    "customer_id": "C-3136",
+    "plan": "business",
+    "channel": "email",
+    "subject": "My customers can't pay my invoices",
+    "body": "Two of my clients said the pay-invoice link you host shows an error when they try to pay. This is costing me money."
+  },
+  {
+    "id": "T-1021",
+    "created_at": "2026-03-12T10:20:00Z",
+    "customer": "Nadia Haddad",
+    "customer_id": "C-3143",
+    "plan": "pro",
+    "channel": "email",
+    "subject": "Charged twice last week",
+    "body": "Looking at my statement I was charged twice for my March subscription on the 5th. I want one of them back."
+  },
+  {
+    "id": "T-1022",
+    "created_at": "2026-03-12T10:26:00Z",
+    "customer": "Luca Bianchi",
+    "customer_id": "C-3150",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "Renewal says pending",
+    "body": "My subscription renewal says 'payment pending' but the money has already left my account."
+  },
+  {
+    "id": "T-1023",
+    "created_at": "2026-03-12T10:31:00Z",
+    "customer": "Maya Cohen",
+    "customer_id": "C-3157",
+    "plan": "free",
+    "channel": "web_form",
+    "subject": "Dark mode please",
+    "body": "Would love a dark mode, the white is blinding at night."
+  },
+  {
+    "id": "T-1024",
+    "created_at": "2026-03-12T10:38:00Z",
+    "customer": "Victor Hale",
+    "customer_id": "C-3164",
+    "plan": "business",
+    "channel": "chat",
+    "subject": "Still can't pay",
+    "body": "Tried three different cards now, same failure each time. Is your payment system down?"
+  },
+  {
+    "id": "T-1025",
+    "created_at": "2026-03-12T11:05:00Z",
+    "customer": "Leila Aziz",
+    "customer_id": "C-3171",
+    "plan": "business",
+    "channel": "email",
+    "subject": "SSO login for new hire",
+    "body": "A new colleague can't sign in with our company SSO. What should we check?"
+  },
+  {
+    "id": "T-1026",
+    "created_at": "2026-03-12T11:20:00Z",
+    "customer": "Tara Quinn",
+    "customer_id": "C-3178",
+    "plan": "pro",
+    "channel": "chat",
+    "subject": "What happens when a payment fails",
+    "body": "If my payment fails, am I still charged? Does the system retry by itself?"
+  },
+  {
+    "id": "T-1027",
+    "created_at": "2026-03-12T11:40:00Z",
+    "customer": "Peter Novak",
+    "customer_id": "C-3185",
+    "plan": "pro",
+    "channel": "web_form",
+    "subject": "Invoice in Excel",
+    "body": "Can I download my invoices as Excel instead of PDF? I only see a PDF button."
+  },
+  {
+    "id": "T-1028",
+    "created_at": "2026-03-12T11:55:00Z",
+    "customer": "Gina Russo",
+    "customer_id": "C-3192",
+    "plan": "business",
+    "channel": "email",
+    "subject": "Final warning",
+    "body": "If this isn't sorted by tomorrow I'll dispute every charge with my bank and speak to my lawyer. You've overcharged us for months."
+  },
+  {
+    "id": "T-1029",
+    "created_at": "2026-03-12T12:10:00Z",
+    "customer": "Yusuf Demir",
+    "customer_id": "C-3199",
+    "plan": "free",
+    "channel": "chat",
+    "subject": "Reset link never arrives",
+    "body": "I asked for a password reset but the email never arrives and I need to log in to download something."
+  },
+  {
+    "id": "T-1030",
+    "created_at": "2026-03-12T12:25:00Z",
+    "customer": "Amy Lee",
+    "customer_id": "C-3206",
+    "plan": "pro",
+    "channel": "email",
+    "subject": "Pause my subscription",
+    "body": "I'm travelling for 3 months. Can I pause my subscription instead of cancelling?"
+  }
+]

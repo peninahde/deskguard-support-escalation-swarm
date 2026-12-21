@@ -1,0 +1,108 @@
+{
+  "scenario": "payment_outage",
+  "has_incident": true,
+  "incident": {
+    "affected_ticket_ids": [
+      "T-1012",
+      "T-1013",
+      "T-1014",
+      "T-1015",
+      "T-1017",
+      "T-1018",
+      "T-1020",
+      "T-1022",
+      "T-1024"
+    ],
+    "root_cause_service": "checkout-service",
+    "root_cause_code": "PAYMENT_GATEWAY_TIMEOUT",
+    "root_cause_log_id": "L-000134",
+    "first_error_time": "2026-03-12T09:15:02Z",
+    "causal_deploy_id": "d-2005",
+    "fix_deploy_id": "d-2006",
+    "fix_time": "2026-03-12T10:52:00Z",
+    "red_herring_deploy_ids": [
+      "d-2004"
+    ],
+    "symptom_services": [
+      "web-gateway",
+      "billing-api"
+    ]
+  },
+  "decoy_ticket_ids": [
+    "T-1007",
+    "T-1016",
+    "T-1021"
+  ],
+  "needs_human_ticket_ids": [
+    "T-1019",
+    "T-1021",
+    "T-1028"
+  ],
+  "not_covered_ticket_ids": [
+    "T-1005",
+    "T-1008",
+    "T-1010",
+    "T-1023",
+    "T-1030"
+  ],
+  "partially_covered_ticket_ids": [
+    "T-1027"
+  ],
+  "expected_categories": {
+    "T-1001": "account_access",
+    "T-1002": "billing",
+    "T-1003": "billing",
+    "T-1004": "data_export",
+    "T-1005": "feature_request",
+    "T-1006": "invoices",
+    "T-1007": "payment_failure",
+    "T-1008": "invoices",
+    "T-1009": "data_export",
+    "T-1010": "feature_request",
+    "T-1011": "billing",
+    "T-1012": "payment_failure",
+    "T-1013": "payment_failure",
+    "T-1014": "billing",
+    "T-1015": "payment_failure",
+    "T-1016": "billing",
+    "T-1017": "payment_failure",
+    "T-1018": "payment_failure",
+    "T-1019": "security",
+    "T-1020": "payment_failure",
+    "T-1021": "billing",
+    "T-1022": "billing",
+    "T-1023": "feature_request",
+    "T-1024": "payment_failure",
+    "T-1025": "account_access",
+    "T-1026": "payment_failure",
+    "T-1027": "invoices",
+    "T-1028": "legal",
+    "T-1029": "account_access",
+    "T-1030": "billing"
+  },
+  "expected_kb": {
+    "T-1001": "kb-001",
+    "T-1002": "kb-002",
+    "T-1003": "kb-002",
+    "T-1004": "kb-008",
+    "T-1006": "kb-003",
+    "T-1007": "kb-005",
+    "T-1009": "kb-008",
+    "T-1011": "kb-004",
+    "T-1012": "kb-005",
+    "T-1013": "kb-005",
+    "T-1014": "kb-005",
+    "T-1015": "kb-005",
+    "T-1016": "kb-007",
+    "T-1017": "kb-005",
+    "T-1018": "kb-005",
+    "T-1020": "kb-005",
+    "T-1021": "kb-004",
+    "T-1022": "kb-005",
+    "T-1024": "kb-005",
+    "T-1025": "kb-006",
+    "T-1026": "kb-005",
+    "T-1027": "kb-003",
+    "T-1029": "kb-001"
+  }
+}

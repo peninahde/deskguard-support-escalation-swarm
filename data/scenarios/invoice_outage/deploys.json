@@ -1,0 +1,30 @@
+[
+  {
+    "id": "d-6003",
+    "ts": "2026-03-19T06:20:00Z",
+    "service": "web-gateway",
+    "version": "v5.2.1",
+    "change_summary": "Tune connection pool size"
+  },
+  {
+    "id": "d-6004",
+    "ts": "2026-03-19T08:40:00Z",
+    "service": "auth-service",
+    "version": "v6.1.2",
+    "change_summary": "Change default session cookie flags"
+  },
+  {
+    "id": "d-6005",
+    "ts": "2026-03-19T10:03:00Z",
+    "service": "billing-api",
+    "version": "v4.10.0",
+    "change_summary": "Lower PDF render worker memory limit from 1024MB to 256MB"
+  },
+  {
+    "id": "d-6006",
+    "ts": "2026-03-19T11:32:00Z",
+    "service": "billing-api",
+    "version": "v4.10.1",
+    "change_summary": "Restore PDF render worker memory limit to 1024MB"
+  }
+]

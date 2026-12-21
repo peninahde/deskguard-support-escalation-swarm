@@ -1,0 +1,706 @@
+{"id": "L-000001", "ts": "2026-03-16T06:00:28Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 197ms", "region": "eu-west-1"}
+{"id": "L-000002", "ts": "2026-03-16T06:03:33Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 196ms", "region": "eu-west-1"}
+{"id": "L-000003", "ts": "2026-03-16T06:03:56Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 168ms", "region": "eu-west-1"}
+{"id": "L-000004", "ts": "2026-03-16T06:08:36Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 211ms", "region": "eu-west-1"}
+{"id": "L-000005", "ts": "2026-03-16T06:09:28Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 43ms", "region": "eu-west-1"}
+{"id": "L-000006", "ts": "2026-03-16T06:10:24Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 63ms", "region": "eu-west-1"}
+{"id": "L-000007", "ts": "2026-03-16T06:10:57Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 61ms", "region": "eu-west-1"}
+{"id": "L-000008", "ts": "2026-03-16T06:11:34Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 221ms", "region": "eu-west-1"}
+{"id": "L-000009", "ts": "2026-03-16T06:12:12Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 49ms", "region": "eu-west-1"}
+{"id": "L-000010", "ts": "2026-03-16T06:16:06Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 179ms", "region": "eu-west-1"}
+{"id": "L-000011", "ts": "2026-03-16T06:16:32Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 180ms", "region": "eu-west-1"}
+{"id": "L-000012", "ts": "2026-03-16T06:17:12Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 191ms", "region": "eu-west-1"}
+{"id": "L-000013", "ts": "2026-03-16T06:17:13Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 142ms", "region": "eu-west-1"}
+{"id": "L-000014", "ts": "2026-03-16T06:18:30Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 121ms", "region": "eu-west-1"}
+{"id": "L-000015", "ts": "2026-03-16T06:19:24Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 70ms", "region": "eu-west-1"}
+{"id": "L-000016", "ts": "2026-03-16T06:21:31Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 172ms", "region": "eu-west-1"}
+{"id": "L-000017", "ts": "2026-03-16T06:21:42Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 63ms", "region": "eu-west-1"}
+{"id": "L-000018", "ts": "2026-03-16T06:25:54Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 89ms", "region": "eu-west-1"}
+{"id": "L-000019", "ts": "2026-03-16T06:29:24Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 78ms", "region": "eu-west-1"}
+{"id": "L-000020", "ts": "2026-03-16T06:29:33Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 68ms", "region": "eu-west-1"}
+{"id": "L-000021", "ts": "2026-03-16T06:30:32Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 224ms", "region": "eu-west-1"}
+{"id": "L-000022", "ts": "2026-03-16T06:30:36Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 63ms", "region": "eu-west-1"}
+{"id": "L-000023", "ts": "2026-03-16T06:31:28Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000024", "ts": "2026-03-16T06:33:14Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 191ms", "region": "eu-west-1"}
+{"id": "L-000025", "ts": "2026-03-16T06:33:14Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000026", "ts": "2026-03-16T06:33:59Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 94ms", "region": "eu-west-1"}
+{"id": "L-000027", "ts": "2026-03-16T06:34:58Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 229ms", "region": "eu-west-1"}
+{"id": "L-000028", "ts": "2026-03-16T06:35:02Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000029", "ts": "2026-03-16T06:36:17Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 41ms", "region": "eu-west-1"}
+{"id": "L-000030", "ts": "2026-03-16T06:37:10Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000031", "ts": "2026-03-16T06:37:15Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 47ms", "region": "eu-west-1"}
+{"id": "L-000032", "ts": "2026-03-16T06:38:47Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000033", "ts": "2026-03-16T06:39:36Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000034", "ts": "2026-03-16T06:40:53Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000035", "ts": "2026-03-16T06:41:14Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000036", "ts": "2026-03-16T06:41:53Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 210ms", "region": "eu-west-1"}
+{"id": "L-000037", "ts": "2026-03-16T06:42:58Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 167ms", "region": "eu-west-1"}
+{"id": "L-000038", "ts": "2026-03-16T06:44:14Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000039", "ts": "2026-03-16T06:45:42Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000040", "ts": "2026-03-16T06:46:00Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000041", "ts": "2026-03-16T06:46:59Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 174ms", "region": "eu-west-1"}
+{"id": "L-000042", "ts": "2026-03-16T06:47:14Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000043", "ts": "2026-03-16T06:48:21Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000044", "ts": "2026-03-16T06:48:38Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 184ms", "region": "eu-west-1"}
+{"id": "L-000045", "ts": "2026-03-16T06:49:55Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000046", "ts": "2026-03-16T06:50:28Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 58ms", "region": "eu-west-1"}
+{"id": "L-000047", "ts": "2026-03-16T06:50:28Z", "service": "checkout-service", "level": "WARN", "code": "CARD_DECLINED", "message": "card declined by issuer decline_code=do_not_honor payment_id=pay_58143996", "region": "eu-west-1"}
+{"id": "L-000048", "ts": "2026-03-16T06:55:28Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000049", "ts": "2026-03-16T06:55:33Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 178ms", "region": "eu-west-1"}
+{"id": "L-000050", "ts": "2026-03-16T06:55:54Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 85ms", "region": "eu-west-1"}
+{"id": "L-000051", "ts": "2026-03-16T06:56:01Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 155ms", "region": "eu-west-1"}
+{"id": "L-000052", "ts": "2026-03-16T06:56:21Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 55ms", "region": "eu-west-1"}
+{"id": "L-000053", "ts": "2026-03-16T06:57:28Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 133ms", "region": "eu-west-1"}
+{"id": "L-000054", "ts": "2026-03-16T06:57:30Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 72ms", "region": "eu-west-1"}
+{"id": "L-000055", "ts": "2026-03-16T06:59:30Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000056", "ts": "2026-03-16T06:59:52Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 98ms", "region": "eu-west-1"}
+{"id": "L-000057", "ts": "2026-03-16T07:00:07Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 84ms", "region": "eu-west-1"}
+{"id": "L-000058", "ts": "2026-03-16T07:00:32Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000059", "ts": "2026-03-16T07:01:16Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000060", "ts": "2026-03-16T07:03:33Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000061", "ts": "2026-03-16T07:05:01Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 48ms", "region": "eu-west-1"}
+{"id": "L-000062", "ts": "2026-03-16T07:07:29Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000063", "ts": "2026-03-16T07:07:55Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 52ms", "region": "eu-west-1"}
+{"id": "L-000064", "ts": "2026-03-16T07:08:38Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000065", "ts": "2026-03-16T07:09:19Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 160ms", "region": "eu-west-1"}
+{"id": "L-000066", "ts": "2026-03-16T07:09:32Z", "service": "billing-api", "level": "WARN", "code": "TEMPLATE_CACHE_MISS", "message": "invoice template cache miss template=email_v2", "region": "eu-west-1"}
+{"id": "L-000067", "ts": "2026-03-16T07:11:05Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 207ms", "region": "eu-west-1"}
+{"id": "L-000068", "ts": "2026-03-16T07:11:31Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 46ms", "region": "eu-west-1"}
+{"id": "L-000069", "ts": "2026-03-16T07:12:20Z", "service": "notifications-service", "level": "ERROR", "code": "SMTP_TEMPFAIL", "message": "temporary SMTP failure, retried successfully", "region": "eu-west-1"}
+{"id": "L-000070", "ts": "2026-03-16T07:13:10Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 32ms", "region": "eu-west-1"}
+{"id": "L-000071", "ts": "2026-03-16T07:15:04Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 25ms", "region": "eu-west-1"}
+{"id": "L-000072", "ts": "2026-03-16T07:16:26Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 111ms", "region": "eu-west-1"}
+{"id": "L-000073", "ts": "2026-03-16T07:16:31Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 117ms", "region": "eu-west-1"}
+{"id": "L-000074", "ts": "2026-03-16T07:17:46Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 101ms", "region": "eu-west-1"}
+{"id": "L-000075", "ts": "2026-03-16T07:21:10Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 217ms", "region": "eu-west-1"}
+{"id": "L-000076", "ts": "2026-03-16T07:23:19Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 54ms", "region": "eu-west-1"}
+{"id": "L-000077", "ts": "2026-03-16T07:26:26Z", "service": "checkout-service", "level": "WARN", "code": "CARD_DECLINED", "message": "card declined by issuer decline_code=do_not_honor payment_id=pay_61636492", "region": "eu-west-1"}
+{"id": "L-000078", "ts": "2026-03-16T07:27:42Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 210ms", "region": "eu-west-1"}
+{"id": "L-000079", "ts": "2026-03-16T07:28:11Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 109ms", "region": "eu-west-1"}
+{"id": "L-000080", "ts": "2026-03-16T07:28:15Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 106ms", "region": "eu-west-1"}
+{"id": "L-000081", "ts": "2026-03-16T07:29:05Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 40ms", "region": "eu-west-1"}
+{"id": "L-000082", "ts": "2026-03-16T07:31:25Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 66ms", "region": "eu-west-1"}
+{"id": "L-000083", "ts": "2026-03-16T07:37:01Z", "service": "checkout-service", "level": "WARN", "code": "CARD_DECLINED", "message": "card declined by issuer decline_code=do_not_honor payment_id=pay_97505800", "region": "eu-west-1"}
+{"id": "L-000084", "ts": "2026-03-16T07:38:30Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 185ms", "region": "eu-west-1"}
+{"id": "L-000085", "ts": "2026-03-16T07:40:01Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 96ms", "region": "eu-west-1"}
+{"id": "L-000086", "ts": "2026-03-16T07:40:36Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 83ms", "region": "eu-west-1"}
+{"id": "L-000087", "ts": "2026-03-16T07:41:10Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 130ms", "region": "eu-west-1"}
+{"id": "L-000088", "ts": "2026-03-16T07:41:46Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 219ms", "region": "eu-west-1"}
+{"id": "L-000089", "ts": "2026-03-16T07:42:36Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 205ms", "region": "eu-west-1"}
+{"id": "L-000090", "ts": "2026-03-16T07:45:26Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 169ms", "region": "eu-west-1"}
+{"id": "L-000091", "ts": "2026-03-16T07:49:44Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 119ms", "region": "eu-west-1"}
+{"id": "L-000092", "ts": "2026-03-16T07:53:44Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 140ms", "region": "eu-west-1"}
+{"id": "L-000093", "ts": "2026-03-16T07:55:59Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 115ms", "region": "eu-west-1"}
+{"id": "L-000094", "ts": "2026-03-16T07:58:38Z", "service": "checkout-service", "level": "WARN", "code": "CARD_DECLINED", "message": "card declined by issuer decline_code=do_not_honor payment_id=pay_94396588", "region": "eu-west-1"}
+{"id": "L-000095", "ts": "2026-03-16T08:00:58Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 148ms", "region": "eu-west-1"}
+{"id": "L-000096", "ts": "2026-03-16T08:02:40Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 80ms", "region": "eu-west-1"}
+{"id": "L-000097", "ts": "2026-03-16T08:02:41Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_569695", "region": "eu-west-1"}
+{"id": "L-000098", "ts": "2026-03-16T08:02:44Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_705922", "region": "eu-west-1"}
+{"id": "L-000099", "ts": "2026-03-16T08:02:50Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000100", "ts": "2026-03-16T08:03:11Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000101", "ts": "2026-03-16T08:03:45Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000102", "ts": "2026-03-16T08:03:51Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_696578", "region": "eu-west-1"}
+{"id": "L-000103", "ts": "2026-03-16T08:04:03Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_874347", "region": "eu-west-1"}
+{"id": "L-000104", "ts": "2026-03-16T08:04:13Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000105", "ts": "2026-03-16T08:04:16Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000106", "ts": "2026-03-16T08:04:33Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 192ms", "region": "eu-west-1"}
+{"id": "L-000107", "ts": "2026-03-16T08:04:49Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 78ms", "region": "eu-west-1"}
+{"id": "L-000108", "ts": "2026-03-16T08:04:52Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 216ms", "region": "eu-west-1"}
+{"id": "L-000109", "ts": "2026-03-16T08:05:00Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_415493", "region": "eu-west-1"}
+{"id": "L-000110", "ts": "2026-03-16T08:05:32Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_939212", "region": "eu-west-1"}
+{"id": "L-000111", "ts": "2026-03-16T08:05:38Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_957677", "region": "eu-west-1"}
+{"id": "L-000112", "ts": "2026-03-16T08:05:41Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 175ms", "region": "eu-west-1"}
+{"id": "L-000113", "ts": "2026-03-16T08:05:48Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000114", "ts": "2026-03-16T08:05:55Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000115", "ts": "2026-03-16T08:06:01Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_400331", "region": "eu-west-1"}
+{"id": "L-000116", "ts": "2026-03-16T08:06:11Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000117", "ts": "2026-03-16T08:06:28Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000118", "ts": "2026-03-16T08:07:12Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_134683", "region": "eu-west-1"}
+{"id": "L-000119", "ts": "2026-03-16T08:07:17Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 109ms", "region": "eu-west-1"}
+{"id": "L-000120", "ts": "2026-03-16T08:07:17Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000121", "ts": "2026-03-16T08:07:28Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000122", "ts": "2026-03-16T08:07:28Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000123", "ts": "2026-03-16T08:07:43Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 145ms", "region": "eu-west-1"}
+{"id": "L-000124", "ts": "2026-03-16T08:07:44Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 92ms", "region": "eu-west-1"}
+{"id": "L-000125", "ts": "2026-03-16T08:08:01Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 199ms", "region": "eu-west-1"}
+{"id": "L-000126", "ts": "2026-03-16T08:08:19Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000127", "ts": "2026-03-16T08:08:29Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_170043", "region": "eu-west-1"}
+{"id": "L-000128", "ts": "2026-03-16T08:08:35Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000129", "ts": "2026-03-16T08:09:00Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000130", "ts": "2026-03-16T08:09:10Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 211ms", "region": "eu-west-1"}
+{"id": "L-000131", "ts": "2026-03-16T08:09:26Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000132", "ts": "2026-03-16T08:09:32Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_270997", "region": "eu-west-1"}
+{"id": "L-000133", "ts": "2026-03-16T08:10:43Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_911905", "region": "eu-west-1"}
+{"id": "L-000134", "ts": "2026-03-16T08:10:46Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000135", "ts": "2026-03-16T08:10:57Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000136", "ts": "2026-03-16T08:11:02Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_215555", "region": "eu-west-1"}
+{"id": "L-000137", "ts": "2026-03-16T08:11:36Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000138", "ts": "2026-03-16T08:11:49Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000139", "ts": "2026-03-16T08:12:14Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_205562", "region": "eu-west-1"}
+{"id": "L-000140", "ts": "2026-03-16T08:12:16Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000141", "ts": "2026-03-16T08:12:30Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000142", "ts": "2026-03-16T08:12:35Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000143", "ts": "2026-03-16T08:12:53Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_531207", "region": "eu-west-1"}
+{"id": "L-000144", "ts": "2026-03-16T08:13:00Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 148ms", "region": "eu-west-1"}
+{"id": "L-000145", "ts": "2026-03-16T08:13:03Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 69ms", "region": "eu-west-1"}
+{"id": "L-000146", "ts": "2026-03-16T08:13:18Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000147", "ts": "2026-03-16T08:13:19Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000148", "ts": "2026-03-16T08:13:20Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 224ms", "region": "eu-west-1"}
+{"id": "L-000149", "ts": "2026-03-16T08:13:28Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000150", "ts": "2026-03-16T08:13:35Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_852995", "region": "eu-west-1"}
+{"id": "L-000151", "ts": "2026-03-16T08:13:55Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_624818", "region": "eu-west-1"}
+{"id": "L-000152", "ts": "2026-03-16T08:14:00Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_896387", "region": "eu-west-1"}
+{"id": "L-000153", "ts": "2026-03-16T08:14:09Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000154", "ts": "2026-03-16T08:14:32Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000155", "ts": "2026-03-16T08:14:40Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_470734", "region": "eu-west-1"}
+{"id": "L-000156", "ts": "2026-03-16T08:14:41Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000157", "ts": "2026-03-16T08:15:16Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 112ms", "region": "eu-west-1"}
+{"id": "L-000158", "ts": "2026-03-16T08:15:36Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000159", "ts": "2026-03-16T08:15:40Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_492481", "region": "eu-west-1"}
+{"id": "L-000160", "ts": "2026-03-16T08:15:44Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000161", "ts": "2026-03-16T08:15:46Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_551613", "region": "eu-west-1"}
+{"id": "L-000162", "ts": "2026-03-16T08:16:02Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_923539", "region": "eu-west-1"}
+{"id": "L-000163", "ts": "2026-03-16T08:16:11Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000164", "ts": "2026-03-16T08:16:24Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000165", "ts": "2026-03-16T08:16:47Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000166", "ts": "2026-03-16T08:17:04Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_580041", "region": "eu-west-1"}
+{"id": "L-000167", "ts": "2026-03-16T08:17:18Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000168", "ts": "2026-03-16T08:17:35Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_760390", "region": "eu-west-1"}
+{"id": "L-000169", "ts": "2026-03-16T08:17:37Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000170", "ts": "2026-03-16T08:18:28Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_226907", "region": "eu-west-1"}
+{"id": "L-000171", "ts": "2026-03-16T08:18:30Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000172", "ts": "2026-03-16T08:18:31Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_531241", "region": "eu-west-1"}
+{"id": "L-000173", "ts": "2026-03-16T08:18:35Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 171ms", "region": "eu-west-1"}
+{"id": "L-000174", "ts": "2026-03-16T08:18:52Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000175", "ts": "2026-03-16T08:19:03Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_271889", "region": "eu-west-1"}
+{"id": "L-000176", "ts": "2026-03-16T08:19:35Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000177", "ts": "2026-03-16T08:19:38Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_610615", "region": "eu-west-1"}
+{"id": "L-000178", "ts": "2026-03-16T08:19:59Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000179", "ts": "2026-03-16T08:20:01Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 105ms", "region": "eu-west-1"}
+{"id": "L-000180", "ts": "2026-03-16T08:20:03Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000181", "ts": "2026-03-16T08:20:34Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 62ms", "region": "eu-west-1"}
+{"id": "L-000182", "ts": "2026-03-16T08:20:51Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_354455", "region": "eu-west-1"}
+{"id": "L-000183", "ts": "2026-03-16T08:20:54Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000184", "ts": "2026-03-16T08:21:03Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000185", "ts": "2026-03-16T08:21:33Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_521116", "region": "eu-west-1"}
+{"id": "L-000186", "ts": "2026-03-16T08:21:44Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000187", "ts": "2026-03-16T08:21:47Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_541250", "region": "eu-west-1"}
+{"id": "L-000188", "ts": "2026-03-16T08:21:50Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 164ms", "region": "eu-west-1"}
+{"id": "L-000189", "ts": "2026-03-16T08:21:53Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000190", "ts": "2026-03-16T08:22:12Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_608161", "region": "eu-west-1"}
+{"id": "L-000191", "ts": "2026-03-16T08:22:13Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_113618", "region": "eu-west-1"}
+{"id": "L-000192", "ts": "2026-03-16T08:22:22Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000193", "ts": "2026-03-16T08:22:51Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000194", "ts": "2026-03-16T08:23:06Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000195", "ts": "2026-03-16T08:23:07Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 22ms", "region": "eu-west-1"}
+{"id": "L-000196", "ts": "2026-03-16T08:23:36Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_731088", "region": "eu-west-1"}
+{"id": "L-000197", "ts": "2026-03-16T08:23:40Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000198", "ts": "2026-03-16T08:23:50Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 23ms", "region": "eu-west-1"}
+{"id": "L-000199", "ts": "2026-03-16T08:23:53Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000200", "ts": "2026-03-16T08:23:57Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_210427", "region": "eu-west-1"}
+{"id": "L-000201", "ts": "2026-03-16T08:24:02Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_393939", "region": "eu-west-1"}
+{"id": "L-000202", "ts": "2026-03-16T08:24:16Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_116414", "region": "eu-west-1"}
+{"id": "L-000203", "ts": "2026-03-16T08:24:34Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000204", "ts": "2026-03-16T08:24:36Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000205", "ts": "2026-03-16T08:24:46Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000206", "ts": "2026-03-16T08:25:00Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000207", "ts": "2026-03-16T08:25:03Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000208", "ts": "2026-03-16T08:25:30Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 159ms", "region": "eu-west-1"}
+{"id": "L-000209", "ts": "2026-03-16T08:25:38Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_353299", "region": "eu-west-1"}
+{"id": "L-000210", "ts": "2026-03-16T08:26:15Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000211", "ts": "2026-03-16T08:26:26Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 119ms", "region": "eu-west-1"}
+{"id": "L-000212", "ts": "2026-03-16T08:26:32Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_550239", "region": "eu-west-1"}
+{"id": "L-000213", "ts": "2026-03-16T08:26:58Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000214", "ts": "2026-03-16T08:27:00Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000215", "ts": "2026-03-16T08:27:01Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_706812", "region": "eu-west-1"}
+{"id": "L-000216", "ts": "2026-03-16T08:27:18Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 55ms", "region": "eu-west-1"}
+{"id": "L-000217", "ts": "2026-03-16T08:27:47Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000218", "ts": "2026-03-16T08:27:49Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_680752", "region": "eu-west-1"}
+{"id": "L-000219", "ts": "2026-03-16T08:28:12Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_103253", "region": "eu-west-1"}
+{"id": "L-000220", "ts": "2026-03-16T08:28:16Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_498032", "region": "eu-west-1"}
+{"id": "L-000221", "ts": "2026-03-16T08:28:19Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000222", "ts": "2026-03-16T08:28:43Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 68ms", "region": "eu-west-1"}
+{"id": "L-000223", "ts": "2026-03-16T08:28:58Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000224", "ts": "2026-03-16T08:29:39Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000225", "ts": "2026-03-16T08:29:49Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_785604", "region": "eu-west-1"}
+{"id": "L-000226", "ts": "2026-03-16T08:29:52Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000227", "ts": "2026-03-16T08:30:00Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000228", "ts": "2026-03-16T08:30:02Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 177ms", "region": "eu-west-1"}
+{"id": "L-000229", "ts": "2026-03-16T08:30:04Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 71ms", "region": "eu-west-1"}
+{"id": "L-000230", "ts": "2026-03-16T08:30:15Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000231", "ts": "2026-03-16T08:30:23Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 178ms", "region": "eu-west-1"}
+{"id": "L-000232", "ts": "2026-03-16T08:30:27Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_921430", "region": "eu-west-1"}
+{"id": "L-000233", "ts": "2026-03-16T08:30:35Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 43ms", "region": "eu-west-1"}
+{"id": "L-000234", "ts": "2026-03-16T08:30:38Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000235", "ts": "2026-03-16T08:30:57Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_952797", "region": "eu-west-1"}
+{"id": "L-000236", "ts": "2026-03-16T08:31:15Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000237", "ts": "2026-03-16T08:31:29Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_735923", "region": "eu-west-1"}
+{"id": "L-000238", "ts": "2026-03-16T08:31:40Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000239", "ts": "2026-03-16T08:31:59Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_455626", "region": "eu-west-1"}
+{"id": "L-000240", "ts": "2026-03-16T08:32:10Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000241", "ts": "2026-03-16T08:32:20Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 224ms", "region": "eu-west-1"}
+{"id": "L-000242", "ts": "2026-03-16T08:32:27Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000243", "ts": "2026-03-16T08:32:37Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_143470", "region": "eu-west-1"}
+{"id": "L-000244", "ts": "2026-03-16T08:32:44Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000245", "ts": "2026-03-16T08:33:06Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000246", "ts": "2026-03-16T08:33:46Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_921240", "region": "eu-west-1"}
+{"id": "L-000247", "ts": "2026-03-16T08:33:48Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000248", "ts": "2026-03-16T08:33:56Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_415741", "region": "eu-west-1"}
+{"id": "L-000249", "ts": "2026-03-16T08:34:01Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000250", "ts": "2026-03-16T08:34:11Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000251", "ts": "2026-03-16T08:34:29Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 188ms", "region": "eu-west-1"}
+{"id": "L-000252", "ts": "2026-03-16T08:34:45Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_923360", "region": "eu-west-1"}
+{"id": "L-000253", "ts": "2026-03-16T08:35:20Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000254", "ts": "2026-03-16T08:35:22Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000255", "ts": "2026-03-16T08:35:24Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_936717", "region": "eu-west-1"}
+{"id": "L-000256", "ts": "2026-03-16T08:35:34Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_593248", "region": "eu-west-1"}
+{"id": "L-000257", "ts": "2026-03-16T08:35:53Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000258", "ts": "2026-03-16T08:36:05Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_809702", "region": "eu-west-1"}
+{"id": "L-000259", "ts": "2026-03-16T08:36:10Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000260", "ts": "2026-03-16T08:36:15Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_318154", "region": "eu-west-1"}
+{"id": "L-000261", "ts": "2026-03-16T08:36:17Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000262", "ts": "2026-03-16T08:36:41Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000263", "ts": "2026-03-16T08:37:03Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000264", "ts": "2026-03-16T08:37:04Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_276777", "region": "eu-west-1"}
+{"id": "L-000265", "ts": "2026-03-16T08:37:05Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_830493", "region": "eu-west-1"}
+{"id": "L-000266", "ts": "2026-03-16T08:37:07Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000267", "ts": "2026-03-16T08:37:17Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 115ms", "region": "eu-west-1"}
+{"id": "L-000268", "ts": "2026-03-16T08:37:35Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000269", "ts": "2026-03-16T08:38:19Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000270", "ts": "2026-03-16T08:38:38Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000271", "ts": "2026-03-16T08:38:40Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_672452", "region": "eu-west-1"}
+{"id": "L-000272", "ts": "2026-03-16T08:38:52Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_690762", "region": "eu-west-1"}
+{"id": "L-000273", "ts": "2026-03-16T08:38:53Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000274", "ts": "2026-03-16T08:39:22Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 216ms", "region": "eu-west-1"}
+{"id": "L-000275", "ts": "2026-03-16T08:39:22Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000276", "ts": "2026-03-16T08:39:31Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_343710", "region": "eu-west-1"}
+{"id": "L-000277", "ts": "2026-03-16T08:39:34Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000278", "ts": "2026-03-16T08:39:40Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000279", "ts": "2026-03-16T08:40:03Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_405890", "region": "eu-west-1"}
+{"id": "L-000280", "ts": "2026-03-16T08:40:04Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000281", "ts": "2026-03-16T08:40:07Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 44ms", "region": "eu-west-1"}
+{"id": "L-000282", "ts": "2026-03-16T08:40:31Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_954759", "region": "eu-west-1"}
+{"id": "L-000283", "ts": "2026-03-16T08:40:37Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000284", "ts": "2026-03-16T08:40:56Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000285", "ts": "2026-03-16T08:41:02Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_358861", "region": "eu-west-1"}
+{"id": "L-000286", "ts": "2026-03-16T08:41:28Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000287", "ts": "2026-03-16T08:41:39Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 166ms", "region": "eu-west-1"}
+{"id": "L-000288", "ts": "2026-03-16T08:41:51Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000289", "ts": "2026-03-16T08:41:53Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_514736", "region": "eu-west-1"}
+{"id": "L-000290", "ts": "2026-03-16T08:42:10Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 220ms", "region": "eu-west-1"}
+{"id": "L-000291", "ts": "2026-03-16T08:42:29Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000292", "ts": "2026-03-16T08:42:43Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000293", "ts": "2026-03-16T08:42:51Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_759385", "region": "eu-west-1"}
+{"id": "L-000294", "ts": "2026-03-16T08:43:05Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000295", "ts": "2026-03-16T08:43:42Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000296", "ts": "2026-03-16T08:43:44Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_490015", "region": "eu-west-1"}
+{"id": "L-000297", "ts": "2026-03-16T08:43:48Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_313165", "region": "eu-west-1"}
+{"id": "L-000298", "ts": "2026-03-16T08:44:28Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000299", "ts": "2026-03-16T08:44:32Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_529424", "region": "eu-west-1"}
+{"id": "L-000300", "ts": "2026-03-16T08:44:43Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000301", "ts": "2026-03-16T08:44:50Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_654400", "region": "eu-west-1"}
+{"id": "L-000302", "ts": "2026-03-16T08:45:19Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_357624", "region": "eu-west-1"}
+{"id": "L-000303", "ts": "2026-03-16T08:45:22Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 52ms", "region": "eu-west-1"}
+{"id": "L-000304", "ts": "2026-03-16T08:45:36Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000305", "ts": "2026-03-16T08:45:41Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 92ms", "region": "eu-west-1"}
+{"id": "L-000306", "ts": "2026-03-16T08:45:53Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000307", "ts": "2026-03-16T08:45:59Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000308", "ts": "2026-03-16T08:46:33Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_484610", "region": "eu-west-1"}
+{"id": "L-000309", "ts": "2026-03-16T08:46:52Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000310", "ts": "2026-03-16T08:46:57Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000311", "ts": "2026-03-16T08:46:59Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000312", "ts": "2026-03-16T08:47:01Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000313", "ts": "2026-03-16T08:47:02Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_659726", "region": "eu-west-1"}
+{"id": "L-000314", "ts": "2026-03-16T08:47:10Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 148ms", "region": "eu-west-1"}
+{"id": "L-000315", "ts": "2026-03-16T08:47:11Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000316", "ts": "2026-03-16T08:47:32Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000317", "ts": "2026-03-16T08:48:37Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_125467", "region": "eu-west-1"}
+{"id": "L-000318", "ts": "2026-03-16T08:48:52Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000319", "ts": "2026-03-16T08:48:59Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000320", "ts": "2026-03-16T08:49:19Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_769711", "region": "eu-west-1"}
+{"id": "L-000321", "ts": "2026-03-16T08:49:22Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000322", "ts": "2026-03-16T08:49:37Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000323", "ts": "2026-03-16T08:50:06Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000324", "ts": "2026-03-16T08:50:19Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_291729", "region": "eu-west-1"}
+{"id": "L-000325", "ts": "2026-03-16T08:50:52Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000326", "ts": "2026-03-16T08:51:03Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000327", "ts": "2026-03-16T08:51:11Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000328", "ts": "2026-03-16T08:51:25Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_247256", "region": "eu-west-1"}
+{"id": "L-000329", "ts": "2026-03-16T08:51:42Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_611004", "region": "eu-west-1"}
+{"id": "L-000330", "ts": "2026-03-16T08:52:17Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 22ms", "region": "eu-west-1"}
+{"id": "L-000331", "ts": "2026-03-16T08:52:23Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000332", "ts": "2026-03-16T08:52:30Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_733804", "region": "eu-west-1"}
+{"id": "L-000333", "ts": "2026-03-16T08:52:30Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000334", "ts": "2026-03-16T08:52:50Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000335", "ts": "2026-03-16T08:53:04Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000336", "ts": "2026-03-16T08:53:05Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_253120", "region": "eu-west-1"}
+{"id": "L-000337", "ts": "2026-03-16T08:53:06Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 143ms", "region": "eu-west-1"}
+{"id": "L-000338", "ts": "2026-03-16T08:53:16Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000339", "ts": "2026-03-16T08:54:14Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000340", "ts": "2026-03-16T08:54:15Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_544103", "region": "eu-west-1"}
+{"id": "L-000341", "ts": "2026-03-16T08:54:37Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000342", "ts": "2026-03-16T08:55:14Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000343", "ts": "2026-03-16T08:55:29Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_573967", "region": "eu-west-1"}
+{"id": "L-000344", "ts": "2026-03-16T08:55:30Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000345", "ts": "2026-03-16T08:55:33Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_589691", "region": "eu-west-1"}
+{"id": "L-000346", "ts": "2026-03-16T08:55:53Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000347", "ts": "2026-03-16T08:55:56Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 45ms", "region": "eu-west-1"}
+{"id": "L-000348", "ts": "2026-03-16T08:56:07Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000349", "ts": "2026-03-16T08:56:09Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000350", "ts": "2026-03-16T08:56:34Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_531160", "region": "eu-west-1"}
+{"id": "L-000351", "ts": "2026-03-16T08:56:48Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000352", "ts": "2026-03-16T08:56:50Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_676871", "region": "eu-west-1"}
+{"id": "L-000353", "ts": "2026-03-16T08:57:12Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_790377", "region": "eu-west-1"}
+{"id": "L-000354", "ts": "2026-03-16T08:57:17Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_662537", "region": "eu-west-1"}
+{"id": "L-000355", "ts": "2026-03-16T08:57:19Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000356", "ts": "2026-03-16T08:57:21Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000357", "ts": "2026-03-16T08:57:42Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000358", "ts": "2026-03-16T08:58:06Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000359", "ts": "2026-03-16T08:58:11Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_880263", "region": "eu-west-1"}
+{"id": "L-000360", "ts": "2026-03-16T08:58:27Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000361", "ts": "2026-03-16T08:58:28Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_160208", "region": "eu-west-1"}
+{"id": "L-000362", "ts": "2026-03-16T08:58:50Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000363", "ts": "2026-03-16T08:58:57Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 166ms", "region": "eu-west-1"}
+{"id": "L-000364", "ts": "2026-03-16T08:59:17Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000365", "ts": "2026-03-16T08:59:30Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 109ms", "region": "eu-west-1"}
+{"id": "L-000366", "ts": "2026-03-16T08:59:31Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000367", "ts": "2026-03-16T08:59:33Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_635974", "region": "eu-west-1"}
+{"id": "L-000368", "ts": "2026-03-16T08:59:34Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_651760", "region": "eu-west-1"}
+{"id": "L-000369", "ts": "2026-03-16T08:59:49Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000370", "ts": "2026-03-16T09:00:04Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_942722", "region": "eu-west-1"}
+{"id": "L-000371", "ts": "2026-03-16T09:00:15Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000372", "ts": "2026-03-16T09:00:35Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_501904", "region": "eu-west-1"}
+{"id": "L-000373", "ts": "2026-03-16T09:00:39Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000374", "ts": "2026-03-16T09:00:39Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000375", "ts": "2026-03-16T09:01:10Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_944098", "region": "eu-west-1"}
+{"id": "L-000376", "ts": "2026-03-16T09:01:16Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000377", "ts": "2026-03-16T09:01:55Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000378", "ts": "2026-03-16T09:02:12Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 114ms", "region": "eu-west-1"}
+{"id": "L-000379", "ts": "2026-03-16T09:02:12Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000380", "ts": "2026-03-16T09:02:15Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 23ms", "region": "eu-west-1"}
+{"id": "L-000381", "ts": "2026-03-16T09:02:27Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_934724", "region": "eu-west-1"}
+{"id": "L-000382", "ts": "2026-03-16T09:02:34Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000383", "ts": "2026-03-16T09:03:01Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_957799", "region": "eu-west-1"}
+{"id": "L-000384", "ts": "2026-03-16T09:03:04Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000385", "ts": "2026-03-16T09:03:26Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 18ms", "region": "eu-west-1"}
+{"id": "L-000386", "ts": "2026-03-16T09:03:29Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000387", "ts": "2026-03-16T09:03:34Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 211ms", "region": "eu-west-1"}
+{"id": "L-000388", "ts": "2026-03-16T09:03:51Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_507761", "region": "eu-west-1"}
+{"id": "L-000389", "ts": "2026-03-16T09:04:06Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 216ms", "region": "eu-west-1"}
+{"id": "L-000390", "ts": "2026-03-16T09:04:17Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000391", "ts": "2026-03-16T09:04:28Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_348860", "region": "eu-west-1"}
+{"id": "L-000392", "ts": "2026-03-16T09:04:48Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_110710", "region": "eu-west-1"}
+{"id": "L-000393", "ts": "2026-03-16T09:04:49Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000394", "ts": "2026-03-16T09:05:11Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000395", "ts": "2026-03-16T09:05:14Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000396", "ts": "2026-03-16T09:05:20Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000397", "ts": "2026-03-16T09:05:32Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_963541", "region": "eu-west-1"}
+{"id": "L-000398", "ts": "2026-03-16T09:05:49Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_177168", "region": "eu-west-1"}
+{"id": "L-000399", "ts": "2026-03-16T09:06:10Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_200629", "region": "eu-west-1"}
+{"id": "L-000400", "ts": "2026-03-16T09:06:30Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000401", "ts": "2026-03-16T09:06:58Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000402", "ts": "2026-03-16T09:07:02Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000403", "ts": "2026-03-16T09:07:02Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000404", "ts": "2026-03-16T09:07:16Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_243480", "region": "eu-west-1"}
+{"id": "L-000405", "ts": "2026-03-16T09:07:20Z", "service": "billing-api", "level": "WARN", "code": "SLOW_QUERY", "message": "query took 473ms on invoices table", "region": "eu-west-1"}
+{"id": "L-000406", "ts": "2026-03-16T09:07:42Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_781025", "region": "eu-west-1"}
+{"id": "L-000407", "ts": "2026-03-16T09:08:02Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_701286", "region": "eu-west-1"}
+{"id": "L-000408", "ts": "2026-03-16T09:08:06Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_964600", "region": "eu-west-1"}
+{"id": "L-000409", "ts": "2026-03-16T09:08:14Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000410", "ts": "2026-03-16T09:08:20Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 153ms", "region": "eu-west-1"}
+{"id": "L-000411", "ts": "2026-03-16T09:08:28Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 65ms", "region": "eu-west-1"}
+{"id": "L-000412", "ts": "2026-03-16T09:08:29Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000413", "ts": "2026-03-16T09:09:04Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 178ms", "region": "eu-west-1"}
+{"id": "L-000414", "ts": "2026-03-16T09:09:18Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000415", "ts": "2026-03-16T09:09:39Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_183900", "region": "eu-west-1"}
+{"id": "L-000416", "ts": "2026-03-16T09:09:43Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000417", "ts": "2026-03-16T09:09:48Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_347941", "region": "eu-west-1"}
+{"id": "L-000418", "ts": "2026-03-16T09:10:04Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000419", "ts": "2026-03-16T09:10:23Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_308447", "region": "eu-west-1"}
+{"id": "L-000420", "ts": "2026-03-16T09:10:26Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000421", "ts": "2026-03-16T09:10:54Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_537201", "region": "eu-west-1"}
+{"id": "L-000422", "ts": "2026-03-16T09:10:58Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000423", "ts": "2026-03-16T09:11:09Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_845555", "region": "eu-west-1"}
+{"id": "L-000424", "ts": "2026-03-16T09:11:15Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_872163", "region": "eu-west-1"}
+{"id": "L-000425", "ts": "2026-03-16T09:11:46Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000426", "ts": "2026-03-16T09:11:52Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000427", "ts": "2026-03-16T09:11:55Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000428", "ts": "2026-03-16T09:12:14Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000429", "ts": "2026-03-16T09:12:28Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000430", "ts": "2026-03-16T09:12:39Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 197ms", "region": "eu-west-1"}
+{"id": "L-000431", "ts": "2026-03-16T09:12:41Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_314212", "region": "eu-west-1"}
+{"id": "L-000432", "ts": "2026-03-16T09:12:49Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_903297", "region": "eu-west-1"}
+{"id": "L-000433", "ts": "2026-03-16T09:13:07Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000434", "ts": "2026-03-16T09:13:09Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000435", "ts": "2026-03-16T09:13:51Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_885187", "region": "eu-west-1"}
+{"id": "L-000436", "ts": "2026-03-16T09:13:53Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000437", "ts": "2026-03-16T09:14:24Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000438", "ts": "2026-03-16T09:14:31Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 124ms", "region": "eu-west-1"}
+{"id": "L-000439", "ts": "2026-03-16T09:14:39Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000440", "ts": "2026-03-16T09:14:51Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_237117", "region": "eu-west-1"}
+{"id": "L-000441", "ts": "2026-03-16T09:15:14Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_338555", "region": "eu-west-1"}
+{"id": "L-000442", "ts": "2026-03-16T09:15:24Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000443", "ts": "2026-03-16T09:15:49Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000444", "ts": "2026-03-16T09:15:58Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000445", "ts": "2026-03-16T09:16:08Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000446", "ts": "2026-03-16T09:16:18Z", "service": "billing-api", "level": "WARN", "code": "SLOW_QUERY", "message": "query took 883ms on invoices table", "region": "eu-west-1"}
+{"id": "L-000447", "ts": "2026-03-16T09:16:27Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000448", "ts": "2026-03-16T09:16:31Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000449", "ts": "2026-03-16T09:16:43Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 145ms", "region": "eu-west-1"}
+{"id": "L-000450", "ts": "2026-03-16T09:16:58Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_906272", "region": "eu-west-1"}
+{"id": "L-000451", "ts": "2026-03-16T09:16:59Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_958282", "region": "eu-west-1"}
+{"id": "L-000452", "ts": "2026-03-16T09:17:00Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_527235", "region": "eu-west-1"}
+{"id": "L-000453", "ts": "2026-03-16T09:17:00Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000454", "ts": "2026-03-16T09:17:18Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000455", "ts": "2026-03-16T09:17:26Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 72ms", "region": "eu-west-1"}
+{"id": "L-000456", "ts": "2026-03-16T09:17:32Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000457", "ts": "2026-03-16T09:17:45Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 53ms", "region": "eu-west-1"}
+{"id": "L-000458", "ts": "2026-03-16T09:17:57Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 122ms", "region": "eu-west-1"}
+{"id": "L-000459", "ts": "2026-03-16T09:18:06Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000460", "ts": "2026-03-16T09:18:35Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_581523", "region": "eu-west-1"}
+{"id": "L-000461", "ts": "2026-03-16T09:18:50Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000462", "ts": "2026-03-16T09:18:57Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 131ms", "region": "eu-west-1"}
+{"id": "L-000463", "ts": "2026-03-16T09:18:59Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000464", "ts": "2026-03-16T09:19:03Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000465", "ts": "2026-03-16T09:19:13Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_776042", "region": "eu-west-1"}
+{"id": "L-000466", "ts": "2026-03-16T09:19:19Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000467", "ts": "2026-03-16T09:19:35Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 106ms", "region": "eu-west-1"}
+{"id": "L-000468", "ts": "2026-03-16T09:20:01Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_691083", "region": "eu-west-1"}
+{"id": "L-000469", "ts": "2026-03-16T09:20:02Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000470", "ts": "2026-03-16T09:20:12Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000471", "ts": "2026-03-16T09:20:27Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 182ms", "region": "eu-west-1"}
+{"id": "L-000472", "ts": "2026-03-16T09:20:45Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_751082", "region": "eu-west-1"}
+{"id": "L-000473", "ts": "2026-03-16T09:20:57Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000474", "ts": "2026-03-16T09:21:16Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_352946", "region": "eu-west-1"}
+{"id": "L-000475", "ts": "2026-03-16T09:21:34Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000476", "ts": "2026-03-16T09:21:34Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_948799", "region": "eu-west-1"}
+{"id": "L-000477", "ts": "2026-03-16T09:21:39Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000478", "ts": "2026-03-16T09:22:02Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_563415", "region": "eu-west-1"}
+{"id": "L-000479", "ts": "2026-03-16T09:22:03Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000480", "ts": "2026-03-16T09:22:23Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_216638", "region": "eu-west-1"}
+{"id": "L-000481", "ts": "2026-03-16T09:22:40Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 131ms", "region": "eu-west-1"}
+{"id": "L-000482", "ts": "2026-03-16T09:22:58Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000483", "ts": "2026-03-16T09:23:16Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000484", "ts": "2026-03-16T09:23:28Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_843512", "region": "eu-west-1"}
+{"id": "L-000485", "ts": "2026-03-16T09:23:31Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 143ms", "region": "eu-west-1"}
+{"id": "L-000486", "ts": "2026-03-16T09:23:35Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000487", "ts": "2026-03-16T09:24:16Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000488", "ts": "2026-03-16T09:24:26Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 92ms", "region": "eu-west-1"}
+{"id": "L-000489", "ts": "2026-03-16T09:24:33Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_722269", "region": "eu-west-1"}
+{"id": "L-000490", "ts": "2026-03-16T09:24:43Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000491", "ts": "2026-03-16T09:24:51Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_728266", "region": "eu-west-1"}
+{"id": "L-000492", "ts": "2026-03-16T09:25:02Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_656492", "region": "eu-west-1"}
+{"id": "L-000493", "ts": "2026-03-16T09:25:02Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000494", "ts": "2026-03-16T09:25:18Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_416730", "region": "eu-west-1"}
+{"id": "L-000495", "ts": "2026-03-16T09:25:43Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000496", "ts": "2026-03-16T09:26:09Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_153402", "region": "eu-west-1"}
+{"id": "L-000497", "ts": "2026-03-16T09:26:16Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000498", "ts": "2026-03-16T09:26:26Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000499", "ts": "2026-03-16T09:26:49Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 237ms", "region": "eu-west-1"}
+{"id": "L-000500", "ts": "2026-03-16T09:27:24Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000501", "ts": "2026-03-16T09:27:27Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_301141", "region": "eu-west-1"}
+{"id": "L-000502", "ts": "2026-03-16T09:27:57Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000503", "ts": "2026-03-16T09:28:08Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000504", "ts": "2026-03-16T09:28:22Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000505", "ts": "2026-03-16T09:28:28Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_362980", "region": "eu-west-1"}
+{"id": "L-000506", "ts": "2026-03-16T09:28:54Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000507", "ts": "2026-03-16T09:29:01Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_397247", "region": "eu-west-1"}
+{"id": "L-000508", "ts": "2026-03-16T09:29:11Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 190ms", "region": "eu-west-1"}
+{"id": "L-000509", "ts": "2026-03-16T09:29:11Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 234ms", "region": "eu-west-1"}
+{"id": "L-000510", "ts": "2026-03-16T09:29:37Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000511", "ts": "2026-03-16T09:29:52Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 185ms", "region": "eu-west-1"}
+{"id": "L-000512", "ts": "2026-03-16T09:29:52Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000513", "ts": "2026-03-16T09:30:06Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000514", "ts": "2026-03-16T09:30:33Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000515", "ts": "2026-03-16T09:30:40Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 46ms", "region": "eu-west-1"}
+{"id": "L-000516", "ts": "2026-03-16T09:30:41Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000517", "ts": "2026-03-16T09:30:43Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_692861", "region": "eu-west-1"}
+{"id": "L-000518", "ts": "2026-03-16T09:30:47Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_552040", "region": "eu-west-1"}
+{"id": "L-000519", "ts": "2026-03-16T09:31:18Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_524175", "region": "eu-west-1"}
+{"id": "L-000520", "ts": "2026-03-16T09:31:26Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000521", "ts": "2026-03-16T09:31:35Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_739440", "region": "eu-west-1"}
+{"id": "L-000522", "ts": "2026-03-16T09:31:38Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000523", "ts": "2026-03-16T09:31:49Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000524", "ts": "2026-03-16T09:32:10Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000525", "ts": "2026-03-16T09:32:15Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000526", "ts": "2026-03-16T09:32:37Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_521117", "region": "eu-west-1"}
+{"id": "L-000527", "ts": "2026-03-16T09:32:41Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 49ms", "region": "eu-west-1"}
+{"id": "L-000528", "ts": "2026-03-16T09:33:08Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000529", "ts": "2026-03-16T09:33:12Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_539717", "region": "eu-west-1"}
+{"id": "L-000530", "ts": "2026-03-16T09:33:26Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000531", "ts": "2026-03-16T09:33:31Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_815424", "region": "eu-west-1"}
+{"id": "L-000532", "ts": "2026-03-16T09:33:47Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000533", "ts": "2026-03-16T09:34:04Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000534", "ts": "2026-03-16T09:34:15Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000535", "ts": "2026-03-16T09:34:25Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_745184", "region": "eu-west-1"}
+{"id": "L-000536", "ts": "2026-03-16T09:34:27Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 115ms", "region": "eu-west-1"}
+{"id": "L-000537", "ts": "2026-03-16T09:34:28Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000538", "ts": "2026-03-16T09:35:01Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000539", "ts": "2026-03-16T09:35:38Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000540", "ts": "2026-03-16T09:35:49Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000541", "ts": "2026-03-16T09:35:50Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_948865", "region": "eu-west-1"}
+{"id": "L-000542", "ts": "2026-03-16T09:35:52Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_178108", "region": "eu-west-1"}
+{"id": "L-000543", "ts": "2026-03-16T09:36:06Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000544", "ts": "2026-03-16T09:36:11Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_598468", "region": "eu-west-1"}
+{"id": "L-000545", "ts": "2026-03-16T09:36:13Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_494431", "region": "eu-west-1"}
+{"id": "L-000546", "ts": "2026-03-16T09:36:31Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000547", "ts": "2026-03-16T09:36:47Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000548", "ts": "2026-03-16T09:37:05Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_264491", "region": "eu-west-1"}
+{"id": "L-000549", "ts": "2026-03-16T09:37:26Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 129ms", "region": "eu-west-1"}
+{"id": "L-000550", "ts": "2026-03-16T09:37:26Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000551", "ts": "2026-03-16T09:37:30Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000552", "ts": "2026-03-16T09:37:43Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_135034", "region": "eu-west-1"}
+{"id": "L-000553", "ts": "2026-03-16T09:38:04Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000554", "ts": "2026-03-16T09:38:11Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000555", "ts": "2026-03-16T09:38:18Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_159189", "region": "eu-west-1"}
+{"id": "L-000556", "ts": "2026-03-16T09:38:40Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000557", "ts": "2026-03-16T09:38:44Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_556986", "region": "eu-west-1"}
+{"id": "L-000558", "ts": "2026-03-16T09:39:09Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_388660", "region": "eu-west-1"}
+{"id": "L-000559", "ts": "2026-03-16T09:39:10Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 147ms", "region": "eu-west-1"}
+{"id": "L-000560", "ts": "2026-03-16T09:39:27Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000561", "ts": "2026-03-16T09:39:36Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000562", "ts": "2026-03-16T09:39:42Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000563", "ts": "2026-03-16T09:39:42Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_665291", "region": "eu-west-1"}
+{"id": "L-000564", "ts": "2026-03-16T09:40:01Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000565", "ts": "2026-03-16T09:40:26Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_320463", "region": "eu-west-1"}
+{"id": "L-000566", "ts": "2026-03-16T09:40:33Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000567", "ts": "2026-03-16T09:40:38Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_102909", "region": "eu-west-1"}
+{"id": "L-000568", "ts": "2026-03-16T09:40:55Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 28ms", "region": "eu-west-1"}
+{"id": "L-000569", "ts": "2026-03-16T09:41:00Z", "service": "auth-service", "level": "ERROR", "code": "TOKEN_SIGNATURE_INVALID", "message": "JWT signature verification failed: unknown key id kid=2026-03-b user=usr_734272", "region": "eu-west-1"}
+{"id": "L-000570", "ts": "2026-03-16T09:41:10Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 169ms", "region": "eu-west-1"}
+{"id": "L-000571", "ts": "2026-03-16T09:41:10Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 155ms", "region": "eu-west-1"}
+{"id": "L-000572", "ts": "2026-03-16T09:41:19Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000573", "ts": "2026-03-16T09:41:22Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000574", "ts": "2026-03-16T09:41:57Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000575", "ts": "2026-03-16T09:42:09Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000576", "ts": "2026-03-16T09:42:15Z", "service": "checkout-service", "level": "WARN", "code": "SESSION_REJECTED", "message": "session token rejected for user=usr_594133", "region": "eu-west-1"}
+{"id": "L-000577", "ts": "2026-03-16T09:42:23Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 57ms", "region": "eu-west-1"}
+{"id": "L-000578", "ts": "2026-03-16T09:42:39Z", "service": "web-gateway", "level": "ERROR", "code": "UPSTREAM_401", "message": "401 from auth-service on GET /v1/session", "region": "eu-west-1"}
+{"id": "L-000579", "ts": "2026-03-16T09:43:56Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 69ms", "region": "eu-west-1"}
+{"id": "L-000580", "ts": "2026-03-16T09:44:24Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 131ms", "region": "eu-west-1"}
+{"id": "L-000581", "ts": "2026-03-16T09:45:51Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 206ms", "region": "eu-west-1"}
+{"id": "L-000582", "ts": "2026-03-16T09:46:32Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 120ms", "region": "eu-west-1"}
+{"id": "L-000583", "ts": "2026-03-16T09:47:04Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 199ms", "region": "eu-west-1"}
+{"id": "L-000584", "ts": "2026-03-16T09:49:10Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 176ms", "region": "eu-west-1"}
+{"id": "L-000585", "ts": "2026-03-16T09:49:10Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 143ms", "region": "eu-west-1"}
+{"id": "L-000586", "ts": "2026-03-16T09:50:08Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 219ms", "region": "eu-west-1"}
+{"id": "L-000587", "ts": "2026-03-16T09:51:04Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 82ms", "region": "eu-west-1"}
+{"id": "L-000588", "ts": "2026-03-16T09:53:27Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 154ms", "region": "eu-west-1"}
+{"id": "L-000589", "ts": "2026-03-16T09:55:29Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 208ms", "region": "eu-west-1"}
+{"id": "L-000590", "ts": "2026-03-16T09:55:58Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 58ms", "region": "eu-west-1"}
+{"id": "L-000591", "ts": "2026-03-16T09:56:31Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 94ms", "region": "eu-west-1"}
+{"id": "L-000592", "ts": "2026-03-16T09:56:58Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 206ms", "region": "eu-west-1"}
+{"id": "L-000593", "ts": "2026-03-16T09:57:43Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 214ms", "region": "eu-west-1"}
+{"id": "L-000594", "ts": "2026-03-16T09:58:37Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 73ms", "region": "eu-west-1"}
+{"id": "L-000595", "ts": "2026-03-16T09:59:39Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 64ms", "region": "eu-west-1"}
+{"id": "L-000596", "ts": "2026-03-16T10:02:39Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 200ms", "region": "eu-west-1"}
+{"id": "L-000597", "ts": "2026-03-16T10:03:04Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 55ms", "region": "eu-west-1"}
+{"id": "L-000598", "ts": "2026-03-16T10:04:45Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 179ms", "region": "eu-west-1"}
+{"id": "L-000599", "ts": "2026-03-16T10:08:41Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 189ms", "region": "eu-west-1"}
+{"id": "L-000600", "ts": "2026-03-16T10:09:06Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 184ms", "region": "eu-west-1"}
+{"id": "L-000601", "ts": "2026-03-16T10:09:31Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 54ms", "region": "eu-west-1"}
+{"id": "L-000602", "ts": "2026-03-16T10:10:56Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 157ms", "region": "eu-west-1"}
+{"id": "L-000603", "ts": "2026-03-16T10:13:31Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 193ms", "region": "eu-west-1"}
+{"id": "L-000604", "ts": "2026-03-16T10:13:41Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 181ms", "region": "eu-west-1"}
+{"id": "L-000605", "ts": "2026-03-16T10:17:37Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 151ms", "region": "eu-west-1"}
+{"id": "L-000606", "ts": "2026-03-16T10:20:55Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 68ms", "region": "eu-west-1"}
+{"id": "L-000607", "ts": "2026-03-16T10:21:50Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 197ms", "region": "eu-west-1"}
+{"id": "L-000608", "ts": "2026-03-16T10:22:22Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 151ms", "region": "eu-west-1"}
+{"id": "L-000609", "ts": "2026-03-16T10:24:24Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 65ms", "region": "eu-west-1"}
+{"id": "L-000610", "ts": "2026-03-16T10:26:36Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 228ms", "region": "eu-west-1"}
+{"id": "L-000611", "ts": "2026-03-16T10:28:12Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 239ms", "region": "eu-west-1"}
+{"id": "L-000612", "ts": "2026-03-16T10:29:50Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 191ms", "region": "eu-west-1"}
+{"id": "L-000613", "ts": "2026-03-16T10:30:39Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 18ms", "region": "eu-west-1"}
+{"id": "L-000614", "ts": "2026-03-16T10:33:21Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 71ms", "region": "eu-west-1"}
+{"id": "L-000615", "ts": "2026-03-16T10:38:55Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 132ms", "region": "eu-west-1"}
+{"id": "L-000616", "ts": "2026-03-16T10:50:00Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 121ms", "region": "eu-west-1"}
+{"id": "L-000617", "ts": "2026-03-16T10:50:43Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 69ms", "region": "eu-west-1"}
+{"id": "L-000618", "ts": "2026-03-16T10:52:36Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 234ms", "region": "eu-west-1"}
+{"id": "L-000619", "ts": "2026-03-16T10:54:49Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 94ms", "region": "eu-west-1"}
+{"id": "L-000620", "ts": "2026-03-16T10:57:11Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 174ms", "region": "eu-west-1"}
+{"id": "L-000621", "ts": "2026-03-16T11:02:28Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 218ms", "region": "eu-west-1"}
+{"id": "L-000622", "ts": "2026-03-16T11:03:35Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 152ms", "region": "eu-west-1"}
+{"id": "L-000623", "ts": "2026-03-16T11:07:22Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 143ms", "region": "eu-west-1"}
+{"id": "L-000624", "ts": "2026-03-16T11:12:15Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 197ms", "region": "eu-west-1"}
+{"id": "L-000625", "ts": "2026-03-16T11:12:48Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 33ms", "region": "eu-west-1"}
+{"id": "L-000626", "ts": "2026-03-16T11:13:11Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 145ms", "region": "eu-west-1"}
+{"id": "L-000627", "ts": "2026-03-16T11:15:21Z", "service": "billing-api", "level": "WARN", "code": "SLOW_QUERY", "message": "query took 697ms on invoices table", "region": "eu-west-1"}
+{"id": "L-000628", "ts": "2026-03-16T11:18:29Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 214ms", "region": "eu-west-1"}
+{"id": "L-000629", "ts": "2026-03-16T11:19:41Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 95ms", "region": "eu-west-1"}
+{"id": "L-000630", "ts": "2026-03-16T11:21:56Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 111ms", "region": "eu-west-1"}
+{"id": "L-000631", "ts": "2026-03-16T11:22:30Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 239ms", "region": "eu-west-1"}
+{"id": "L-000632", "ts": "2026-03-16T11:24:35Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 89ms", "region": "eu-west-1"}
+{"id": "L-000633", "ts": "2026-03-16T11:28:15Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 226ms", "region": "eu-west-1"}
+{"id": "L-000634", "ts": "2026-03-16T11:29:40Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 82ms", "region": "eu-west-1"}
+{"id": "L-000635", "ts": "2026-03-16T11:30:17Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 129ms", "region": "eu-west-1"}
+{"id": "L-000636", "ts": "2026-03-16T11:32:31Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 185ms", "region": "eu-west-1"}
+{"id": "L-000637", "ts": "2026-03-16T11:32:52Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 176ms", "region": "eu-west-1"}
+{"id": "L-000638", "ts": "2026-03-16T11:33:31Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 195ms", "region": "eu-west-1"}
+{"id": "L-000639", "ts": "2026-03-16T11:35:24Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 158ms", "region": "eu-west-1"}
+{"id": "L-000640", "ts": "2026-03-16T11:35:28Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 123ms", "region": "eu-west-1"}
+{"id": "L-000641", "ts": "2026-03-16T11:36:59Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 35ms", "region": "eu-west-1"}
+{"id": "L-000642", "ts": "2026-03-16T11:39:35Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 47ms", "region": "eu-west-1"}
+{"id": "L-000643", "ts": "2026-03-16T11:40:23Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 211ms", "region": "eu-west-1"}
+{"id": "L-000644", "ts": "2026-03-16T11:42:58Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 227ms", "region": "eu-west-1"}
+{"id": "L-000645", "ts": "2026-03-16T11:43:00Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 93ms", "region": "eu-west-1"}
+{"id": "L-000646", "ts": "2026-03-16T11:43:38Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 191ms", "region": "eu-west-1"}
+{"id": "L-000647", "ts": "2026-03-16T11:44:58Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 168ms", "region": "eu-west-1"}
+{"id": "L-000648", "ts": "2026-03-16T11:48:59Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 48ms", "region": "eu-west-1"}
+{"id": "L-000649", "ts": "2026-03-16T11:49:56Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 51ms", "region": "eu-west-1"}
+{"id": "L-000650", "ts": "2026-03-16T11:52:24Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 110ms", "region": "eu-west-1"}
+{"id": "L-000651", "ts": "2026-03-16T11:54:12Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 150ms", "region": "eu-west-1"}
+{"id": "L-000652", "ts": "2026-03-16T11:56:29Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 180ms", "region": "eu-west-1"}
+{"id": "L-000653", "ts": "2026-03-16T11:56:53Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 200ms", "region": "eu-west-1"}
+{"id": "L-000654", "ts": "2026-03-16T11:57:24Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 208ms", "region": "eu-west-1"}
+{"id": "L-000655", "ts": "2026-03-16T11:58:13Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 99ms", "region": "eu-west-1"}
+{"id": "L-000656", "ts": "2026-03-16T11:59:07Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 221ms", "region": "eu-west-1"}
+{"id": "L-000657", "ts": "2026-03-16T12:00:57Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 150ms", "region": "eu-west-1"}
+{"id": "L-000658", "ts": "2026-03-16T12:02:04Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 108ms", "region": "eu-west-1"}
+{"id": "L-000659", "ts": "2026-03-16T12:03:48Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 71ms", "region": "eu-west-1"}
+{"id": "L-000660", "ts": "2026-03-16T12:04:37Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 154ms", "region": "eu-west-1"}
+{"id": "L-000661", "ts": "2026-03-16T12:04:55Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 71ms", "region": "eu-west-1"}
+{"id": "L-000662", "ts": "2026-03-16T12:05:02Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 226ms", "region": "eu-west-1"}
+{"id": "L-000663", "ts": "2026-03-16T12:06:25Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 29ms", "region": "eu-west-1"}
+{"id": "L-000664", "ts": "2026-03-16T12:07:36Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 99ms", "region": "eu-west-1"}
+{"id": "L-000665", "ts": "2026-03-16T12:08:50Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 219ms", "region": "eu-west-1"}
+{"id": "L-000666", "ts": "2026-03-16T12:09:42Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 138ms", "region": "eu-west-1"}
+{"id": "L-000667", "ts": "2026-03-16T12:10:29Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 194ms", "region": "eu-west-1"}
+{"id": "L-000668", "ts": "2026-03-16T12:14:49Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 196ms", "region": "eu-west-1"}
+{"id": "L-000669", "ts": "2026-03-16T12:15:59Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 133ms", "region": "eu-west-1"}
+{"id": "L-000670", "ts": "2026-03-16T12:16:32Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 106ms", "region": "eu-west-1"}
+{"id": "L-000671", "ts": "2026-03-16T12:22:16Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 165ms", "region": "eu-west-1"}
+{"id": "L-000672", "ts": "2026-03-16T12:22:23Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 105ms", "region": "eu-west-1"}
+{"id": "L-000673", "ts": "2026-03-16T12:24:51Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 168ms", "region": "eu-west-1"}
+{"id": "L-000674", "ts": "2026-03-16T12:25:57Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/payments 200 138ms", "region": "eu-west-1"}
+{"id": "L-000675", "ts": "2026-03-16T12:26:02Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 133ms", "region": "eu-west-1"}
+{"id": "L-000676", "ts": "2026-03-16T12:26:11Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 142ms", "region": "eu-west-1"}
+{"id": "L-000677", "ts": "2026-03-16T12:34:37Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 151ms", "region": "eu-west-1"}
+{"id": "L-000678", "ts": "2026-03-16T12:34:58Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 177ms", "region": "eu-west-1"}
+{"id": "L-000679", "ts": "2026-03-16T12:39:42Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 167ms", "region": "eu-west-1"}
+{"id": "L-000680", "ts": "2026-03-16T12:40:31Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 57ms", "region": "eu-west-1"}
+{"id": "L-000681", "ts": "2026-03-16T12:42:09Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 139ms", "region": "eu-west-1"}
+{"id": "L-000682", "ts": "2026-03-16T12:43:56Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 123ms", "region": "eu-west-1"}
+{"id": "L-000683", "ts": "2026-03-16T12:44:42Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send 200 154ms", "region": "eu-west-1"}
+{"id": "L-000684", "ts": "2026-03-16T12:45:39Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 94ms", "region": "eu-west-1"}
+{"id": "L-000685", "ts": "2026-03-16T12:47:25Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/session 200 234ms", "region": "eu-west-1"}
+{"id": "L-000686", "ts": "2026-03-16T12:48:45Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 52ms", "region": "eu-west-1"}
+{"id": "L-000687", "ts": "2026-03-16T12:49:16Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 181ms", "region": "eu-west-1"}
+{"id": "L-000688", "ts": "2026-03-16T12:53:08Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 192ms", "region": "eu-west-1"}
+{"id": "L-000689", "ts": "2026-03-16T12:53:42Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 116ms", "region": "eu-west-1"}
+{"id": "L-000690", "ts": "2026-03-16T12:54:26Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /static/app.js 200 119ms", "region": "eu-west-1"}
+{"id": "L-000691", "ts": "2026-03-16T12:55:53Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 226ms", "region": "eu-west-1"}
+{"id": "L-000692", "ts": "2026-03-16T12:58:28Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 146ms", "region": "eu-west-1"}
+{"id": "L-000693", "ts": "2026-03-16T12:59:46Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 138ms", "region": "eu-west-1"}
+{"id": "L-000694", "ts": "2026-03-16T13:01:03Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 57ms", "region": "eu-west-1"}
+{"id": "L-000695", "ts": "2026-03-16T13:02:36Z", "service": "auth-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/login 200 31ms", "region": "eu-west-1"}
+{"id": "L-000696", "ts": "2026-03-16T13:06:50Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 179ms", "region": "eu-west-1"}
+{"id": "L-000697", "ts": "2026-03-16T13:07:04Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 83ms", "region": "eu-west-1"}
+{"id": "L-000698", "ts": "2026-03-16T13:09:38Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 96ms", "region": "eu-west-1"}
+{"id": "L-000699", "ts": "2026-03-16T13:15:09Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 59ms", "region": "eu-west-1"}
+{"id": "L-000700", "ts": "2026-03-16T13:15:11Z", "service": "checkout-service", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/payment-methods 200 237ms", "region": "eu-west-1"}
+{"id": "L-000701", "ts": "2026-03-16T13:17:57Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 201ms", "region": "eu-west-1"}
+{"id": "L-000702", "ts": "2026-03-16T13:19:36Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/subscriptions 200 165ms", "region": "eu-west-1"}
+{"id": "L-000703", "ts": "2026-03-16T13:19:44Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 109ms", "region": "eu-west-1"}
+{"id": "L-000704", "ts": "2026-03-16T13:20:13Z", "service": "notifications-service", "level": "INFO", "code": "REQUEST_OK", "message": "POST /v1/send-batch 200 231ms", "region": "eu-west-1"}
+{"id": "L-000705", "ts": "2026-03-16T13:27:46Z", "service": "web-gateway", "level": "INFO", "code": "REQUEST_OK", "message": "GET /app 200 37ms", "region": "eu-west-1"}
+{"id": "L-000706", "ts": "2026-03-16T13:28:44Z", "service": "billing-api", "level": "INFO", "code": "REQUEST_OK", "message": "GET /v1/invoices 200 239ms", "region": "eu-west-1"}

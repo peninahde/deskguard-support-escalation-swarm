@@ -1,0 +1,23 @@
+[
+  {
+    "id": "d-8003",
+    "ts": "2026-03-24T06:15:00Z",
+    "service": "web-gateway",
+    "version": "v5.2.2",
+    "change_summary": "Update footer copy"
+  },
+  {
+    "id": "d-8004",
+    "ts": "2026-03-24T08:10:00Z",
+    "service": "notifications-service",
+    "version": "v2.4.2",
+    "change_summary": "Fix typo in welcome email"
+  },
+  {
+    "id": "d-8005",
+    "ts": "2026-03-24T11:00:00Z",
+    "service": "billing-api",
+    "version": "v4.10.2",
+    "change_summary": "Add currency symbol to invoice summary"
+  }
+]

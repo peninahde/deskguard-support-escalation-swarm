@@ -1,0 +1,30 @@
+[
+  {
+    "id": "d-2003",
+    "ts": "2026-03-12T06:10:00Z",
+    "service": "web-gateway",
+    "version": "v5.2.0",
+    "change_summary": "Update static assets and cache headers"
+  },
+  {
+    "id": "d-2004",
+    "ts": "2026-03-12T07:50:00Z",
+    "service": "notifications-service",
+    "version": "v2.4.1",
+    "change_summary": "Reduce email retry delay from 60s to 20s"
+  },
+  {
+    "id": "d-2005",
+    "ts": "2026-03-12T09:14:00Z",
+    "service": "checkout-service",
+    "version": "v3.8.0",
+    "change_summary": "Refactor gateway client; request timeout changed from 30s to 3s"
+  },
+  {
+    "id": "d-2006",
+    "ts": "2026-03-12T10:52:00Z",
+    "service": "checkout-service",
+    "version": "v3.8.1",
+    "change_summary": "Restore gateway request timeout to 30s"
+  }
+]
