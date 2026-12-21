@@ -2,8 +2,10 @@
 
 import argparse
 import asyncio
+import json
 import logging
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 from deskguard.comparison.common import INPUTS
@@ -49,7 +51,9 @@ def build_parser() -> argparse.ArgumentParser:
     compare.add_argument("--input", action="append", help=f"scenario to run (repeat for several; default: {', '.join(INPUTS)})")
     compare.add_argument("--max-calls", type=int, default=DEFAULT_MAX_CALLS, help=f"limit on model calls for each run (default {DEFAULT_MAX_CALLS})")
     compare.add_argument("--simulate-tool-failure", action="store_true", help="make the log tool fail, to test failure handling")
-    compare.add_argument("--output", default="comparison/results.md", help="where to save the table as markdown (default comparison/results.md)")
+    compare.add_argument("--output", default="comparison/results.md",
+                         help="where to save the table as markdown (default comparison/results.md); the outputs and checks go beside it as .json")
+    compare.add_argument("--no-trace", action="store_true", help="do not send Langfuse traces for these runs")
     compare.add_argument("--model", help="override the model (default from DESKGUARD_MODEL or the built-in default)")
     commands.add_parser("scenarios", help="list the available scenarios")
     commands.add_parser("datadog-setup", help="create or update the Datadog dashboard and monitor from datadog/*.json")
@@ -130,14 +134,17 @@ def _compare(arguments, scenarios: list[str], settings: Settings, runners_for=No
     frameworks = list(FRAMEWORKS) if arguments.framework == "both" else [arguments.framework]
     make = runners_for or real_runners
     runners = make(frameworks, api_key=settings.openrouter_api_key, model=settings.model, max_calls=arguments.max_calls,
-                   simulate_tool_failure=arguments.simulate_tool_failure)
+                   simulate_tool_failure=arguments.simulate_tool_failure,
+                   tracer_factory=None if runners_for or arguments.no_trace else _tracer_factory(settings, arguments, None))
 
     def announced(framework, run):
         async def run_and_say(scenario):
             print(f"  running {framework} on {scenario} ...", flush=True)
             row = await run(scenario)
             print(f"  {framework} on {scenario}: {'success' if row.success else 'no success (' + row.status + ')'}, "
-                  f"{row.model_calls} calls, {row.seconds:.1f}s", flush=True)
+                  f"{row.model_calls} calls, {row.seconds:.1f}s  [run {row.run_id}]", flush=True)
+            if row.trace_url:
+                print(f"      trace: {row.trace_url}", flush=True)
             return row
         return run_and_say
 
@@ -148,7 +155,9 @@ def _compare(arguments, scenarios: list[str], settings: Settings, runners_for=No
     output = Path(arguments.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(format_markdown(rows) + "\n", encoding="utf-8")
-    print(f"\nSaved the table to {output}")
+    details = output.with_suffix(".json")
+    details.write_text(json.dumps([asdict(row) for row in rows], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"\nSaved the table to {output} and every run's output and check to {details}")
     return 0 if all(row.success for row in rows) else 1
 
 

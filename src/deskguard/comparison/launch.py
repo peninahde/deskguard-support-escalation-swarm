@@ -5,8 +5,9 @@ from functools import partial
 FRAMEWORKS = ("langgraph", "crewai")
 
 
-def real_runners(frameworks: list[str], api_key: str, model: str, max_calls: int, simulate_tool_failure: bool = False) -> dict:
-    options = {"max_calls": max_calls, "model": model, "simulate_tool_failure": simulate_tool_failure}
+def real_runners(frameworks: list[str], api_key: str, model: str, max_calls: int, simulate_tool_failure: bool = False,
+                 tracer_factory=None) -> dict:
+    options = {"max_calls": max_calls, "model": model, "simulate_tool_failure": simulate_tool_failure, "tracer_factory": tracer_factory}
     runners = {}
     for framework in frameworks:
         if framework == "langgraph":
