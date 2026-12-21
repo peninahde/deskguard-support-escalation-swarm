@@ -6,6 +6,7 @@ import logging
 import sys
 from pathlib import Path
 
+from deskguard.datadog_logs import DatadogLogHandler
 from deskguard.logging_setup import configure_logging
 from deskguard.report import BANNER, LAUNCH_COMMANDS, exit_code, format_concurrency, format_summary
 from deskguard.runner import ROOT, RunConfig, run_swarm, write_run_record
@@ -32,6 +33,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--simulate-tool-failure", action="store_true", help="make the log tool fail, to test failure handling")
     run.add_argument("--inject-flawed-draft", action="store_true", help="labelled test: one first draft is made flawed on purpose")
     run.add_argument("--no-trace", action="store_true", help="do not send a Langfuse trace for this run")
+    run.add_argument("--no-datadog", action="store_true", help="do not send logs to Datadog")
     run.add_argument("--model", help="override the model (default from DESKGUARD_MODEL or the built-in default)")
     interactive = commands.add_parser("interactive", help="type tasks one after another", description=BANNER, epilog=LAUNCH_COMMANDS,
                                       formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -93,6 +95,24 @@ def main(argv: list[str] | None = None, *, transport_for=None, input_function=in
         return 2
     configure_logging(log_dir=Path("logs"), console_level="ERROR")  # the file gets everything; the screen stays readable
     logging.getLogger("httpx").setLevel(logging.WARNING)  # one line per model request is noise
+    datadog = _datadog_handler(settings, arguments, transport_for)
+    try:
+        return _dispatch(arguments, scenarios, settings, transport_for, input_function)
+    finally:
+        if datadog:
+            datadog.close()  # sends the last logs before the program ends
+
+
+def _datadog_handler(settings: Settings, arguments, transport_for):
+    """Logs go to Datadog when its key is set (never in offline test runs that inject a fake model)."""
+    if transport_for or getattr(arguments, "no_datadog", False) or not settings.datadog_api_key:
+        return None
+    handler = DatadogLogHandler(settings.datadog_api_key, settings.datadog_site)
+    logging.getLogger().addHandler(handler)
+    return handler
+
+
+def _dispatch(arguments, scenarios, settings, transport_for, input_function) -> int:
     if arguments.command == "run":
         results = asyncio.run(_run_all(_configs(arguments, scenarios), settings, transport_for, _tracer_factory(settings, arguments, transport_for)))
         return max(exit_code(result) for result in results)
