@@ -35,6 +35,7 @@ class SwarmState(TypedDict, total=False):
     incident: dict | None                       # the Incident Analyst's finding
     drafts: dict                                # ticket id -> latest draft (reply or escalation)
     critic_verdict: dict                        # {"approved": bool, "feedback": str, "ticket_feedback": {ticket id: what to fix}}
+    approved_drafts: dict                       # ticket id -> draft text the Critic already approved (not reviewed again unless rewritten)
     injected_flaw: dict                         # test hook only: which draft was made flawed on purpose, and the label
     revision_count: int
     # appended to by several agents
