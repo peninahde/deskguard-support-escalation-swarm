@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from deskguard.datadog_logs import DatadogLogHandler
+from deskguard.datadog_metrics import DatadogMetrics
 from deskguard.logging_setup import configure_logging
 from deskguard.report import BANNER, LAUNCH_COMMANDS, exit_code, format_concurrency, format_summary
 from deskguard.runner import ROOT, RunConfig, run_swarm, write_run_record
@@ -62,7 +63,7 @@ def _show_progress(run_id: str, agent: str, seconds: float) -> None:
     print(f"  [{run_id}] {agent} finished ({seconds:.1f}s)", flush=True)
 
 
-async def _run_all(configs, settings: Settings, transport_for, tracer_factory=None):
+async def _run_all(configs, settings: Settings, transport_for, tracer_factory=None, metrics=None):
     for config in configs:
         config.model = settings.model
     print(BANNER)
@@ -71,7 +72,7 @@ async def _run_all(configs, settings: Settings, transport_for, tracer_factory=No
         transport = transport_for(config.scenario) if transport_for else None
         print(f"Starting: {config.scenario}  | task: {config.task}  | call limit {config.max_calls}", flush=True)
         jobs.append(run_swarm(config, settings.openrouter_api_key, transport=transport, progress=_show_progress,
-                              tracer_factory=tracer_factory))
+                              tracer_factory=tracer_factory, metrics=metrics))
     results = await asyncio.gather(*jobs)
     for result in results:
         write_run_record(result)
@@ -103,6 +104,13 @@ def main(argv: list[str] | None = None, *, transport_for=None, input_function=in
             datadog.close()  # sends the last logs before the program ends
 
 
+def _metrics(settings: Settings, arguments, transport_for):
+    """Metrics go to Datadog when its key is set (never in offline test runs that inject a fake model)."""
+    if transport_for or getattr(arguments, "no_datadog", False) or not settings.datadog_api_key:
+        return None
+    return DatadogMetrics(settings.datadog_api_key, settings.datadog_site)
+
+
 def _datadog_handler(settings: Settings, arguments, transport_for):
     """Logs go to Datadog when its key is set (never in offline test runs that inject a fake model)."""
     if transport_for or getattr(arguments, "no_datadog", False) or not settings.datadog_api_key:
@@ -114,7 +122,8 @@ def _datadog_handler(settings: Settings, arguments, transport_for):
 
 def _dispatch(arguments, scenarios, settings, transport_for, input_function) -> int:
     if arguments.command == "run":
-        results = asyncio.run(_run_all(_configs(arguments, scenarios), settings, transport_for, _tracer_factory(settings, arguments, transport_for)))
+        results = asyncio.run(_run_all(_configs(arguments, scenarios), settings, transport_for, _tracer_factory(settings, arguments, transport_for),
+                                           _metrics(settings, arguments, transport_for)))
         return max(exit_code(result) for result in results)
     return _interactive(arguments, scenarios, settings, transport_for, input_function)
 
@@ -139,7 +148,7 @@ def _interactive(arguments, scenarios, settings, transport_for, input_function) 
             continue
         task = input_function("Task> ").strip() or DEFAULT_TASK
         results = asyncio.run(_run_all([RunConfig(scenario, task, max_calls=arguments.max_calls)], settings, transport_for,
-                                       _tracer_factory(settings, arguments, transport_for)))
+                                       _tracer_factory(settings, arguments, transport_for), _metrics(settings, arguments, transport_for)))
         code = max(code, exit_code(results[0]))
 
 
