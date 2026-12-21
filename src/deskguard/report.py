@@ -1,6 +1,7 @@
 """What the command line prints: the banner and the end-of-run summary. Pure text functions, so they are easy to check."""
 
 import datetime
+import re
 import textwrap
 
 from deskguard.runner import RunResult
@@ -119,6 +120,16 @@ def _result_line(result: RunResult) -> str:
     return line
 
 
+def _sentences(text: str) -> list[str]:
+    return [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
+
+
+def _what_changed(before: str, after: str) -> tuple[list[str], list[str]]:
+    """The sentences that were taken out and the ones that were put in, so a revision can be explained in a few words."""
+    old, new = _sentences(before), _sentences(after)
+    return [sentence for sentence in old if sentence not in new], [sentence for sentence in new if sentence not in old]
+
+
 STATUS_COLORS = {"completed": "bright_green", "failed": "bright_red", "stopped": "bright_yellow"}
 
 
@@ -155,6 +166,13 @@ def format_summary(result: RunResult, color: bool = False, width: int | None = N
         groups.append(field("Test flaw:", f"{result.summary['injected_flaw']['label']}; revisions needed: {result.summary['revisions']}"))
     elif result.summary.get("revisions"):
         groups.append(field("Revisions:", f"the Critic sent drafts back {result.summary['revisions']} time(s)"))
+    for step in result.summary.get("revision_trail", [])[:2]:  # the first two are enough to read; the rest are in the run record
+        removed, added = _what_changed(step["before"], step["after"])
+        groups.append(field("Feedback:", f"Critic to Drafter on {step['ticket_id']}: {textwrap.shorten(step['feedback'], width=220, placeholder='…')}")
+                      + field("Changed:", f"{step['ticket_id']} was rewritten. Removed: {textwrap.shorten(' '.join(removed) or '(nothing)', width=160, placeholder='…')}"
+                                          f"  Added: {textwrap.shorten(' '.join(added) or '(nothing)', width=160, placeholder='…')}"))
+    if len(result.summary.get("revision_trail", [])) > 2:
+        groups.append(field("", f"and {len(result.summary['revision_trail']) - 2} more rewritten draft(s), see the run record"))
     if groups:  # one blank line between the findings, so each label is easy to find
         sections.append(["\n\n".join("\n".join(group) for group in groups)])
     sections.append(field("Model calls:", f"{result.calls_used} of {result.call_limit} allowed")
