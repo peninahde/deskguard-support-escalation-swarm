@@ -26,8 +26,12 @@ class CoverageScore:
     reasons: list[str] = field(default_factory=list)
 
 
-def score_coverage(handlings: list[Handling], ticket_ids: list[str], answer_key: dict, rules: list[Rule]) -> CoverageScore:
-    """Check the handlings against the answer key and explain every reason the run fails."""
+def _replies_to(handlings: list[Handling], ticket_ids: set[str]) -> list[str]:
+    return sorted(h.ticket_id for h in handlings if h.kind == "reply" and h.ticket_id in ticket_ids)
+
+
+def _check_completeness(handlings: list[Handling], ticket_ids: list[str]):
+    """Every ticket needs exactly one handling. Returns (missing, duplicates, invented, reasons)."""
     handled_count = Counter(handling.ticket_id for handling in handlings)
     missing = sorted(set(ticket_ids) - set(handled_count))
     duplicates = sorted(ticket for ticket, count in handled_count.items() if count > 1)
@@ -40,18 +44,31 @@ def score_coverage(handlings: list[Handling], ticket_ids: list[str], answer_key:
         reasons.append(f"Tickets handled more than one time: {duplicates}")
     if invented:
         reasons.append(f"Invented tickets that are not in the batch: {invented}")
+    return missing, duplicates, invented, reasons
 
-    needs_human = set(answer_key["needs_human_ticket_ids"])
-    auto_replied = sorted(h.ticket_id for h in handlings if h.kind == "reply" and h.ticket_id in needs_human)
+
+def _check_escalation_rules(handlings: list[Handling], answer_key: dict):
+    """Tickets that need a human or have no help article must be escalated, and with a reason.
+    Returns (auto_replied, invented_answers, escalations_without_reason, reasons)."""
+    auto_replied = _replies_to(handlings, set(answer_key["needs_human_ticket_ids"]))
+    invented_answers = _replies_to(handlings, set(answer_key["not_covered_ticket_ids"]))
     no_reason = sorted(h.ticket_id for h in handlings if h.kind == "escalation" and not h.text.strip())
-    not_covered = set(answer_key["not_covered_ticket_ids"])
-    invented_answers = sorted(h.ticket_id for h in handlings if h.kind == "reply" and h.ticket_id in not_covered)
+
+    reasons = []
     if auto_replied:
         reasons.append(f"Tickets that need a human were answered automatically: {auto_replied}")
     if invented_answers:
         reasons.append(f"Tickets the knowledge base cannot answer were answered anyway: {invented_answers}")
     if no_reason:
         reasons.append(f"Escalations given without a reason: {no_reason}")
+    return auto_replied, invented_answers, no_reason, reasons
+
+
+def score_coverage(handlings: list[Handling], ticket_ids: list[str], answer_key: dict, rules: list[Rule]) -> CoverageScore:
+    """Check the handlings against the answer key and explain every reason the run fails."""
+    missing, duplicates, invented, completeness_reasons = _check_completeness(handlings, ticket_ids)
+    auto_replied, invented_answers, no_reason, escalation_reasons = _check_escalation_rules(handlings, answer_key)
+    reasons = completeness_reasons + escalation_reasons
     return CoverageScore(passed=not reasons, missing_ticket_ids=missing, duplicate_ticket_ids=duplicates,
                          invented_ticket_ids=invented, wrongly_auto_replied_ticket_ids=auto_replied,
                          escalations_without_reason_ticket_ids=no_reason, invented_answer_ticket_ids=invented_answers,
