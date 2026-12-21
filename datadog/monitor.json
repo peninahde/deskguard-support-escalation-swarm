@@ -3,15 +3,19 @@
   "type": "metric alert",
   "query": "sum(last_5m):sum:deskguard.tool.errors{*}.as_count() > 0",
   "message": "The DeskGuard agents could not use the MCP log tool ({{value}} failed calls in the last 5 minutes). Runs that need the logs cannot find the cause of an incident.\n\nFind the runs: Logs Explorer, search `service:deskguard status:error @tool:*`; each log line carries the `run_id`. Then open that run's trace in Langfuse (the trace is named by the same run_id).\n\n{{#is_alert}}Triggered by: tool errors above 0.{{/is_alert}}\n{{#is_recovery}}Recovered: no tool errors in the last 5 minutes.{{/is_recovery}}",
-  "tags": ["service:deskguard", "team:support-escalation"],
+  "tags": [
+    "service:deskguard",
+    "team:support-escalation"
+  ],
   "priority": 3,
   "options": {
-    "thresholds": {"critical": 0},
+    "thresholds": {
+      "critical": 0
+    },
     "notify_no_data": false,
     "notify_audit": false,
     "require_full_window": false,
     "include_tags": false,
-    "renotify_interval": 0,
-    "new_group_delay": 0
+    "renotify_interval": 0
   }
 }
