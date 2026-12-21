@@ -1,6 +1,7 @@
 """Langfuse tracing: one trace per run, named by the run_id, with a span per agent, a generation per model call and a span per tool call.
 
-Nothing sensitive goes into a trace: no API keys, and no prompts, ticket text or model answers. Model calls carry only the model
+Nothing sensitive goes into a trace: no API keys, and no prompts, ticket text or model answers. Agent spans carry a short summary of what the agent passed on (counts and ids), and each handoff is its own span.
+Model calls carry only the model
 name, token counts, cost and finish reason; tool calls carry the tool name and its arguments (search filters). Text is also
 passed through the same secret redaction as the logs. With no Langfuse keys the NullTracer does nothing, so a run never depends on it."""
 
@@ -39,7 +40,10 @@ class NullTracer:
 
     @contextmanager
     def agent(self, name):
-        yield
+        yield _NoHandle()
+
+    def handoff(self, handoff):
+        pass
 
     @contextmanager
     def generation(self, agent, model):
@@ -90,8 +94,15 @@ class LangfuseTracer:
 
     @contextmanager
     def agent(self, name):
-        with self._client.start_as_current_observation(name=name, as_type="agent"):
-            yield
+        with self._client.start_as_current_observation(name=name, as_type="agent") as observation:
+            yield _Handle(observation)
+
+    def handoff(self, handoff):
+        """One span per handoff: what was discovered, who receives the work, and the information it receives."""
+        name = f"handoff: {handoff['from_agent']} -> {handoff['to_agent']}"
+        with self._client.start_as_current_observation(name=name, as_type="span", input={"discovered": handoff["discovered"]},
+                                                       output={"to_agent": handoff["to_agent"], "info": handoff["info"]}):
+            pass
 
     @contextmanager
     def generation(self, agent, model):

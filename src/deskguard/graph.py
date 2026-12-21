@@ -51,12 +51,49 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
+def passed_on(update: dict) -> dict:
+    """Never raises: tracing must not be able to break a run."""
+    try:
+        return _describe_update(update)
+    except Exception:
+        return {"keys": sorted(update)}
+
+
+def _describe_update(update: dict) -> dict:
+    """A short description of what an agent produced, for the trace: counts and ids, never ticket text or customer names."""
+    shown: dict = {}
+    for key, value in update.items():
+        if key in ("timeline", "handoffs"):
+            continue
+        if key == "confirmed_clusters":
+            shown[key] = [{"incident_id": c["incident_id"], "tickets": len(c["ticket_ids"]), "symptom": c["symptom"]} for c in value]
+        elif key == "incident" and value:
+            shown[key] = {name: value.get(name) for name in ("root_cause_service", "root_cause_code", "causal_deploy_id", "cited_log_ids", "degraded")}
+        elif key == "critic_verdict":
+            shown[key] = {"approved": value.get("approved"), "tickets_to_revise": sorted(value.get("ticket_feedback", {})),
+                          "policy_violations": len(value.get("policy_violations", []))}
+        elif key == "drafts":
+            shown[key] = {kind: sum(d["kind"] == kind for d in value.values()) for kind in ("reply", "escalation")}
+        elif isinstance(value, dict):
+            shown[key] = f"{len(value)} entries"
+        elif isinstance(value, list):
+            shown[key] = f"{len(value)} items"
+        elif isinstance(value, (int, float, bool)) or value is None:
+            shown[key] = value
+    return shown
+
+
 def _timed(name: str, agent: AgentFunction, tracer=None) -> AgentFunction:
     """Run an agent and record when it started and ended, so concurrency can be shown from the run itself."""
+    active = tracer or NullTracer()
+
     async def run(state: dict) -> dict:
         start, began = _now(), time.monotonic()
-        with (tracer or NullTracer()).agent(name):
+        with active.agent(name) as span:
             update = await agent(state)
+            span.done(output=passed_on(update))  # what this agent handed to the rest of the team, as counts and ids
+            for handoff in update.get("handoffs", []):
+                active.handoff(handoff)
         entry = {"agent": name, "start": start, "end": _now(), "seconds": round(time.monotonic() - began, 3)}
         logger.info("agent finished", extra={"agent": name, "duration_ms": int(entry["seconds"] * 1000), "status": "ok"})
         return {**update, "timeline": [entry]}
