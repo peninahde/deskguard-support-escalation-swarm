@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 import httpx
 
 from deskguard.call_budget import BudgetExhausted, CallBudget
+from deskguard.tracing import NullTracer
 from deskguard.budgeted_http import DEFAULT_MAX_OUTPUT_TOKENS, DEFAULT_TIMEOUT_SECONDS, build_async_client
 
 logger = logging.getLogger("deskguard.model")
@@ -64,8 +65,9 @@ class ModelClient:
     def __init__(self, api_key: str, model: str, budget: CallBudget, usage: UsageTracker | None = None,
                  url: str = OPENROUTER_URL, max_attempts: int = 3, retry_delay_seconds: float = 1.0,
                  timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS, max_output_tokens: int = DEFAULT_MAX_OUTPUT_TOKENS,
-                 reasoning: dict | None = NO_REASONING, **transport_options) -> None:
+                 reasoning: dict | None = NO_REASONING, tracer=None, **transport_options) -> None:
         self.model, self.url, self._reasoning = model, url, reasoning
+        self._tracer = tracer or NullTracer()
         self.usage = usage or UsageTracker()
         self._max_attempts, self._retry_delay = max_attempts, retry_delay_seconds
         self._http = build_async_client(budget, timeout_seconds, max_output_tokens, **transport_options)
@@ -85,7 +87,7 @@ class ModelClient:
         last_problem = "unknown error"
         for attempt in range(1, self._max_attempts + 1):
             try:
-                response = await self._http.post(self.url, json=body, headers=self._headers)
+                response, reply = await self._send(agent, body)
             except BudgetExhausted:
                 raise  # never retried: the allowance is gone
             except httpx.TimeoutException:
@@ -93,8 +95,8 @@ class ModelClient:
             except httpx.TransportError as problem:
                 last_problem = f"connection problem ({type(problem).__name__})"
             else:
-                if response.status_code == 200:
-                    return self._read_reply(agent, response.json())
+                if reply is not None:
+                    return reply
                 if response.status_code not in RETRYABLE_STATUS_CODES:
                     raise ModelCallFailed(f"The model API refused the request (HTTP {response.status_code})")
                 last_problem = f"HTTP {response.status_code}"
@@ -103,6 +105,18 @@ class ModelClient:
             if attempt < self._max_attempts:
                 await asyncio.sleep(self._retry_delay * attempt)
         raise ModelCallFailed(f"The model call failed after {self._max_attempts} attempts: {last_problem}")
+
+    async def _send(self, agent: str, body: dict):
+        """One attempt, traced as one model call: only token counts, cost and the finish reason are recorded, never the text."""
+        with self._tracer.generation(agent, self.model) as generation:
+            response = await self._http.post(self.url, json=body, headers=self._headers)
+            if response.status_code != 200:
+                generation.failed(f"HTTP {response.status_code}")
+                return response, None
+            reply = self._read_reply(agent, response.json())
+            generation.done(usage_details={"input": reply.prompt_tokens, "output": reply.completion_tokens},
+                            cost_details={"total": reply.cost}, metadata={"agent": agent, "finish_reason": reply.finish_reason})
+            return response, reply
 
     def _read_reply(self, agent: str, data: dict) -> ModelReply:
         message = data["choices"][0]["message"]

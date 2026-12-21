@@ -11,6 +11,8 @@ from typing import Any
 from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 
+from deskguard.tracing import NullTracer
+
 logger = logging.getLogger("deskguard.mcp")
 RESULT_PREVIEW_CHARS = 300
 
@@ -43,7 +45,8 @@ class ToolFailed(Exception):
 class LogToolClient:
     """Starts the DeskGuard MCP server as a subprocess and calls its tools on behalf of agents."""
 
-    def __init__(self, scenario: str, simulate_failure: bool = False, call_timeout_seconds: float = 20.0) -> None:
+    def __init__(self, scenario: str, simulate_failure: bool = False, call_timeout_seconds: float = 20.0, tracer=None) -> None:
+        self._tracer = tracer or NullTracer()
         self.scenario = scenario
         self.simulate_failure = simulate_failure
         self.call_timeout_seconds = call_timeout_seconds
@@ -70,11 +73,13 @@ class LogToolClient:
         started = time.monotonic()
         record = ToolCallRecord(caller=caller, tool=tool, arguments=dict(arguments), ok=False)
         try:
-            outcome = await self._client.call_tool(tool, arguments, read_timeout_seconds=self.call_timeout_seconds)
-            if outcome.is_error:
-                raise ToolFailed(" ".join(getattr(part, "text", "") for part in outcome.content) or "the tool reported an error")
-            record.ok, record.result = True, _plain_result(outcome)
-            return record.result
+            with self._tracer.tool(caller, tool, dict(arguments)) as span:
+                outcome = await self._client.call_tool(tool, arguments, read_timeout_seconds=self.call_timeout_seconds)
+                if outcome.is_error:
+                    raise ToolFailed(" ".join(getattr(part, "text", "") for part in outcome.content) or "the tool reported an error")
+                record.ok, record.result = True, _plain_result(outcome)
+                span.done(output={"ok": True})  # the result itself stays out of the trace
+                return record.result
         except Exception as problem:
             record.error = str(problem) or type(problem).__name__
             raise ToolFailed(record.error) from problem

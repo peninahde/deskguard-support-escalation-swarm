@@ -15,6 +15,8 @@ from typing import Annotated, Any, Awaitable, Callable, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
+from deskguard.tracing import NullTracer
+
 AGENT_NAMES = ("triage", "knowledge_responder", "pattern_detector", "incident_analyst", "drafter", "critic")
 AgentFunction = Callable[[dict], Awaitable[dict]]
 
@@ -47,11 +49,12 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
-def _timed(name: str, agent: AgentFunction) -> AgentFunction:
+def _timed(name: str, agent: AgentFunction, tracer=None) -> AgentFunction:
     """Run an agent and record when it started and ended, so concurrency can be shown from the run itself."""
     async def run(state: dict) -> dict:
         start, began = _now(), time.monotonic()
-        update = await agent(state)
+        with (tracer or NullTracer()).agent(name):
+            update = await agent(state)
         entry = {"agent": name, "start": start, "end": _now(), "seconds": round(time.monotonic() - began, 3)}
         return {**update, "timeline": [entry]}
     return run
@@ -71,7 +74,7 @@ def route_after_critic(state: dict) -> str:
     return "drafter" if state.get("revision_count", 0) <= state.get("max_revisions", 2) else END
 
 
-def build_graph(agents: dict[str, AgentFunction]):
+def build_graph(agents: dict[str, AgentFunction], tracer=None):
     """Compile the swarm. `agents` maps each name in AGENT_NAMES to an async function taking the state and returning updates."""
     missing = [name for name in AGENT_NAMES if name not in agents]
     if missing:
@@ -79,7 +82,7 @@ def build_graph(agents: dict[str, AgentFunction]):
 
     graph = StateGraph(SwarmState)
     for name in AGENT_NAMES:
-        graph.add_node(name, _timed(name, agents[name]))
+        graph.add_node(name, _timed(name, agents[name], tracer))
     graph.add_node("findings_ready", _findings_ready)
 
     graph.add_edge(START, "triage")
