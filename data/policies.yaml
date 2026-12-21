@@ -6,7 +6,7 @@
 - id: P1
   title: No refund promises or amounts
   type: forbidden_pattern
-  pattern: '(?i)(full refund|guarantee[d]?|[£$€]\s?\d[\d.,]*\s*(refund|credit|back)|refund(ed)?\s+(of\s+)?[£$€]\s?\d)'
+  pattern: '(?i)(full refund|guarantee[d]?|[£$€]\s?\d[\d.,]*\s*(refund|credit|back)|(refund|credit)(ed)?\s+(you\s+|of\s+)?[£$€]\s?\d)'
   applies_to: all
 - id: P2
   title: Always include the ticket reference
