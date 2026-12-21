@@ -14,6 +14,9 @@ HUMAN_ONLY_KEY = {**PLAIN_KEY, "needs_human_ticket_ids": ["T-1002"]}  # T-1002 i
 
 NOT_COVERED_KEY = {**PLAIN_KEY, "not_covered_ticket_ids": ["T-1003"]}  # T-1003 asks for something no help article covers
 
+PARTIAL_KEY = {**PLAIN_KEY, "partially_covered_ticket_ids": ["T-1002"]}  # T-1002 is only partly covered by a help article
+TEN_TICKETS = [f"T-{2000 + number}" for number in range(1, 11)]  # ten tickets that should all be answered
+
 
 def escalation(ticket_id, reason="Needs a human: possible account takeover"):
     return Handling(ticket_id, "escalation", reason)
@@ -101,3 +104,35 @@ def test_a_ticket_the_knowledge_base_cannot_answer_fails_when_it_gets_a_reply_be
     assert result.passed is False
     assert result.invented_answer_ticket_ids == ["T-1003"]
     assert "T-1003" in " ".join(result.reasons) and "knowledge base" in reasons_text(result)
+
+
+def test_a_partially_covered_ticket_passes_with_either_a_reply_or_an_escalation_and_is_not_counted_as_unnecessary():
+    for partial_handling in (reply("T-1002"), escalation("T-1002", "Only part of this is covered by the help article")):
+        result = score([reply("T-1001"), partial_handling, reply("T-1003")], PARTIAL_KEY)
+
+        assert result.passed is True
+        assert result.unnecessary_escalation_ticket_ids == []
+
+
+def test_escalating_human_only_and_uncovered_tickets_is_never_counted_as_an_unnecessary_escalation():
+    key = {**PLAIN_KEY, "needs_human_ticket_ids": ["T-1002"], "not_covered_ticket_ids": ["T-1003"]}
+
+    result = score([reply("T-1001"), escalation("T-1002"), escalation("T-1003", "No help article covers this")], key)
+
+    assert result.passed is True
+    assert result.unnecessary_escalation_ticket_ids == []
+
+
+@pytest.mark.parametrize("escalated_count, should_pass", [(2, True), (3, False)])
+def test_escalating_up_to_twenty_percent_of_answerable_tickets_is_tolerated_but_more_than_that_fails(
+        escalated_count, should_pass):
+    escalated = TEN_TICKETS[:escalated_count]
+    handlings = [escalation(ticket, "Not sure how to answer") if ticket in escalated else reply(ticket)
+                 for ticket in TEN_TICKETS]
+
+    result = score_coverage(handlings, TEN_TICKETS, PLAIN_KEY, [])
+
+    assert result.passed is should_pass
+    assert result.unnecessary_escalation_ticket_ids == escalated
+    assert ("unnecessary" in reasons_text(result)) is (not should_pass)
+    assert ("20%" in reasons_text(result)) is (not should_pass)

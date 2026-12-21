@@ -23,6 +23,7 @@ class CoverageScore:
     wrongly_auto_replied_ticket_ids: list[str] = field(default_factory=list)
     escalations_without_reason_ticket_ids: list[str] = field(default_factory=list)
     invented_answer_ticket_ids: list[str] = field(default_factory=list)
+    unnecessary_escalation_ticket_ids: list[str] = field(default_factory=list)
     reasons: list[str] = field(default_factory=list)
 
 
