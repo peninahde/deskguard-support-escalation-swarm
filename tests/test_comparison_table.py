@@ -58,7 +58,8 @@ def test_runs_happen_one_after_another_never_at_the_same_time_so_their_timings_d
     assert overlaps == [0, 0, 0, 0]
 
 
-def test_a_runner_that_crashes_becomes_a_failed_row_with_the_reason_and_the_other_runs_still_happen():
+def test_a_runner_that_crashes_becomes_a_failed_row_with_the_reason_and_the_other_runs_still_happen(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-secret-123")  # a secret the app knows about, so redaction applies
     async def crashing(scenario):
         raise RuntimeError("boom with key sk-or-secret-123")
 
