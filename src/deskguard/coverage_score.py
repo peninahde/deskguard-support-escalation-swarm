@@ -3,7 +3,7 @@
 from collections import Counter
 from dataclasses import dataclass, field
 
-from deskguard.policy_checker import Rule
+from deskguard.policy_checker import Rule, Violation
 
 UNNECESSARY_ESCALATION_LIMIT = 0.2  # share of answerable tickets that may be sent to a human without need
 
@@ -26,6 +26,7 @@ class CoverageScore:
     escalations_without_reason_ticket_ids: list[str] = field(default_factory=list)
     invented_answer_ticket_ids: list[str] = field(default_factory=list)
     unnecessary_escalation_ticket_ids: list[str] = field(default_factory=list)
+    policy_violations: dict[str, list[Violation]] = field(default_factory=dict)
     reasons: list[str] = field(default_factory=list)
 
 
