@@ -3,7 +3,9 @@ name = "deskguard"
 version = "0.1.0"
 description = "DeskGuard: a team of agents that triages support tickets, spots outages and drafts policy-checked replies."
 requires-python = ">=3.11,<3.13"
-dependencies = []
+dependencies = [
+    "pyyaml>=6.0.5",
+]
 
 [dependency-groups]
 dev = [
