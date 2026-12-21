@@ -19,6 +19,8 @@ launch commands:
   deskguard run --scenario payment_outage --task "..." --max-calls 8                            (test a low call limit)
   deskguard run --scenario payment_outage --task "..." --simulate-tool-failure                  (test a failing log tool)
   deskguard run --scenario payment_outage --task "..." --inject-flawed-draft                    (labelled test: the Critic must catch it)
+  deskguard compare                                                                             (LangGraph vs CrewAI on 3 inputs, prints a table)
+  deskguard compare --framework crewai --input payment_outage                                  (one framework, one input)
   deskguard scenarios                                                                           (list the available scenarios)
 exit codes: 0 completed and task check passed, 1 task check failed or run failed, 3 stopped (for example call limit reached)"""
 

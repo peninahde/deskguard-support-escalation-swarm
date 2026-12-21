@@ -6,6 +6,9 @@ import logging
 import sys
 from pathlib import Path
 
+from deskguard.comparison.common import INPUTS
+from deskguard.comparison.launch import FRAMEWORKS, real_runners
+from deskguard.comparison.table import format_markdown, format_table, run_comparison
 from deskguard.datadog_logs import DatadogLogHandler
 from deskguard.datadog_metrics import DatadogMetrics
 from deskguard.datadog_setup import DatadogSetup, DatadogSetupError
@@ -40,6 +43,14 @@ def build_parser() -> argparse.ArgumentParser:
     interactive = commands.add_parser("interactive", help="type tasks one after another", description=BANNER, epilog=LAUNCH_COMMANDS,
                                       formatter_class=argparse.RawDescriptionHelpFormatter)
     interactive.add_argument("--max-calls", type=int, default=DEFAULT_MAX_CALLS)
+    compare = commands.add_parser("compare", help="run the small outage finder in LangGraph and CrewAI and print a results table",
+                                  description=BANNER, epilog=LAUNCH_COMMANDS, formatter_class=argparse.RawDescriptionHelpFormatter)
+    compare.add_argument("--framework", choices=[*FRAMEWORKS, "both"], default="both", help="which framework to run (default both)")
+    compare.add_argument("--input", action="append", help=f"scenario to run (repeat for several; default: {', '.join(INPUTS)})")
+    compare.add_argument("--max-calls", type=int, default=DEFAULT_MAX_CALLS, help=f"limit on model calls for each run (default {DEFAULT_MAX_CALLS})")
+    compare.add_argument("--simulate-tool-failure", action="store_true", help="make the log tool fail, to test failure handling")
+    compare.add_argument("--output", default="comparison/results.md", help="where to save the table as markdown (default comparison/results.md)")
+    compare.add_argument("--model", help="override the model (default from DESKGUARD_MODEL or the built-in default)")
     commands.add_parser("scenarios", help="list the available scenarios")
     commands.add_parser("datadog-setup", help="create or update the Datadog dashboard and monitor from datadog/*.json")
     commands.add_parser("datadog-export", help="save the live dashboard and monitor as JSON in datadog/exported/")
@@ -85,7 +96,7 @@ async def _run_all(configs, settings: Settings, transport_for, tracer_factory=No
     return results
 
 
-def main(argv: list[str] | None = None, *, transport_for=None, input_function=input) -> int:
+def main(argv: list[str] | None = None, *, transport_for=None, input_function=input, comparison_runners=None) -> int:
     arguments = build_parser().parse_args(argv)
     scenarios = list_scenarios()
     if arguments.command == "scenarios":
@@ -96,17 +107,49 @@ def main(argv: list[str] | None = None, *, transport_for=None, input_function=in
         return _datadog_setup(arguments.command, settings)
     if getattr(arguments, "model", None):
         settings = Settings(**{**settings.__dict__, "model": arguments.model})
-    if not settings.openrouter_api_key and not transport_for:
+    if not settings.openrouter_api_key and not transport_for and not comparison_runners:
         print("OPENROUTER_API_KEY is not set. Put it in the .env file (see .env.example) or the environment.", file=sys.stderr)
         return 2
     configure_logging(log_dir=Path("logs"), console_level="ERROR")  # the file gets everything; the screen stays readable
     logging.getLogger("httpx").setLevel(logging.WARNING)  # one line per model request is noise
-    datadog = _datadog_handler(settings, arguments, transport_for)
+    datadog = _datadog_handler(settings, arguments, transport_for or comparison_runners)
     try:
+        if arguments.command == "compare":
+            return _compare(arguments, scenarios, settings, comparison_runners)
         return _dispatch(arguments, scenarios, settings, transport_for, input_function)
     finally:
         if datadog:
             datadog.close()  # sends the last logs before the program ends
+
+
+def _compare(arguments, scenarios: list[str], settings: Settings, runners_for=None) -> int:
+    inputs = arguments.input or list(INPUTS)
+    unknown = [name for name in inputs if name not in scenarios]
+    if unknown:
+        raise SystemExit(f"Unknown input {unknown[0]!r}. Choose from: {', '.join(scenarios)}")
+    frameworks = list(FRAMEWORKS) if arguments.framework == "both" else [arguments.framework]
+    make = runners_for or real_runners
+    runners = make(frameworks, api_key=settings.openrouter_api_key, model=settings.model, max_calls=arguments.max_calls,
+                   simulate_tool_failure=arguments.simulate_tool_failure)
+
+    def announced(framework, run):
+        async def run_and_say(scenario):
+            print(f"  running {framework} on {scenario} ...", flush=True)
+            row = await run(scenario)
+            print(f"  {framework} on {scenario}: {'success' if row.success else 'no success (' + row.status + ')'}, "
+                  f"{row.model_calls} calls, {row.seconds:.1f}s", flush=True)
+            return row
+        return run_and_say
+
+    print(BANNER)
+    print(f"Comparing {' and '.join(frameworks)} on {len(inputs)} input(s), one run at a time, each with its own {arguments.max_calls}-call allowance.")
+    rows = asyncio.run(run_comparison(inputs, {name: announced(name, run) for name, run in runners.items()}))
+    print("\n" + format_table(rows))
+    output = Path(arguments.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(format_markdown(rows) + "\n", encoding="utf-8")
+    print(f"\nSaved the table to {output}")
+    return 0 if all(row.success for row in rows) else 1
 
 
 def _datadog_setup(command: str, settings: Settings, transport=None) -> int:
