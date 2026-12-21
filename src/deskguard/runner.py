@@ -107,7 +107,8 @@ def _now() -> str:
 
 async def run_swarm(config: RunConfig, api_key: str, *, transport: httpx.AsyncBaseTransport | None = None,
                     data_dir: Path = ROOT / "data", answer_dir: Path = ROOT / "evaluation" / "answer_keys",
-                    run_id: str | None = None) -> RunResult:
+                    run_id: str | None = None, progress=None) -> RunResult:
+    """`progress`, if given, is called as progress(run_id, agent, seconds) each time an agent finishes."""
     run_id = run_id or new_run_id()
     set_run_id(run_id)  # a context variable: concurrent runs each keep their own
     started_at, began = _now(), time.monotonic()
@@ -134,8 +135,13 @@ async def run_swarm(config: RunConfig, api_key: str, *, transport: httpx.AsyncBa
                           "incident_analyst": make_incident_analyst(client, tools),
                           "drafter": make_drafter(client, rules, inject_flaw=config.inject_flawed_draft),
                           "critic": make_critic(client, rules)}
+                reported = 0
                 async for snapshot in build_graph(agents).astream(state, stream_mode="values"):
                     state = snapshot  # keep the latest state, so a stopped run still reports its partial progress
+                    for finished in state.get("timeline", [])[reported:]:
+                        if progress:
+                            progress(run_id, finished["agent"], finished["seconds"])
+                    reported = len(state.get("timeline", []))
                 verdict = score_run(state, tickets, logs, answer_key, rules)  # the task check, before anything is reported
                 status = verdict.status
                 reason = "; ".join(verdict.reasons) if verdict.reasons else "Both task checks passed"
