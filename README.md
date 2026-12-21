@@ -42,6 +42,12 @@ uv run deskguard scenarios
 
 Every run prints its run ID and, when Langfuse keys are set, its trace link. The same ID is in the Datadog logs and in the trace.
 
+## Saved example runs
+
+`examples/` holds two real run records: `payment_outage_completed.json` (task check passed) and `payment_outage_tool_failure.json` (the
+log tool was made to fail with `--simulate-tool-failure`, so the run ended as failed with the reason). Each lists the status, task
+check, model calls, tokens, handoffs, tool calls and trace link. Run records hold no keys, prompts or ticket text.
+
 ## Framework comparison (LangGraph and CrewAI)
 
 One small workflow, the "outage finder" (a Finder agent discovers an incident in the tickets and hands it to an Investigator that
