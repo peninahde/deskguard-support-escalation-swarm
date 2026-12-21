@@ -4,6 +4,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+import yaml
+
 
 @dataclass(frozen=True)
 class Rule:
@@ -28,7 +30,24 @@ class PolicyFileError(ValueError):
 
 def load_rules(path: Path) -> list[Rule]:
     """Read the rules from a YAML file, refusing to load if any rule is broken."""
-    raise NotImplementedError
+    rules = []
+    for entry in yaml.safe_load(Path(path).read_text(encoding="utf-8")):
+        rule = Rule(id=entry["id"], title=entry["title"], type=entry["type"], pattern=entry.get("pattern"),
+                    max_words=entry.get("max_words"), applies_to=entry.get("applies_to", "all"))
+        if rule.type in ("forbidden_pattern", "required_pattern"):
+            if not rule.pattern:
+                raise PolicyFileError(f"Rule {rule.id}: a {rule.type} rule needs a pattern")
+            try:
+                re.compile(rule.pattern)
+            except re.error as problem:
+                raise PolicyFileError(f"Rule {rule.id}: invalid pattern ({problem})") from problem
+        elif rule.type == "max_words":
+            if rule.max_words is None:
+                raise PolicyFileError(f"Rule {rule.id}: a max_words rule needs max_words")
+        else:
+            raise PolicyFileError(f"Rule {rule.id}: unknown rule type '{rule.type}'")
+        rules.append(rule)
+    return rules
 
 
 def check_reply(reply_text: str, rules: list[Rule], is_incident_ticket: bool) -> list[Violation]:
