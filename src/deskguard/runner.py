@@ -138,7 +138,7 @@ async def _execute(config, api_key, run_id, tracer, transport, data_dir, answer_
                    "max_revisions": config.max_revisions}
     tool_records: list = []
     status, reason, verdict = "failed", "", None
-    logger.info("run started: %s, call limit %d", config.scenario, config.max_calls, extra={"status": "started"})
+    logger.info("run started: %s, call limit %d", config.scenario, config.max_calls, extra={"agent": "runner", "status": "started"})
     try:
         async with LogToolClient(config.scenario, simulate_failure=config.simulate_tool_failure, tracer=tracer) as tools:
             try:
@@ -177,7 +177,7 @@ async def _execute(config, api_key, run_id, tracer, transport, data_dir, answer_
         prompt_tokens=usage.prompt_tokens, completion_tokens=usage.completion_tokens, cost=round(usage.cost, 6),
         usage_by_agent=usage.by_agent, summary=_summary(state), handoffs=state.get("handoffs", []),
         timeline=state.get("timeline", []), tool_calls=tool_records)
-    logger.info("run finished: %s (%s)", status, reason[:200], extra={"status": status})
+    logger.info("run finished: %s (%s)", status, reason[:200], extra={"agent": "runner", "status": status})
     return result
 
 

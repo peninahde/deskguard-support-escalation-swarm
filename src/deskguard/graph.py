@@ -8,6 +8,7 @@
 Course method reused: LangGraph worker/evaluator loop with conditional edges, as in the course's sidekick (here the
 Critic evaluates the Drafter's replies and sends them back for revision, bounded by max_revisions)."""
 
+import logging
 import operator
 import time
 from datetime import datetime, timezone
@@ -17,6 +18,7 @@ from langgraph.graph import END, START, StateGraph
 
 from deskguard.tracing import NullTracer
 
+logger = logging.getLogger("deskguard.agent")
 AGENT_NAMES = ("triage", "knowledge_responder", "pattern_detector", "incident_analyst", "drafter", "critic")
 AgentFunction = Callable[[dict], Awaitable[dict]]
 
@@ -56,6 +58,7 @@ def _timed(name: str, agent: AgentFunction, tracer=None) -> AgentFunction:
         with (tracer or NullTracer()).agent(name):
             update = await agent(state)
         entry = {"agent": name, "start": start, "end": _now(), "seconds": round(time.monotonic() - began, 3)}
+        logger.info("agent finished", extra={"agent": name, "duration_ms": int(entry["seconds"] * 1000), "status": "ok"})
         return {**update, "timeline": [entry]}
     return run
 
