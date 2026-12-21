@@ -110,8 +110,9 @@ def _now() -> str:
 
 async def run_swarm(config: RunConfig, api_key: str, *, transport: httpx.AsyncBaseTransport | None = None,
                     data_dir: Path = ROOT / "data", answer_dir: Path = ROOT / "evaluation" / "answer_keys",
-                    run_id: str | None = None, progress=None, tracer_factory=None) -> RunResult:
+                    run_id: str | None = None, progress=None, tracer_factory=None, metrics=None) -> RunResult:
     """`progress`, if given, is called as progress(run_id, agent, seconds) each time an agent finishes.
+    `metrics`, if given, gets metrics.record_run(result) once the run has ended.
     `tracer_factory`, if given, maps a run_id to a tracer; the whole run is then recorded as one trace named by that run_id."""
     run_id = run_id or new_run_id()
     tracer = (tracer_factory or (lambda _: NullTracer()))(run_id)
@@ -119,6 +120,8 @@ async def run_swarm(config: RunConfig, api_key: str, *, transport: httpx.AsyncBa
         result = await _execute(config, api_key, run_id, tracer, transport, data_dir, answer_dir, progress)
         result.trace_id, result.trace_url = tracer.trace_id, tracer.trace_url
         tracer.finish(result)  # the outcome is written onto the trace before it closes
+    if metrics:
+        metrics.record_run(result)
     return result
 
 
