@@ -6,6 +6,7 @@ Anything that looks like a secret from the environment is removed before a line 
 """
 
 import json
+import sys
 import logging
 import os
 import uuid
@@ -75,6 +76,26 @@ class JsonFormatter(logging.Formatter):
         return json.dumps(entry, ensure_ascii=False)
 
 
+class ConsoleFormatter(logging.Formatter):
+    """A readable one-line version of a log record for the screen: time, who (agent and tool), and what happened.
+    The log file and Datadog keep the full JSON; this is only for people watching a run."""
+
+    def __init__(self, color: bool = False) -> None:
+        super().__init__()
+        self._color = color
+
+    def format(self, record: logging.LogRecord) -> str:
+        from deskguard.style import paint
+        clock = datetime.fromtimestamp(record.created).strftime("%H:%M:%S")
+        who = " / ".join(str(getattr(record, field)) for field in ("agent", "tool") if hasattr(record, field)) or record.name
+        severe = record.levelno >= logging.ERROR
+        mark = paint("✗" if severe else "!", "bright_red" if severe else "bright_yellow", enabled=self._color)
+        text = f"  {mark} {paint(clock, 'dim', enabled=self._color)}  {paint(who.ljust(34), 'bold', enabled=self._color)} {redact(record.getMessage())}"
+        if record.exc_info:
+            text += "\n" + redact(self.formatException(record.exc_info))
+        return text
+
+
 def build_json_handler(stream: TextIO) -> logging.StreamHandler:
     handler = logging.StreamHandler(stream)
     handler.setFormatter(JsonFormatter())
@@ -93,7 +114,10 @@ def configure_logging(level: str = "INFO", log_dir: Path = Path("logs"), console
     file_handler.setFormatter(JsonFormatter())
     file_handler.addFilter(RunIdFilter())
 
-    console = build_json_handler(stream=None)  # stderr by default
+    from deskguard.style import color_enabled
+    console = logging.StreamHandler()  # stderr by default
+    console.setFormatter(ConsoleFormatter(color_enabled(sys.stderr)))
+    console.addFilter(RunIdFilter())
     console.setLevel(console_level or level)
 
     root = logging.getLogger()

@@ -40,7 +40,7 @@ def _explain_bad_arguments(lookup, *args, **kwargs):
 
 
 def build_server(logs: list[dict], deploys: list[dict]) -> MCPServer:
-    server = MCPServer("deskguard-logs")
+    server = MCPServer("deskguard-logs", log_level="WARNING")  # the server's own INFO chatter would clutter the screen
 
     @server.tool()
     def search_service_logs(service: str | None = None, level: str | None = None, code: str | None = None,
