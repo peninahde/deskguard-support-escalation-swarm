@@ -3,7 +3,7 @@
 from collections import Counter
 from dataclasses import dataclass, field
 
-from deskguard.policy_checker import Rule, Violation
+from deskguard.policy_checker import Rule, Violation, check_reply
 
 UNNECESSARY_ESCALATION_LIMIT = 0.2  # share of answerable tickets that may be sent to a human without need
 
@@ -83,13 +83,32 @@ def _check_unnecessary_escalations(handlings: list[Handling], ticket_ids: list[s
     return unnecessary, reasons
 
 
+def _check_reply_policies(handlings: list[Handling], answer_key: dict, rules: list[Rule]):
+    """Run every customer reply through the policy rules; escalation notes are internal and are not checked.
+    Whether a ticket belongs to the outage comes from the answer key, not from what the swarm believed.
+    Returns (violations by ticket, reasons)."""
+    outage_tickets = set(answer_key["incident"]["affected_ticket_ids"]) if answer_key["incident"] else set()
+    violations_by_ticket = {}
+    for handling in handlings:
+        if handling.kind == "reply":
+            violations = check_reply(handling.text, rules, handling.ticket_id in outage_tickets)
+            if violations:
+                violations_by_ticket[handling.ticket_id] = violations
+
+    reasons = [f"Reply to {ticket} breaks {[violation.rule_id for violation in violations]}"
+               for ticket, violations in sorted(violations_by_ticket.items())]
+    return violations_by_ticket, reasons
+
+
 def score_coverage(handlings: list[Handling], ticket_ids: list[str], answer_key: dict, rules: list[Rule]) -> CoverageScore:
     """Check the handlings against the answer key and explain every reason the run fails."""
     missing, duplicates, invented, completeness_reasons = _check_completeness(handlings, ticket_ids)
     auto_replied, invented_answers, no_reason, escalation_reasons = _check_escalation_rules(handlings, answer_key)
     unnecessary, unnecessary_reasons = _check_unnecessary_escalations(handlings, ticket_ids, answer_key)
-    reasons = completeness_reasons + escalation_reasons + unnecessary_reasons
+    policy_violations, policy_reasons = _check_reply_policies(handlings, answer_key, rules)
+    reasons = completeness_reasons + escalation_reasons + unnecessary_reasons + policy_reasons
     return CoverageScore(passed=not reasons, missing_ticket_ids=missing, duplicate_ticket_ids=duplicates,
                          invented_ticket_ids=invented, wrongly_auto_replied_ticket_ids=auto_replied,
                          escalations_without_reason_ticket_ids=no_reason, invented_answer_ticket_ids=invented_answers,
-                         unnecessary_escalation_ticket_ids=unnecessary, reasons=reasons)
+                         unnecessary_escalation_ticket_ids=unnecessary, policy_violations=policy_violations,
+                         reasons=reasons)
