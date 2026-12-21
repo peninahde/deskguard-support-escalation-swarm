@@ -39,5 +39,14 @@ def score_coverage(handlings: list[Handling], ticket_ids: list[str], answer_key:
         reasons.append(f"Tickets handled more than one time: {duplicates}")
     if invented:
         reasons.append(f"Invented tickets that are not in the batch: {invented}")
+
+    needs_human = set(answer_key["needs_human_ticket_ids"])
+    auto_replied = sorted(h.ticket_id for h in handlings if h.kind == "reply" and h.ticket_id in needs_human)
+    no_reason = sorted(h.ticket_id for h in handlings if h.kind == "escalation" and not h.text.strip())
+    if auto_replied:
+        reasons.append(f"Tickets that need a human were answered automatically: {auto_replied}")
+    if no_reason:
+        reasons.append(f"Escalations given without a reason: {no_reason}")
     return CoverageScore(passed=not reasons, missing_ticket_ids=missing, duplicate_ticket_ids=duplicates,
-                         invented_ticket_ids=invented, reasons=reasons)
+                         invented_ticket_ids=invented, wrongly_auto_replied_ticket_ids=auto_replied,
+                         escalations_without_reason_ticket_ids=no_reason, reasons=reasons)
