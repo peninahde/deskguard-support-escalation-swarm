@@ -1,0 +1,125 @@
+{
+  "id": "3mb-wri-i53",
+  "title": "DeskGuard: support escalation swarm",
+  "description": "Runs by final status, how long they take, how often the MCP log tool fails, and what the model calls cost. Metrics are sent by DeskGuard when each run ends; logs carry the run_id for drill-down.",
+  "layout_type": "ordered",
+  "template_variables": [
+    {
+      "name": "scenario",
+      "prefix": "scenario",
+      "default": "*"
+    }
+  ],
+  "widgets": [
+    {
+      "definition": {
+        "type": "timeseries",
+        "title": "Runs by final status",
+        "show_legend": true,
+        "requests": [
+          {
+            "q": "sum:deskguard.runs{$scenario} by {status}.as_count()",
+            "display_type": "bars"
+          }
+        ]
+      },
+      "id": 5946802516631174
+    },
+    {
+      "definition": {
+        "type": "timeseries",
+        "title": "Run duration (seconds)",
+        "show_legend": true,
+        "requests": [
+          {
+            "q": "avg:deskguard.run.duration{$scenario} by {scenario}",
+            "display_type": "line"
+          }
+        ]
+      },
+      "id": 8478731765723839
+    },
+    {
+      "definition": {
+        "type": "timeseries",
+        "title": "MCP tool errors by tool",
+        "show_legend": true,
+        "requests": [
+          {
+            "q": "sum:deskguard.tool.errors{$scenario} by {tool}.as_count()",
+            "display_type": "bars"
+          }
+        ]
+      },
+      "id": 701879415359871
+    },
+    {
+      "definition": {
+        "type": "query_value",
+        "title": "Model calls used (last 24h)",
+        "autoscale": true,
+        "precision": 0,
+        "requests": [
+          {
+            "q": "sum:deskguard.model.calls{$scenario}.as_count()",
+            "aggregator": "sum"
+          }
+        ]
+      },
+      "id": 6556954376596651
+    },
+    {
+      "definition": {
+        "type": "query_value",
+        "title": "Model cost in US dollars (last 24h)",
+        "autoscale": false,
+        "precision": 4,
+        "custom_unit": "$",
+        "requests": [
+          {
+            "q": "sum:deskguard.model.cost{$scenario}.as_count()",
+            "aggregator": "sum"
+          }
+        ]
+      },
+      "id": 58705232463794
+    },
+    {
+      "definition": {
+        "type": "timeseries",
+        "title": "Tokens used by kind",
+        "show_legend": true,
+        "requests": [
+          {
+            "q": "sum:deskguard.model.tokens{$scenario} by {kind}.as_count()",
+            "display_type": "bars"
+          }
+        ]
+      },
+      "id": 8387646488015270
+    },
+    {
+      "definition": {
+        "type": "log_stream",
+        "title": "Warnings and errors (search by run_id to follow one run)",
+        "query": "service:deskguard status:(warn OR error)",
+        "columns": [
+          "@run_id",
+          "@agent",
+          "@tool"
+        ],
+        "indexes": [],
+        "message_display": "expanded-md",
+        "show_date_column": true,
+        "show_message_column": true,
+        "sort": {
+          "column": "time",
+          "order": "desc"
+        }
+      },
+      "id": 2220536814266505
+    }
+  ],
+  "notify_list": null,
+  "experience_type": "default"
+}
