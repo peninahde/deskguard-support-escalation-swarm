@@ -5,13 +5,19 @@ sidekick evaluator (there via output_type / with_structured_output; here done ov
 
 import json
 import re
-from typing import TypeVar
+from typing import Annotated, TypeVar
 
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, BeforeValidator, ValidationError
 
 from deskguard.model_client import ModelClient
 
 T = TypeVar("T", bound=BaseModel)
+
+
+def note(limit: int):
+    """A text field for an explanation meant for people. A note that is too long is cut at the limit instead of failing the whole
+    answer: a real run failed on a reason 20 characters over its limit, even after a repair attempt."""
+    return Annotated[str, BeforeValidator(lambda value: value[:limit].rstrip() if isinstance(value, str) else value)]
 
 
 class StructuredOutputFailed(Exception):

@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 
 from deskguard.model_client import ModelClient
 from deskguard.policy_checker import Rule, check_reply
-from deskguard.structured_output import ask_structured
+from deskguard.structured_output import ask_structured, note
 
 BATCH_SIZE = 5
 OUTPUT_TOKENS = 1200
@@ -37,9 +37,9 @@ Return one review for EVERY ticket id given, using exactly those ids."""
 
 class ReviewItem(BaseModel):
     ticket_id: str
-    assessment: str = Field(default="", max_length=300)  # written BEFORE the decision, so the decision follows from it
+    assessment: note(300) = ""  # written BEFORE the decision, so the decision follows from it
     ok: bool
-    problem: str = Field(default="", max_length=300)
+    problem: note(300) = ""
 
 
 class ReviewBatch(BaseModel):

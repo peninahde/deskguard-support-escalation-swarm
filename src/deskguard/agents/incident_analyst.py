@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 
 from deskguard.mcp_client import LogToolClient, ToolFailed
 from deskguard.model_client import ModelClient
-from deskguard.structured_output import ask_structured
+from deskguard.structured_output import ask_structured, note
 
 MAX_TOOL_STEPS = 4
 TOOL_STEP_TOKENS = 400
@@ -49,7 +49,7 @@ class Finding(BaseModel):
     first_error_time: str
     causal_deploy_id: str | None = None
     cited_log_ids: list[str]
-    explanation: str = Field(max_length=500)
+    explanation: note(500)
 
 
 def _openai_tools(listing: list[dict]) -> list[dict]:

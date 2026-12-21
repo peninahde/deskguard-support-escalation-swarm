@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 from deskguard.kb_search import KbIndex
 from deskguard.model_client import ModelClient
-from deskguard.structured_output import ask_structured
+from deskguard.structured_output import ask_structured, note
 
 BATCH_SIZE = 5
 OUTPUT_TOKENS = 1800
@@ -33,12 +33,12 @@ Return one result for EVERY ticket id given, using exactly those ids."""
 
 class KnowledgeResult(BaseModel):
     ticket_id: str
-    customer_asks: str = Field(default="", max_length=200)   # written first, so the coverage decision follows from them
-    article_gives: str = Field(default="", max_length=200)
+    customer_asks: note(200) = ""   # written first, so the coverage decision follows from them
+    article_gives: note(200) = ""
     coverage: Literal["full", "partial", "none"]
     kb_id: str | None = None
-    answer_notes: str = Field(default="", max_length=800)
-    missing: str = Field(default="", max_length=300)
+    answer_notes: note(800) = ""
+    missing: note(300) = ""
 
 
 class KnowledgeBatch(BaseModel):

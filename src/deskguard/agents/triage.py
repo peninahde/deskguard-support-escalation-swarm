@@ -9,7 +9,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from deskguard.model_client import ModelClient
-from deskguard.structured_output import ask_structured
+from deskguard.structured_output import ask_structured, note
 
 Category = Literal["account_access", "billing", "invoices", "payment_failure", "data_export", "security", "legal", "feature_request", "other"]
 BATCH_SIZE = 10
@@ -32,7 +32,7 @@ class TicketTriage(BaseModel):
     category: Category
     urgency: Literal["low", "normal", "high"]
     needs_human: bool
-    reason: str = Field(max_length=300)
+    reason: note(300)
 
 
 class TriageBatch(BaseModel):
