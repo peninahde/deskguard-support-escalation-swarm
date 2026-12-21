@@ -30,6 +30,8 @@ class SwarmState(TypedDict, total=False):
     triage: dict                                # ticket id -> decision
     kb_notes: dict                              # ticket id -> knowledge coverage and answer notes
     confirmed_clusters: list[dict]              # clusters the Pattern Detector confirmed or merged
+    rejected_clusters: list[dict]               # bursts the Pattern Detector judged to be routine, with reasons
+    proposed_cluster_count: int                 # bursts the cluster function proposed
     incident: dict | None                       # the Incident Analyst's finding
     drafts: dict                                # ticket id -> latest draft (reply or escalation)
     critic_verdict: dict                        # {"approved": bool, "feedback": str}
