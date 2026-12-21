@@ -2,6 +2,7 @@
 
 import re
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -19,6 +20,15 @@ class Violation:
     rule_id: str
     message: str
     matched_text: str | None = None
+
+
+class PolicyFileError(ValueError):
+    """A rule in the policies file is unusable; the message names the rule."""
+
+
+def load_rules(path: Path) -> list[Rule]:
+    """Read the rules from a YAML file, refusing to load if any rule is broken."""
+    raise NotImplementedError
 
 
 def check_reply(reply_text: str, rules: list[Rule], is_incident_ticket: bool) -> list[Violation]:
