@@ -21,6 +21,9 @@ launch commands:
   deskguard run --scenario payment_outage --task "..." --inject-flawed-draft                    (labelled test: the Critic must catch it)
   deskguard compare                                                                             (LangGraph vs CrewAI on 3 inputs, prints a table)
   deskguard compare --framework crewai --input payment_outage                                  (one framework, one input)
+  deskguard datadog-setup                                                                       (create the Datadog dashboard and monitor from datadog/*.json)
+  deskguard datadog-export                                                                      (save the live dashboard and monitor as JSON)
+  uv run pytest                                                                                 (run all tests: offline, no keys needed)
   deskguard scenarios                                                                           (list the available scenarios)
 exit codes: 0 completed and task check passed, 1 task check failed or run failed, 3 stopped (for example call limit reached)"""
 
