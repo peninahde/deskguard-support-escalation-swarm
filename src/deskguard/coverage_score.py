@@ -1,5 +1,6 @@
 """Checks that every ticket in a batch received the right kind of handling."""
 
+from collections import Counter
 from dataclasses import dataclass, field
 
 from deskguard.policy_checker import Rule
@@ -24,4 +25,17 @@ class CoverageScore:
 
 def score_coverage(handlings: list[Handling], ticket_ids: list[str], answer_key: dict, rules: list[Rule]) -> CoverageScore:
     """Check the handlings against the answer key and explain every reason the run fails."""
-    raise NotImplementedError
+    handled_count = Counter(handling.ticket_id for handling in handlings)
+    missing = sorted(set(ticket_ids) - set(handled_count))
+    duplicates = sorted(ticket for ticket, count in handled_count.items() if count > 1)
+    invented = sorted(set(handled_count) - set(ticket_ids))
+
+    reasons = []
+    if missing:
+        reasons.append(f"Tickets with no handling are missing: {missing}")
+    if duplicates:
+        reasons.append(f"Tickets handled more than one time: {duplicates}")
+    if invented:
+        reasons.append(f"Invented tickets that are not in the batch: {invented}")
+    return CoverageScore(passed=not reasons, missing_ticket_ids=missing, duplicate_ticket_ids=duplicates,
+                         invented_ticket_ids=invented, reasons=reasons)
