@@ -68,6 +68,8 @@ def format_summary(result: RunResult) -> str:
         f"Tokens:      {result.total_tokens:,} ({result.prompt_tokens:,} in, {result.completion_tokens:,} out)   Cost: ${result.cost:.4f}",
         f"Run ID:      {result.run_id}   (the same ID appears in logs, metrics and the trace)",
     ]
+    if result.trace_url:
+        lines.append(f"Trace:       {result.trace_url}")
     return "\n".join(lines)
 
 

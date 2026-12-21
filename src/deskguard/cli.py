@@ -10,6 +10,7 @@ from deskguard.logging_setup import configure_logging
 from deskguard.report import BANNER, LAUNCH_COMMANDS, exit_code, format_concurrency, format_summary
 from deskguard.runner import ROOT, RunConfig, run_swarm, write_run_record
 from deskguard.settings import DEFAULT_MAX_CALLS, Settings
+from deskguard.tracing import make_tracer_factory
 
 DEFAULT_TASK = "Handle today's support tickets and tell me if there is an outage"
 
@@ -30,6 +31,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--max-calls", type=int, default=DEFAULT_MAX_CALLS, help=f"limit on model calls for each run (default {DEFAULT_MAX_CALLS})")
     run.add_argument("--simulate-tool-failure", action="store_true", help="make the log tool fail, to test failure handling")
     run.add_argument("--inject-flawed-draft", action="store_true", help="labelled test: one first draft is made flawed on purpose")
+    run.add_argument("--no-trace", action="store_true", help="do not send a Langfuse trace for this run")
     run.add_argument("--model", help="override the model (default from DESKGUARD_MODEL or the built-in default)")
     interactive = commands.add_parser("interactive", help="type tasks one after another", description=BANNER, epilog=LAUNCH_COMMANDS,
                                       formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -58,7 +60,7 @@ def _show_progress(run_id: str, agent: str, seconds: float) -> None:
     print(f"  [{run_id}] {agent} finished ({seconds:.1f}s)", flush=True)
 
 
-async def _run_all(configs, settings: Settings, transport_for):
+async def _run_all(configs, settings: Settings, transport_for, tracer_factory=None):
     for config in configs:
         config.model = settings.model
     print(BANNER)
@@ -66,7 +68,8 @@ async def _run_all(configs, settings: Settings, transport_for):
     for config in configs:
         transport = transport_for(config.scenario) if transport_for else None
         print(f"Starting: {config.scenario}  | task: {config.task}  | call limit {config.max_calls}", flush=True)
-        jobs.append(run_swarm(config, settings.openrouter_api_key, transport=transport, progress=_show_progress))
+        jobs.append(run_swarm(config, settings.openrouter_api_key, transport=transport, progress=_show_progress,
+                              tracer_factory=tracer_factory))
     results = await asyncio.gather(*jobs)
     for result in results:
         write_run_record(result)
@@ -91,9 +94,16 @@ def main(argv: list[str] | None = None, *, transport_for=None, input_function=in
     configure_logging(log_dir=Path("logs"), console_level="ERROR")  # the file gets everything; the screen stays readable
     logging.getLogger("httpx").setLevel(logging.WARNING)  # one line per model request is noise
     if arguments.command == "run":
-        results = asyncio.run(_run_all(_configs(arguments, scenarios), settings, transport_for))
+        results = asyncio.run(_run_all(_configs(arguments, scenarios), settings, transport_for, _tracer_factory(settings, arguments, transport_for)))
         return max(exit_code(result) for result in results)
     return _interactive(arguments, scenarios, settings, transport_for, input_function)
+
+
+def _tracer_factory(settings: Settings, arguments, transport_for):
+    """Langfuse tracing is on when both keys are set (and never in offline test runs, which inject a fake model)."""
+    if transport_for or getattr(arguments, "no_trace", False):
+        return None
+    return make_tracer_factory(settings.langfuse_public_key, settings.langfuse_secret_key, settings.langfuse_base_url)
 
 
 def _interactive(arguments, scenarios, settings, transport_for, input_function) -> int:
@@ -108,7 +118,8 @@ def _interactive(arguments, scenarios, settings, transport_for, input_function) 
             print(f"Unknown scenario {scenario!r}. Choose from: {', '.join(scenarios)}")
             continue
         task = input_function("Task> ").strip() or DEFAULT_TASK
-        results = asyncio.run(_run_all([RunConfig(scenario, task, max_calls=arguments.max_calls)], settings, transport_for))
+        results = asyncio.run(_run_all([RunConfig(scenario, task, max_calls=arguments.max_calls)], settings, transport_for,
+                                       _tracer_factory(settings, arguments, transport_for)))
         code = max(code, exit_code(results[0]))
 
 

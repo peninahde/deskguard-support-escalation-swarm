@@ -29,6 +29,7 @@ from deskguard.model_client import ModelClient, UsageTracker
 from deskguard.policy_checker import Rule, load_rules
 from deskguard.settings import DEFAULT_MAX_CALLS, DEFAULT_MODEL
 from deskguard.task_verdict import TaskVerdict, judge_run
+from deskguard.tracing import NullTracer
 
 ROOT = Path(__file__).resolve().parents[2]
 logger = logging.getLogger("deskguard.run")
@@ -67,6 +68,8 @@ class RunResult:
     handoffs: list = field(default_factory=list)
     timeline: list = field(default_factory=list)
     tool_calls: list = field(default_factory=list)
+    trace_id: str | None = None
+    trace_url: str | None = None
 
     @property
     def total_tokens(self) -> int:
@@ -107,9 +110,19 @@ def _now() -> str:
 
 async def run_swarm(config: RunConfig, api_key: str, *, transport: httpx.AsyncBaseTransport | None = None,
                     data_dir: Path = ROOT / "data", answer_dir: Path = ROOT / "evaluation" / "answer_keys",
-                    run_id: str | None = None, progress=None) -> RunResult:
-    """`progress`, if given, is called as progress(run_id, agent, seconds) each time an agent finishes."""
+                    run_id: str | None = None, progress=None, tracer_factory=None) -> RunResult:
+    """`progress`, if given, is called as progress(run_id, agent, seconds) each time an agent finishes.
+    `tracer_factory`, if given, maps a run_id to a tracer; the whole run is then recorded as one trace named by that run_id."""
     run_id = run_id or new_run_id()
+    tracer = (tracer_factory or (lambda _: NullTracer()))(run_id)
+    with tracer.run(config.task, config.scenario, config.max_calls, config.model):
+        result = await _execute(config, api_key, run_id, tracer, transport, data_dir, answer_dir, progress)
+        result.trace_id, result.trace_url = tracer.trace_id, tracer.trace_url
+        tracer.finish(result)  # the outcome is written onto the trace before it closes
+    return result
+
+
+async def _execute(config, api_key, run_id, tracer, transport, data_dir, answer_dir, progress) -> RunResult:
     set_run_id(run_id)  # a context variable: concurrent runs each keep their own
     started_at, began = _now(), time.monotonic()
     folder = data_dir / "scenarios" / config.scenario
@@ -120,14 +133,14 @@ async def run_swarm(config: RunConfig, api_key: str, *, transport: httpx.AsyncBa
 
     budget, usage = CallBudget(config.max_calls), UsageTracker()
     options = {"inner_async": transport} if transport else {}
-    client = ModelClient(api_key, config.model, budget, usage, **options)
+    client = ModelClient(api_key, config.model, budget, usage, tracer=tracer, **options)
     state: dict = {"run_id": run_id, "task": config.task, "tickets": tickets, "logs_scenario": config.scenario,
                    "max_revisions": config.max_revisions}
     tool_records: list = []
     status, reason, verdict = "failed", "", None
     logger.info("run started: %s, call limit %d", config.scenario, config.max_calls, extra={"status": "started"})
     try:
-        async with LogToolClient(config.scenario, simulate_failure=config.simulate_tool_failure) as tools:
+        async with LogToolClient(config.scenario, simulate_failure=config.simulate_tool_failure, tracer=tracer) as tools:
             try:
                 agents = {"triage": make_triage_agent(client),
                           "knowledge_responder": make_knowledge_responder(client, KbIndex(load_articles(data_dir / "kb"))),
@@ -136,7 +149,7 @@ async def run_swarm(config: RunConfig, api_key: str, *, transport: httpx.AsyncBa
                           "drafter": make_drafter(client, rules, inject_flaw=config.inject_flawed_draft),
                           "critic": make_critic(client, rules)}
                 reported = 0
-                async for snapshot in build_graph(agents).astream(state, stream_mode="values"):
+                async for snapshot in build_graph(agents, tracer).astream(state, stream_mode="values"):
                     state = snapshot  # keep the latest state, so a stopped run still reports its partial progress
                     for finished in state.get("timeline", [])[reported:]:
                         if progress:
