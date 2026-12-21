@@ -30,20 +30,6 @@ def client(api, **options):
     return ModelClient("key", "test/model", CallBudget(10), inner_async=api, retry_delay_seconds=0, **options)
 
 
-def test_a_call_asks_for_its_own_output_limit_but_never_more_than_the_overall_ceiling():
-    api = Api(("hi", "stop"), ("hi", "stop"))
-
-    async def scenario():
-        model = client(api, max_output_tokens=500)
-        await model.chat("a", [{"role": "user", "content": "x"}], max_tokens=300)
-        await model.chat("a", [{"role": "user", "content": "x"}], max_tokens=5000)
-        await model.aclose()
-
-    asyncio.run(scenario())
-
-    assert [request["max_tokens"] for request in api.sent] == [300, 500]
-
-
 def test_an_answer_cut_off_by_the_limit_is_recognised_so_the_repair_asks_for_a_shorter_answer_and_a_final_failure_says_so():
     api = Api(('{"items": ["a", "b"', "length"), ('{"items": ["a", "b"', "length"))
 

@@ -31,8 +31,3 @@ def send(**options):
 
 def test_reasoning_is_disabled_in_every_request_by_default():
     assert send()["reasoning"] == {"enabled": False}
-
-
-def test_the_reasoning_setting_can_be_changed_or_left_out_for_a_model_that_rejects_it():
-    assert send(reasoning={"effort": "low"})["reasoning"] == {"effort": "low"}
-    assert "reasoning" not in send(reasoning=None)

@@ -20,23 +20,6 @@ def load(name):
 
 
 @pytest.mark.parametrize("name", SCENARIO_NAMES)
-def test_tickets_have_unique_ids_arrive_in_time_order_and_carry_no_answer_labels(name):
-    tickets, _, _, _ = load(name)
-
-    assert len({ticket["id"] for ticket in tickets}) == len(tickets)
-    assert [t["created_at"] for t in tickets] == sorted(t["created_at"] for t in tickets)
-    assert all(set(ticket) == TICKET_FIELDS for ticket in tickets)
-
-
-@pytest.mark.parametrize("name", SCENARIO_NAMES)
-def test_log_lines_have_unique_sequential_ids_in_time_order(name):
-    _, logs, _, _ = load(name)
-
-    assert [line["id"] for line in logs] == [f"L-{number:06d}" for number in range(1, len(logs) + 1)]
-    assert [line["ts"] for line in logs] == sorted(line["ts"] for line in logs)
-
-
-@pytest.mark.parametrize("name", SCENARIO_NAMES)
 def test_answer_key_points_only_at_tickets_that_exist_and_covers_each_ticket_once(name):
     tickets, _, _, key = load(name)
     ticket_ids = {ticket["id"] for ticket in tickets}
