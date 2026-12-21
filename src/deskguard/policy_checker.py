@@ -1,5 +1,6 @@
 """Checks a customer reply against the company's reply rules."""
 
+import re
 from dataclasses import dataclass
 
 
@@ -22,4 +23,22 @@ class Violation:
 
 def check_reply(reply_text: str, rules: list[Rule], is_incident_ticket: bool) -> list[Violation]:
     """Return every rule the reply breaks (an empty list means the reply is fine)."""
-    raise NotImplementedError
+    if not reply_text.strip():
+        return [Violation("EMPTY_REPLY", "The reply is empty")]
+
+    violations = []
+    for rule in rules:
+        if rule.applies_to == "incident" and not is_incident_ticket:
+            continue
+        if rule.type == "forbidden_pattern":
+            found = re.search(rule.pattern, reply_text)
+            if found:
+                violations.append(Violation(rule.id, f"{rule.title}: found '{found.group()}'", found.group()))
+        elif rule.type == "required_pattern":
+            if not re.search(rule.pattern, reply_text):
+                violations.append(Violation(rule.id, f"{rule.title}: missing from the reply"))
+        elif rule.type == "max_words":
+            word_count = len(reply_text.split())
+            if word_count > rule.max_words:
+                violations.append(Violation(rule.id, f"{rule.title}: {word_count} words, the limit is {rule.max_words}"))
+    return violations
