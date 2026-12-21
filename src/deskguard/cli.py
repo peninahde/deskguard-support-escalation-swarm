@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+import logging
 import sys
 from pathlib import Path
 
@@ -87,7 +88,8 @@ def main(argv: list[str] | None = None, *, transport_for=None, input_function=in
     if not settings.openrouter_api_key and not transport_for:
         print("OPENROUTER_API_KEY is not set. Put it in the .env file (see .env.example) or the environment.", file=sys.stderr)
         return 2
-    configure_logging(log_dir=Path("logs"))
+    configure_logging(log_dir=Path("logs"), console_level="ERROR")  # the file gets everything; the screen stays readable
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # one line per model request is noise
     if arguments.command == "run":
         results = asyncio.run(_run_all(_configs(arguments, scenarios), settings, transport_for))
         return max(exit_code(result) for result in results)
