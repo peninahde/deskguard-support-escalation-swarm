@@ -1,0 +1,193 @@
+{
+  "run_id": "3f35a38f4bcf",
+  "scenario": "payment_outage",
+  "task": "Handle today's tickets and tell me if there is an outage",
+  "status": "completed",
+  "reason": "Both task checks passed",
+  "passed": true,
+  "check_reasons": [],
+  "calls_used": 27,
+  "call_limit": 60,
+  "started_at": "2026-12-21T20:26:14.511+00:00",
+  "ended_at": "2026-12-21T20:27:23.733+00:00",
+  "elapsed_seconds": 69.22,
+  "prompt_tokens": 52425,
+  "completion_tokens": 14929,
+  "cost": 0.012707,
+  "usage_by_agent": {
+    "triage": {
+      "prompt_tokens": 4430,
+      "completion_tokens": 2277,
+      "cost": 0.0015815,
+      "calls": 3
+    },
+    "pattern_detector": {
+      "prompt_tokens": 3313,
+      "completion_tokens": 630,
+      "cost": 0.0006463,
+      "calls": 2
+    },
+    "knowledge_responder": {
+      "prompt_tokens": 12853,
+      "completion_tokens": 4478,
+      "cost": 0.0035243,
+      "calls": 5
+    },
+    "incident_analyst": {
+      "prompt_tokens": 11674,
+      "completion_tokens": 908,
+      "cost": 0.0016214,
+      "calls": 5
+    },
+    "drafter": {
+      "prompt_tokens": 9883,
+      "completion_tokens": 4490,
+      "cost": 0.0032332999999999997,
+      "calls": 7
+    },
+    "critic": {
+      "prompt_tokens": 10272,
+      "completion_tokens": 2146,
+      "cost": 0.0021002,
+      "calls": 5
+    }
+  },
+  "summary": {
+    "tickets": 30,
+    "replies": 19,
+    "escalations": 11,
+    "incident_declared": true,
+    "incident_tickets": [
+      "T-1012",
+      "T-1013",
+      "T-1014",
+      "T-1015",
+      "T-1017",
+      "T-1018",
+      "T-1020",
+      "T-1022",
+      "T-1024"
+    ],
+    "root_cause_service": "checkout-service",
+    "root_cause_code": "PAYMENT_GATEWAY_TIMEOUT",
+    "causal_deploy_id": "d-2005",
+    "explanation": "Checkout-service began failing with PAYMENT_GATEWAY_TIMEOUT at 09:15:02Z, about one minute after deploy d-2005 (v3.8.0) shipped a gateway client refactor that cut the request timeout from 30s to 3s. Payment gateway calls that previously completed within 30s now exceed 3s, which surfaces to customers as timeouts, spinners, and payments left pending or duplicated.",
+    "revisions": 1,
+    "injected_flaw": null,
+    "critic_approved": true
+  },
+  "handoffs": [
+    {
+      "from_agent": "pattern_detector",
+      "to_agent": "incident_analyst",
+      "discovered": "I1: Customers attempting to pay (renewals, plan upgrades, invoice payment links) see payment failures, timeouts, endless spinners, or generic errors, even with cards that work elsewhere. Some report payments showing as pending or duplicated.",
+      "info": {
+        "ticket_ids": [
+          "T-1012",
+          "T-1013",
+          "T-1014",
+          "T-1015",
+          "T-1017",
+          "T-1018",
+          "T-1020",
+          "T-1022",
+          "T-1024"
+        ],
+        "first_ticket_at": "2026-03-12T09:21:00Z",
+        "last_ticket_at": "2026-03-12T10:38:00Z"
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "agent": "triage",
+      "start": "2026-12-21T20:26:14.854+00:00",
+      "end": "2026-12-21T20:26:25.031+00:00",
+      "seconds": 10.178
+    },
+    {
+      "agent": "knowledge_responder",
+      "start": "2026-12-21T20:26:25.034+00:00",
+      "end": "2026-12-21T20:26:44.327+00:00",
+      "seconds": 19.294
+    },
+    {
+      "agent": "pattern_detector",
+      "start": "2026-12-21T20:26:25.037+00:00",
+      "end": "2026-12-21T20:26:29.716+00:00",
+      "seconds": 4.679
+    },
+    {
+      "agent": "incident_analyst",
+      "start": "2026-12-21T20:26:44.329+00:00",
+      "end": "2026-12-21T20:26:50.087+00:00",
+      "seconds": 5.758
+    },
+    {
+      "agent": "drafter",
+      "start": "2026-12-21T20:26:50.090+00:00",
+      "end": "2026-12-21T20:27:11.169+00:00",
+      "seconds": 21.08
+    },
+    {
+      "agent": "critic",
+      "start": "2026-12-21T20:27:11.171+00:00",
+      "end": "2026-12-21T20:27:21.080+00:00",
+      "seconds": 9.909
+    },
+    {
+      "agent": "drafter",
+      "start": "2026-12-21T20:27:21.082+00:00",
+      "end": "2026-12-21T20:27:22.444+00:00",
+      "seconds": 1.362
+    },
+    {
+      "agent": "critic",
+      "start": "2026-12-21T20:27:22.446+00:00",
+      "end": "2026-12-21T20:27:23.640+00:00",
+      "seconds": 1.194
+    }
+  ],
+  "tool_calls": [
+    {
+      "caller": "incident_analyst",
+      "tool": "search_service_logs",
+      "arguments": {
+        "level": "ERROR",
+        "start": "2026-03-12T08:30:00Z",
+        "end": "2026-03-12T10:45:00Z",
+        "limit": 50
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": 11
+    },
+    {
+      "caller": "incident_analyst",
+      "tool": "list_service_deploys",
+      "arguments": {
+        "start": "2026-03-12T08:00:00Z",
+        "end": "2026-03-12T10:45:00Z"
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": 80
+    },
+    {
+      "caller": "incident_analyst",
+      "tool": "search_service_logs",
+      "arguments": {
+        "service": "checkout-service",
+        "level": "ERROR",
+        "start": "2026-03-12T09:00:00Z",
+        "end": "2026-03-12T09:20:00Z",
+        "limit": 10
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": 5
+    }
+  ],
+  "trace_id": "1cc6e3bc40f256ca388084efccfd754f",
+  "trace_url": "https://cloud.langfuse.com/project/cmxup39aw07yuad0e87q7gs3m/traces/1cc6e3bc40f256ca388084efccfd754f"
+}
