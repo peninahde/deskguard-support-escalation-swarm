@@ -1,5 +1,5 @@
 {
-  "run_id": "14e18aef0b95",
+  "run_id": "60c144b38595",
   "scenario": "payment_outage",
   "task": "Handle today's tickets and tell me if there is an outage",
   "status": "failed",
@@ -11,54 +11,54 @@
   ],
   "calls_used": 24,
   "call_limit": 60,
-  "started_at": "2026-12-21T20:27:27.704+00:00",
-  "ended_at": "2026-12-21T20:28:33.670+00:00",
-  "elapsed_seconds": 65.97,
-  "prompt_tokens": 44347,
-  "completion_tokens": 14588,
-  "cost": 0.011729,
+  "started_at": "2026-12-21T20:56:25.746+00:00",
+  "ended_at": "2026-12-21T20:57:27.415+00:00",
+  "elapsed_seconds": 61.67,
+  "prompt_tokens": 42232,
+  "completion_tokens": 13534,
+  "cost": 0.01099,
   "usage_by_agent": {
     "triage": {
       "prompt_tokens": 4430,
-      "completion_tokens": 2424,
-      "cost": 0.001655,
+      "completion_tokens": 2227,
+      "cost": 0.0015565000000000002,
       "calls": 3
     },
     "pattern_detector": {
-      "prompt_tokens": 3328,
-      "completion_tokens": 553,
-      "cost": 0.0006093,
+      "prompt_tokens": 3311,
+      "completion_tokens": 602,
+      "cost": 0.0006321,
       "calls": 2
     },
     "knowledge_responder": {
-      "prompt_tokens": 12797,
-      "completion_tokens": 4402,
-      "cost": 0.0034807,
+      "prompt_tokens": 12411,
+      "completion_tokens": 4421,
+      "cost": 0.0034516,
       "calls": 5
     },
     "incident_analyst": {
-      "prompt_tokens": 2817,
-      "completion_tokens": 348,
-      "cost": 0.0004557,
+      "prompt_tokens": 2787,
+      "completion_tokens": 332,
+      "cost": 0.0004447,
       "calls": 2
     },
     "drafter": {
-      "prompt_tokens": 10167,
-      "completion_tokens": 4781,
-      "cost": 0.0034072,
+      "prompt_tokens": 9487,
+      "completion_tokens": 4064,
+      "cost": 0.0029806999999999998,
       "calls": 7
     },
     "critic": {
-      "prompt_tokens": 10808,
-      "completion_tokens": 2080,
-      "cost": 0.0021208,
+      "prompt_tokens": 9806,
+      "completion_tokens": 1888,
+      "cost": 0.0019246,
       "calls": 5
     }
   },
   "summary": {
     "tickets": 30,
-    "replies": 19,
-    "escalations": 11,
+    "replies": 18,
+    "escalations": 12,
     "incident_declared": true,
     "incident_tickets": [
       "T-1012",
@@ -77,13 +77,22 @@
     "explanation": "The log tools gave no usable evidence, so the cause could not be determined",
     "revisions": 1,
     "injected_flaw": null,
-    "critic_approved": true
+    "critic_approved": true,
+    "revision_trail": [
+      {
+        "round": 2,
+        "ticket_id": "T-1018",
+        "feedback": "Remove the sentence saying the issue is not specific to the browser, since the notes do not support that claim.",
+        "before": "Hello, we're sorry the upgrade isn't going through. We're aware that some customers see payment steps hang or fail with a generic error, even with working cards, and this is not specific to your browser. Our team is working on it, and we'll follow up with you here once we have an update. Please avoid retrying the payment for now, as some customers have seen pending charges after repeated attempts. Your ticket reference is T-1018.",
+        "after": "Hello, we're sorry the upgrade isn't going through. We're aware that some customers see payment steps hang on a spinner, time out, or fail with a generic error, even with working cards. Our team is working on it, and we'll follow up with you here once we have an update. Please avoid retrying the payment for now, as some customers have seen pending charges after repeated attempts. Your ticket reference is T-1018."
+      }
+    ]
   },
   "handoffs": [
     {
       "from_agent": "pattern_detector",
       "to_agent": "incident_analyst",
-      "discovered": "I1: Customers attempting to pay (renewals, plan upgrades, invoice payments) see payment failures: the payment step hangs with a spinner or 'payment timed out', then shows a generic error, or payments show as pending while the money has left the account. This happens across multiple cards, browsers (Chro",
+      "discovered": "I1: Customers attempting to pay (renewals, plan upgrades, invoice payments) see payment attempts hang on a spinner or time out, or fail with a generic error, even with working cards. Some customers report pending charges or possible double charges after retrying.",
       "info": {
         "ticket_ids": [
           "T-1012",
@@ -104,51 +113,51 @@
   "timeline": [
     {
       "agent": "triage",
-      "start": "2026-12-21T20:27:28.008+00:00",
-      "end": "2026-12-21T20:27:38.236+00:00",
-      "seconds": 10.228
+      "start": "2026-12-21T20:56:26.044+00:00",
+      "end": "2026-12-21T20:56:35.504+00:00",
+      "seconds": 9.46
     },
     {
       "agent": "knowledge_responder",
-      "start": "2026-12-21T20:27:38.238+00:00",
-      "end": "2026-12-21T20:27:57.518+00:00",
-      "seconds": 19.28
+      "start": "2026-12-21T20:56:35.506+00:00",
+      "end": "2026-12-21T20:56:54.395+00:00",
+      "seconds": 18.889
     },
     {
       "agent": "pattern_detector",
-      "start": "2026-12-21T20:27:38.241+00:00",
-      "end": "2026-12-21T20:27:41.974+00:00",
-      "seconds": 3.732
+      "start": "2026-12-21T20:56:35.509+00:00",
+      "end": "2026-12-21T20:56:39.450+00:00",
+      "seconds": 3.941
     },
     {
       "agent": "incident_analyst",
-      "start": "2026-12-21T20:27:57.520+00:00",
-      "end": "2026-12-21T20:27:59.817+00:00",
-      "seconds": 2.297
+      "start": "2026-12-21T20:56:54.397+00:00",
+      "end": "2026-12-21T20:56:56.652+00:00",
+      "seconds": 2.255
     },
     {
       "agent": "drafter",
-      "start": "2026-12-21T20:27:59.819+00:00",
-      "end": "2026-12-21T20:28:21.502+00:00",
-      "seconds": 21.684
+      "start": "2026-12-21T20:56:56.654+00:00",
+      "end": "2026-12-21T20:57:16.257+00:00",
+      "seconds": 19.603
     },
     {
       "agent": "critic",
-      "start": "2026-12-21T20:28:21.504+00:00",
-      "end": "2026-12-21T20:28:30.827+00:00",
-      "seconds": 9.323
+      "start": "2026-12-21T20:57:16.259+00:00",
+      "end": "2026-12-21T20:57:25.369+00:00",
+      "seconds": 9.11
     },
     {
       "agent": "drafter",
-      "start": "2026-12-21T20:28:30.829+00:00",
-      "end": "2026-12-21T20:28:32.170+00:00",
-      "seconds": 1.342
+      "start": "2026-12-21T20:57:25.371+00:00",
+      "end": "2026-12-21T20:57:26.392+00:00",
+      "seconds": 1.021
     },
     {
       "agent": "critic",
-      "start": "2026-12-21T20:28:32.172+00:00",
-      "end": "2026-12-21T20:28:33.588+00:00",
-      "seconds": 1.416
+      "start": "2026-12-21T20:57:26.393+00:00",
+      "end": "2026-12-21T20:57:27.314+00:00",
+      "seconds": 0.921
     }
   ],
   "tool_calls": [
@@ -162,8 +171,9 @@
         "limit": 50
       },
       "ok": false,
+      "result": null,
       "error": "Error executing tool search_service_logs: Simulated tool failure: the log service is unavailable",
-      "duration_ms": 17
+      "duration_ms": 11
     },
     {
       "caller": "incident_analyst",
@@ -172,13 +182,14 @@
         "level": "ERROR",
         "start": "2026-03-12T09:00:00Z",
         "end": "2026-03-12T10:45:00Z",
-        "limit": 30
+        "limit": 50
       },
       "ok": false,
+      "result": null,
       "error": "Error executing tool search_service_logs: Simulated tool failure: the log service is unavailable",
-      "duration_ms": 7
+      "duration_ms": 6
     }
   ],
-  "trace_id": "73d32c86931984491f901aa9274f3eaf",
-  "trace_url": "https://cloud.langfuse.com/project/cmxup39aw07yuad0e87q7gs3m/traces/73d32c86931984491f901aa9274f3eaf"
+  "trace_id": "c339b32336aff9de77d16042dcfe6af7",
+  "trace_url": "https://cloud.langfuse.com/project/cmxup39aw07yuad0e87q7gs3m/traces/c339b32336aff9de77d16042dcfe6af7"
 }
