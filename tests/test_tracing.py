@@ -77,3 +77,19 @@ def test_without_langfuse_keys_tracing_is_simply_off_and_a_run_still_works():
                                    tracer_factory=make_tracer_factory("", "", "https://cloud.langfuse.com")))
 
     assert isinstance(tracer, NullTracer) and result.status == "completed" and result.trace_id is None
+
+
+def test_the_handoff_is_its_own_span_saying_what_was_discovered_who_received_it_and_what_information_it_got(traced_run):
+    spans, _ = traced_run
+
+    handoff = next(span for span in spans if span.name == "handoff: pattern_detector -> incident_analyst")
+    text = attributes_text([handoff])
+    assert "Customers see errors" in text and "T-1012" in text and "first_ticket_at" in text and "incident_analyst" in text
+
+
+def test_each_agent_span_says_what_the_agent_passed_on_so_the_trace_can_be_followed_from_agent_to_agent(traced_run):
+    spans, _ = traced_run
+
+    outputs = {span.name: attributes_text([span]) for span in spans if span.name in ("triage", "pattern_detector", "incident_analyst", "critic")}
+    assert "26 entries" in outputs["triage"] or "entries" in outputs["triage"]
+    assert "I1" in outputs["pattern_detector"] and "checkout-service" in outputs["incident_analyst"] and "approved" in outputs["critic"]
