@@ -12,6 +12,8 @@ PLAIN_KEY = {"has_incident": False, "incident": None, "needs_human_ticket_ids": 
 
 HUMAN_ONLY_KEY = {**PLAIN_KEY, "needs_human_ticket_ids": ["T-1002"]}  # T-1002 is, say, a possible account takeover
 
+NOT_COVERED_KEY = {**PLAIN_KEY, "not_covered_ticket_ids": ["T-1003"]}  # T-1003 asks for something no help article covers
+
 
 def escalation(ticket_id, reason="Needs a human: possible account takeover"):
     return Handling(ticket_id, "escalation", reason)
@@ -82,3 +84,20 @@ def test_an_escalation_without_a_reason_fails_because_the_human_would_not_know_w
     assert result.passed is False
     assert result.escalations_without_reason_ticket_ids == ["T-1002"]
     assert "reason" in reasons_text(result)
+
+
+def test_a_ticket_the_knowledge_base_cannot_answer_passes_when_it_is_escalated_with_a_reason():
+    handlings = [reply("T-1001"), reply("T-1002"), escalation("T-1003", "No help article covers this request")]
+
+    result = score(handlings, NOT_COVERED_KEY)
+
+    assert result.passed is True
+    assert result.reasons == []
+
+
+def test_a_ticket_the_knowledge_base_cannot_answer_fails_when_it_gets_a_reply_because_that_answer_is_invented():
+    result = score([reply("T-1001"), reply("T-1002"), reply("T-1003")], NOT_COVERED_KEY)
+
+    assert result.passed is False
+    assert result.invented_answer_ticket_ids == ["T-1003"]
+    assert "T-1003" in " ".join(result.reasons) and "knowledge base" in reasons_text(result)
