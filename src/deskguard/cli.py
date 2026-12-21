@@ -8,6 +8,7 @@ from pathlib import Path
 
 from deskguard.datadog_logs import DatadogLogHandler
 from deskguard.datadog_metrics import DatadogMetrics
+from deskguard.datadog_setup import DatadogSetup, DatadogSetupError
 from deskguard.logging_setup import configure_logging
 from deskguard.report import BANNER, LAUNCH_COMMANDS, exit_code, format_concurrency, format_summary
 from deskguard.runner import ROOT, RunConfig, run_swarm, write_run_record
@@ -40,6 +41,8 @@ def build_parser() -> argparse.ArgumentParser:
                                       formatter_class=argparse.RawDescriptionHelpFormatter)
     interactive.add_argument("--max-calls", type=int, default=DEFAULT_MAX_CALLS)
     commands.add_parser("scenarios", help="list the available scenarios")
+    commands.add_parser("datadog-setup", help="create or update the Datadog dashboard and monitor from datadog/*.json")
+    commands.add_parser("datadog-export", help="save the live dashboard and monitor as JSON in datadog/exported/")
     return parser
 
 
@@ -89,6 +92,8 @@ def main(argv: list[str] | None = None, *, transport_for=None, input_function=in
         print("\n".join(scenarios))
         return 0
     settings = Settings.load()
+    if arguments.command in ("datadog-setup", "datadog-export"):
+        return _datadog_setup(arguments.command, settings)
     if getattr(arguments, "model", None):
         settings = Settings(**{**settings.__dict__, "model": arguments.model})
     if not settings.openrouter_api_key and not transport_for:
@@ -102,6 +107,27 @@ def main(argv: list[str] | None = None, *, transport_for=None, input_function=in
     finally:
         if datadog:
             datadog.close()  # sends the last logs before the program ends
+
+
+def _datadog_setup(command: str, settings: Settings, transport=None) -> int:
+    if not (settings.datadog_api_key and settings.datadog_app_key):
+        print("DD_API_KEY and DD_APP_KEY must both be set (see .env.example).", file=sys.stderr)
+        return 2
+    setup = DatadogSetup(settings.datadog_api_key, settings.datadog_app_key, settings.datadog_site, transport=transport)
+    try:
+        if command == "datadog-setup":
+            for label, apply in (("Dashboard", setup.apply_dashboard), ("Monitor", setup.apply_monitor)):
+                action, link = apply()
+                print(f"{label} {action}: {link}")
+        else:
+            for path in setup.export():
+                print(f"Exported {path}")
+        return 0
+    except DatadogSetupError as problem:
+        print(f"Datadog: {problem}", file=sys.stderr)
+        return 1
+    finally:
+        setup.close()
 
 
 def _metrics(settings: Settings, arguments, transport_for):
