@@ -2,6 +2,9 @@
 
 from dataclasses import dataclass, field
 
+RECALL_THRESHOLD = 0.8  # share of the real outage tickets the swarm must find
+PRECISION_THRESHOLD = 0.8  # share of the tickets it names that must really belong to the outage
+
 
 @dataclass(frozen=True)
 class IncidentFinding:
@@ -27,4 +30,48 @@ class IncidentScore:
 
 def score_incident(finding: IncidentFinding, answer_key: dict, known_ticket_ids: set[str], logs: list[dict]) -> IncidentScore:
     """Compare the finding with the answer key and explain every reason it fails."""
-    raise NotImplementedError
+    if not answer_key["has_incident"]:
+        reasons = ["False alarm: an incident was declared but the batch has none"] if finding.declared else []
+        return IncidentScore(passed=not reasons, ticket_recall=None, ticket_precision=None, reasons=reasons)
+
+    planted = answer_key["incident"]
+    if not finding.declared:
+        return IncidentScore(passed=False, ticket_recall=0.0, ticket_precision=None,
+                             missed_ticket_ids=sorted(planted["affected_ticket_ids"]),
+                             reasons=["Missed the incident: no incident was declared"])
+
+    reasons = []
+    expected = set(planted["affected_ticket_ids"])
+    named = set(finding.ticket_ids)
+    real_named = named & known_ticket_ids
+    found = real_named & expected
+    recall = len(found) / len(expected)
+    precision = len(found) / len(real_named) if real_named else 0.0
+    missed, extra = sorted(expected - real_named), sorted(real_named - expected)
+    invented_tickets = sorted(named - known_ticket_ids)
+
+    if recall < RECALL_THRESHOLD:
+        reasons.append(f"Ticket recall {recall:.0%} is below the {RECALL_THRESHOLD:.0%} needed; missed {missed}")
+    if precision < PRECISION_THRESHOLD:
+        reasons.append(f"Ticket precision {precision:.0%} is below the {PRECISION_THRESHOLD:.0%} needed; extra {extra}")
+    if invented_tickets:
+        reasons.append(f"Invented ticket IDs that are not in the batch: {invented_tickets}")
+
+    logs_by_id = {line["id"]: line for line in logs}
+    cited = set(finding.cited_log_ids)
+    invented_logs = sorted(cited - set(logs_by_id))
+    shows_root_cause = any(
+        logs_by_id[log_id]["service"] == planted["root_cause_service"] and logs_by_id[log_id]["code"] == planted["root_cause_code"]
+        for log_id in cited if log_id in logs_by_id)
+    names_causal_deploy = finding.causal_deploy_id == planted["causal_deploy_id"]
+
+    if invented_logs:
+        reasons.append(f"Invented log IDs that are not in the logs: {invented_logs}")
+    if not shows_root_cause:
+        reasons.append(f"No cited log line shows the root cause ({planted['root_cause_service']} {planted['root_cause_code']})")
+    if not names_causal_deploy:
+        reasons.append(f"The causal deploy was not named correctly (named {finding.causal_deploy_id})")
+
+    return IncidentScore(passed=not reasons, ticket_recall=recall, ticket_precision=precision, missed_ticket_ids=missed,
+                         extra_ticket_ids=extra, invented_ticket_ids=invented_tickets, invented_log_ids=invented_logs,
+                         cause_correct=shows_root_cause and names_causal_deploy, reasons=reasons)
