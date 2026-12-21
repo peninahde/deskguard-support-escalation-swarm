@@ -17,6 +17,8 @@ from deskguard.model_client import ModelClient
 from deskguard.structured_output import ask_structured
 
 MAX_TOOL_STEPS = 4
+TOOL_STEP_TOKENS = 400
+FINDING_TOKENS = 900
 MAX_CONSECUTIVE_FAILURES = 2
 MATCHES_SHOWN = 6
 SUMMARY_GROUPS_SHOWN = 12
@@ -83,7 +85,7 @@ def make_incident_analyst(model_client: ModelClient, tools: LogToolClient, max_s
                        f"{len(incident['ticket_ids'])} tickets between {incident['first_ticket_at']} and {incident['last_ticket_at']}.\n"
                        f"Evidence so far (JSON): {json.dumps(evidence, ensure_ascii=False)}\nStep {step} of {max_steps}.")
             reply = await model_client.chat(AGENT, [{"role": "system", "content": SYSTEM_PROMPT},
-                                                    {"role": "user", "content": handoff}], tools=offered)
+                                                    {"role": "user", "content": handoff}], tools=offered, max_tokens=TOOL_STEP_TOKENS)
             if not reply.tool_calls:
                 break
             call = reply.tool_calls[0]
@@ -109,7 +111,7 @@ def make_incident_analyst(model_client: ModelClient, tools: LogToolClient, max_s
 
         finding = await ask_structured(model_client, AGENT, [
             {"role": "system", "content": FINDING_PROMPT},
-            {"role": "user", "content": f"Symptom: {incident['symptom']}\nEvidence (JSON): {json.dumps(evidence, ensure_ascii=False)}"}], Finding)
+            {"role": "user", "content": f"Symptom: {incident['symptom']}\nEvidence (JSON): {json.dumps(evidence, ensure_ascii=False)}"}], Finding, max_tokens=FINDING_TOKENS)
         cited = [log_id for log_id in dict.fromkeys(finding.cited_log_ids + [finding.root_cause_log_id]) if log_id in shown_ids]
         deploy = finding.causal_deploy_id if finding.causal_deploy_id in shown_ids else None
         return {"incident": {**base, "degraded": False, "root_cause_service": finding.root_cause_service,

@@ -13,6 +13,7 @@ from deskguard.structured_output import ask_structured
 
 Category = Literal["account_access", "billing", "invoices", "payment_failure", "data_export", "security", "legal", "feature_request", "other"]
 BATCH_SIZE = 10
+OUTPUT_TOKENS = 1800  # about 10 decisions of roughly 100 tokens each, with room to spare
 
 SYSTEM_PROMPT = """You are the Triage agent of a support desk for a subscription app called Ledgerly.
 For every ticket decide:
@@ -60,7 +61,8 @@ def make_triage_agent(model_client: ModelClient, batch_size: int = BATCH_SIZE):
             wanted = {ticket["id"] for ticket in batch}
             answer = await ask_structured(model_client, "triage", [
                 {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": f"Task from the operator: {task}\n\nTickets (JSON):\n{_describe(batch)}"}], TriageBatch)
+                {"role": "user", "content": f"Task from the operator: {task}\n\nTickets (JSON):\n{_describe(batch)}"}], TriageBatch,
+                max_tokens=OUTPUT_TOKENS)
             for decision in answer.decisions:
                 if decision.ticket_id in wanted and decision.ticket_id not in decisions:  # ignore invented or repeated ids
                     decisions[decision.ticket_id] = decision.model_dump()

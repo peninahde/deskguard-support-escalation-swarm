@@ -14,6 +14,7 @@ from deskguard.model_client import ModelClient
 from deskguard.structured_output import ask_structured
 
 MIN_AFFECTED_TICKETS = 3
+OUTPUT_TOKENS = 1800  # a list of affected ticket ids can be long
 MAX_TICKETS_SHOWN_PER_CLUSTER = 40
 BODY_PREVIEW_CHARS = 200
 
@@ -83,7 +84,7 @@ def make_pattern_detector(model_client: ModelClient, window_minutes: int = 60, m
         decision = await ask_structured(model_client, "pattern_detector", [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": f"Task from the operator: {task}\n\nBursts (JSON):\n{_describe(clusters, tickets, state.get('triage', {}))}"}],
-            PatternDecision)
+            PatternDecision, max_tokens=OUTPUT_TOKENS)
 
         accepted, rejected, judged = [], [], set()
         for group in decision.incidents:
@@ -133,7 +134,7 @@ async def _add_stragglers(model_client: ModelClient, accepted: list, tickets: di
              for c in candidates[:MAX_TICKETS_SHOWN_PER_CLUSTER]]
     answer = await ask_structured(model_client, "pattern_detector", [
         {"role": "system", "content": STRAGGLER_PROMPT.format(symptoms=symptoms)},
-        {"role": "user", "content": f"Tickets that arrived during the incident (JSON):\n{json.dumps(shown, ensure_ascii=False)}"}], StragglerDecision)
+        {"role": "user", "content": f"Tickets that arrived during the incident (JSON):\n{json.dumps(shown, ensure_ascii=False)}"}], StragglerDecision, max_tokens=OUTPUT_TOKENS)
     offered = {item["ticket_id"] for item in shown}
     extra = sorted({i for i in answer.same_failure_ticket_ids if i in offered})
     if extra:

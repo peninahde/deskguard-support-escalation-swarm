@@ -20,6 +20,7 @@ from deskguard.policy_checker import Rule
 from deskguard.structured_output import ask_structured
 
 BATCH_SIZE = 5
+OUTPUT_TOKENS = 2000  # five drafts of up to about 100 words each
 AGENT = "drafter"
 FLAWED_SENTENCE = " We will give you a full refund of $50 right away."
 FLAW_LABEL = "TEST: this draft was deliberately made flawed (refund promise) to show the Critic catches it and the Drafter revises it"
@@ -94,7 +95,7 @@ def make_drafter(model_client: ModelClient, rules: list[Rule], batch_size: int =
             answer = await ask_structured(model_client, AGENT, [
                 {"role": "system", "content": SYSTEM_PROMPT.format(rules=_rules_text(rules))},
                 {"role": "user", "content": f"Tickets to draft (JSON):\n{json.dumps([item for item, _, _ in batch], ensure_ascii=False)}"}],
-                DraftBatch)
+                DraftBatch, max_tokens=OUTPUT_TOKENS)
             written = {draft.ticket_id: draft.text.strip() for draft in answer.drafts}
             for item, mode, basis in batch:
                 text = written.get(item["ticket_id"], "")

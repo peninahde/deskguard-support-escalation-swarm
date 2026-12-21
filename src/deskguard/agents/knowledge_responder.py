@@ -14,6 +14,7 @@ from deskguard.model_client import ModelClient
 from deskguard.structured_output import ask_structured
 
 BATCH_SIZE = 5
+OUTPUT_TOKENS = 1800
 
 SYSTEM_PROMPT = """You are the Knowledge Responder of a support desk. For each ticket you are given candidate help articles.
 Decide how well the articles answer THIS customer's actual question:
@@ -66,7 +67,7 @@ def make_knowledge_responder(model_client: ModelClient, index: KbIndex, batch_si
             answer = await ask_structured(model_client, "knowledge_responder", [
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": f"Tickets with candidate articles (JSON):\n{json.dumps(payload, ensure_ascii=False)}"}],
-                KnowledgeBatch)
+                KnowledgeBatch, max_tokens=OUTPUT_TOKENS)
             for result in answer.results:
                 if result.ticket_id not in batch_ids or result.ticket_id in notes:
                     continue

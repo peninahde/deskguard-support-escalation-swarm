@@ -16,6 +16,7 @@ from deskguard.policy_checker import Rule, check_reply
 from deskguard.structured_output import ask_structured
 
 BATCH_SIZE = 5
+OUTPUT_TOKENS = 1200
 AGENT = "critic"
 
 SYSTEM_PROMPT = """You are the Critic of a support desk. You review draft customer replies written by a colleague.
@@ -80,7 +81,7 @@ def make_critic(model_client: ModelClient, rules: list[Rule], batch_size: int = 
                 items.append(item)
             answer = await ask_structured(model_client, AGENT, [
                 {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": f"Drafts to review (JSON):\n{json.dumps(items, ensure_ascii=False)}"}], ReviewBatch)
+                {"role": "user", "content": f"Drafts to review (JSON):\n{json.dumps(items, ensure_ascii=False)}"}], ReviewBatch, max_tokens=OUTPUT_TOKENS)
             for review in answer.reviews:
                 if review.ticket_id in batch:
                     reviewed.add(review.ticket_id)
