@@ -4,7 +4,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-DEFAULT_MODEL = "anthropic/claude-haiku-5.5"
+DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash-1214"
 DEFAULT_MAX_CALLS = 60
 
 
