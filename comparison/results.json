@@ -7,14 +7,14 @@
     "reason": "Incident and cause found correctly",
     "model_calls": 6,
     "call_limit": 60,
-    "seconds": 9.5,
-    "prompt_tokens": 12521,
-    "completion_tokens": 1220,
-    "cost": 0.001862,
+    "seconds": 7.51,
+    "prompt_tokens": 9682,
+    "completion_tokens": 1070,
+    "cost": 0.000864,
     "handoff": {
       "from_agent": "pattern_detector",
       "to_agent": "incident_analyst",
-      "discovered": "I1: Customers attempting to pay (renewals, upgrades, invoices via the hosted pay link) see payment hang on a spinner, time out, or fail with a generic error, and some report pending or duplicate charges.",
+      "discovered": "I1: Customers cannot complete card payments: the payment step hangs or times out, shows generic errors, leaves renewals pending, and some attempts appear as duplicate pending charges.",
       "info": {
         "ticket_ids": [
           "T-1012",
@@ -37,8 +37,8 @@
         "arguments": {
           "level": "ERROR",
           "start": "2026-03-12T08:30:00Z",
-          "end": "2026-03-12T10:45:00Z",
-          "limit": 50
+          "end": "2026-03-12T10:00:00Z",
+          "limit": 30
         },
         "ok": true,
         "error": null
@@ -47,8 +47,8 @@
         "caller": "incident_analyst",
         "tool": "list_service_deploys",
         "arguments": {
-          "start": "2026-03-12T08:00:00Z",
-          "end": "2026-03-12T09:16:00Z"
+          "start": "2026-03-12T07:00:00Z",
+          "end": "2026-03-12T10:00:00Z"
         },
         "ok": true,
         "error": null
@@ -57,10 +57,26 @@
         "caller": "incident_analyst",
         "tool": "search_service_logs",
         "arguments": {
-          "start": "2026-03-12T08:30:00Z",
-          "end": "2026-03-12T09:15:02Z",
+          "code": null,
+          "end": "2026-03-12T09:20:00Z",
           "level": "ERROR",
-          "limit": 20
+          "limit": 10,
+          "service": "payments-service",
+          "start": "2026-03-12T08:30:00Z",
+          "text": null
+        },
+        "ok": true,
+        "error": null
+      },
+      {
+        "caller": "incident_analyst",
+        "tool": "search_service_logs",
+        "arguments": {
+          "service": "checkout-service",
+          "level": "ERROR",
+          "start": "2026-03-12T09:14:00Z",
+          "end": "2026-03-12T09:16:00Z",
+          "limit": 10
         },
         "ok": true,
         "error": null
@@ -77,7 +93,123 @@
         "T-1022",
         "T-1024"
       ],
-      "symptom": "Customers attempting to pay (renewals, upgrades, invoices via the hosted pay link) see payment hang on a spinner, time out, or fail with a generic error, and some report pending or duplicate charges.",
+      "symptom": "Customers cannot complete card payments: the payment step hangs or times out, shows generic errors, leaves renewals pending, and some attempts appear as duplicate pending charges.",
+      "root_cause_service": "checkout-service",
+      "root_cause_code": "PAYMENT_GATEWAY_TIMEOUT",
+      "causal_deploy_id": "d-2005",
+      "cited_log_ids": [
+        "L-000134",
+        "L-000135",
+        "L-000136"
+      ]
+    },
+    "check": {
+      "passed": true,
+      "ticket_recall": 0.8888888888888888,
+      "ticket_precision": 1.0,
+      "missed_ticket_ids": [
+        "T-1013"
+      ],
+      "extra_ticket_ids": [],
+      "invented_log_ids": [],
+      "cause_correct": true,
+      "reasons": []
+    },
+    "run_id": "2ef9096446ad",
+    "trace_url": "https://cloud.langfuse.com/project/cmxup39aw07yuad0e87q7gs3m/traces/e253c4f325cb9b4dd96d3029eacd4b0f"
+  },
+  {
+    "framework": "crewai",
+    "scenario": "payment_outage",
+    "success": true,
+    "status": "completed",
+    "reason": "Incident and cause found correctly",
+    "model_calls": 6,
+    "call_limit": 60,
+    "seconds": 13.88,
+    "prompt_tokens": 15389,
+    "completion_tokens": 3500,
+    "cost": 0.000612,
+    "handoff": {
+      "from_agent": "finder",
+      "to_agent": "investigator",
+      "discovered": "Customers cannot complete payments: the payment step hangs or times out and returns a generic error, and some customers see duplicate pending charges after retrying.",
+      "info": {
+        "ticket_ids": [
+          "T-1012",
+          "T-1014",
+          "T-1015",
+          "T-1017",
+          "T-1018",
+          "T-1020",
+          "T-1022",
+          "T-1024"
+        ],
+        "first_ticket_at": "2026-03-12T09:21:00Z",
+        "last_ticket_at": "2026-03-12T10:38:00Z"
+      }
+    },
+    "tool_calls": [
+      {
+        "caller": "investigator",
+        "tool": "search_service_logs",
+        "arguments": {
+          "level": "ERROR",
+          "start": "2026-03-12T08:30:00Z",
+          "end": "2026-03-12T10:45:00Z",
+          "limit": 50
+        },
+        "ok": true,
+        "error": null
+      },
+      {
+        "caller": "investigator",
+        "tool": "search_service_logs",
+        "arguments": {
+          "level": "ERROR",
+          "start": "2026-03-12T06:00:00Z",
+          "end": "2026-03-12T09:15:02Z",
+          "limit": 20
+        },
+        "ok": true,
+        "error": null
+      },
+      {
+        "caller": "investigator",
+        "tool": "list_service_deploys",
+        "arguments": {
+          "start": "2026-03-12T06:00:00Z",
+          "end": "2026-03-12T09:30:00Z"
+        },
+        "ok": true,
+        "error": null
+      },
+      {
+        "caller": "investigator",
+        "tool": "search_service_logs",
+        "arguments": {
+          "service": "checkout-service",
+          "level": "ERROR",
+          "start": "2026-03-12T09:00:00Z",
+          "end": "2026-03-12T09:20:00Z",
+          "limit": 10
+        },
+        "ok": true,
+        "error": null
+      }
+    ],
+    "finding": {
+      "ticket_ids": [
+        "T-1012",
+        "T-1014",
+        "T-1015",
+        "T-1017",
+        "T-1018",
+        "T-1020",
+        "T-1022",
+        "T-1024"
+      ],
+      "symptom": "Customers cannot complete payments: the payment step hangs or times out and returns a generic error, and some customers see duplicate pending charges after retrying.",
       "root_cause_service": "checkout-service",
       "root_cause_code": "PAYMENT_GATEWAY_TIMEOUT",
       "causal_deploy_id": "d-2005",
@@ -100,116 +232,8 @@
       "cause_correct": true,
       "reasons": []
     },
-    "run_id": "a575806d9621",
-    "trace_url": "https://cloud.langfuse.com/project/cmxup39aw07yuad0e87q7gs3m/traces/8ad85fa1e1c6bc81569b0116725ff713"
-  },
-  {
-    "framework": "crewai",
-    "scenario": "payment_outage",
-    "success": true,
-    "status": "completed",
-    "reason": "Incident and cause found correctly",
-    "model_calls": 5,
-    "call_limit": 60,
-    "seconds": 13.41,
-    "prompt_tokens": 16816,
-    "completion_tokens": 2711,
-    "cost": 0.003037,
-    "handoff": {
-      "from_agent": "finder",
-      "to_agent": "investigator",
-      "discovered": "Customers attempting to pay (renewals, plan upgrades, invoice payment links) see payment attempts hang on a spinner, time out, or fail with a generic error across several cards and browsers; some report duplicate pending charges and renewals stuck in 'payment pending'.",
-      "info": {
-        "ticket_ids": [
-          "T-1012",
-          "T-1014",
-          "T-1015",
-          "T-1017",
-          "T-1018",
-          "T-1020",
-          "T-1022",
-          "T-1024"
-        ],
-        "first_ticket_at": "2026-03-12T09:21:00Z",
-        "last_ticket_at": "2026-03-12T10:38:00Z"
-      }
-    },
-    "tool_calls": [
-      {
-        "caller": "investigator",
-        "tool": "search_service_logs",
-        "arguments": {
-          "level": "ERROR",
-          "start": "2026-03-12T08:30:00Z",
-          "end": "2026-03-12T11:00:00Z",
-          "limit": 50
-        },
-        "ok": true,
-        "error": null
-      },
-      {
-        "caller": "investigator",
-        "tool": "list_service_deploys",
-        "arguments": {
-          "start": "2026-03-12T08:00:00Z",
-          "end": "2026-03-12T09:30:00Z"
-        },
-        "ok": true,
-        "error": null
-      },
-      {
-        "caller": "investigator",
-        "tool": "search_service_logs",
-        "arguments": {
-          "service": "checkout-service",
-          "level": "ERROR",
-          "code": "PAYMENT_GATEWAY_TIMEOUT",
-          "start": "2026-03-12T09:00:00Z",
-          "end": "2026-03-12T09:20:00Z",
-          "limit": 5
-        },
-        "ok": true,
-        "error": null
-      }
-    ],
-    "finding": {
-      "ticket_ids": [
-        "T-1012",
-        "T-1014",
-        "T-1015",
-        "T-1017",
-        "T-1018",
-        "T-1020",
-        "T-1022",
-        "T-1024"
-      ],
-      "symptom": "Customers attempting to pay (renewals, plan upgrades, invoice payment links) see payment attempts hang on a spinner, time out, or fail with a generic error across several cards and browsers; some report duplicate pending charges and renewals stuck in 'payment pending'.",
-      "root_cause_service": "checkout-service",
-      "root_cause_code": "PAYMENT_GATEWAY_TIMEOUT",
-      "causal_deploy_id": "d-2005",
-      "cited_log_ids": [
-        "L-000134",
-        "L-000135",
-        "L-000136",
-        "L-000140",
-        "L-000147",
-        "L-000148"
-      ]
-    },
-    "check": {
-      "passed": true,
-      "ticket_recall": 0.8888888888888888,
-      "ticket_precision": 1.0,
-      "missed_ticket_ids": [
-        "T-1013"
-      ],
-      "extra_ticket_ids": [],
-      "invented_log_ids": [],
-      "cause_correct": true,
-      "reasons": []
-    },
-    "run_id": "e615e640245f",
-    "trace_url": "https://cloud.langfuse.com/project/cmxup39aw07yuad0e87q7gs3m/traces/0bdc8694bfc1807d0fc07b7d98086144"
+    "run_id": "840077220206",
+    "trace_url": "https://cloud.langfuse.com/project/cmxup39aw07yuad0e87q7gs3m/traces/56b0c255da578b743f1e91d2ec0f4a4b"
   },
   {
     "framework": "langgraph",
@@ -219,14 +243,14 @@
     "reason": "Incident and cause found correctly",
     "model_calls": 6,
     "call_limit": 60,
-    "seconds": 8.27,
-    "prompt_tokens": 13014,
-    "completion_tokens": 1159,
-    "cost": 0.001881,
+    "seconds": 6.65,
+    "prompt_tokens": 10085,
+    "completion_tokens": 830,
+    "cost": 0.000944,
     "handoff": {
       "from_agent": "pattern_detector",
       "to_agent": "incident_analyst",
-      "discovered": "I1: Customers sign in successfully or try to, but are then bounced back to the login page, shown 'session is invalid' or '401 Unauthorized' errors, or signed out repeatedly within seconds. SSO users are also sent back to the sign-in screen. Password resets do not fix it.",
+      "discovered": "I1: Users are repeatedly bounced back to the sign-in screen or logged out right after signing in, and land on 401 Unauthorized or 'session invalid' errors.",
       "info": {
         "ticket_ids": [
           "T-2007",
@@ -247,9 +271,9 @@
         "tool": "search_service_logs",
         "arguments": {
           "level": "ERROR",
-          "start": "2026-03-16T08:00:00Z",
-          "end": "2026-03-16T09:30:00Z",
-          "limit": 50
+          "start": "2026-03-16T07:50:00Z",
+          "end": "2026-03-16T09:40:00Z",
+          "limit": 30
         },
         "ok": true,
         "error": null
@@ -258,8 +282,8 @@
         "caller": "incident_analyst",
         "tool": "list_service_deploys",
         "arguments": {
-          "start": "2026-03-16T07:00:00Z",
-          "end": "2026-03-16T08:03:00Z"
+          "start": "2026-03-16T06:00:00Z",
+          "end": "2026-03-16T09:00:00Z"
         },
         "ok": true,
         "error": null
@@ -269,9 +293,22 @@
         "tool": "search_service_logs",
         "arguments": {
           "service": "auth-service",
-          "text": "kid=2026-03-b",
+          "level": "ERROR",
+          "code": "TOKEN_SIGNATURE_INVALID",
           "start": "2026-03-16T08:00:00Z",
           "end": "2026-03-16T08:05:00Z",
+          "limit": 10
+        },
+        "ok": true,
+        "error": null
+      },
+      {
+        "caller": "incident_analyst",
+        "tool": "search_service_logs",
+        "arguments": {
+          "level": "ERROR",
+          "start": "2026-03-16T07:55:00Z",
+          "end": "2026-03-16T08:03:00Z",
           "limit": 10
         },
         "ok": true,
@@ -288,16 +325,14 @@
         "T-2014",
         "T-2017"
       ],
-      "symptom": "Customers sign in successfully or try to, but are then bounced back to the login page, shown 'session is invalid' or '401 Unauthorized' errors, or signed out repeatedly within seconds. SSO users are also sent back to the sign-in screen. Password resets do not fix it.",
+      "symptom": "Users are repeatedly bounced back to the sign-in screen or logged out right after signing in, and land on 401 Unauthorized or 'session invalid' errors.",
       "root_cause_service": "auth-service",
       "root_cause_code": "TOKEN_SIGNATURE_INVALID",
       "causal_deploy_id": "d-4004",
       "cited_log_ids": [
         "L-000097",
         "L-000098",
-        "L-000099",
-        "L-000102",
-        "L-000103"
+        "L-000099"
       ]
     },
     "check": {
@@ -312,8 +347,8 @@
       "cause_correct": true,
       "reasons": []
     },
-    "run_id": "45db61a3c951",
-    "trace_url": "https://cloud.langfuse.com/project/cmxup39aw07yuad0e87q7gs3m/traces/14685d010939c2b1bce7307ca8d8bf1f"
+    "run_id": "c5ef769904b4",
+    "trace_url": "https://cloud.langfuse.com/project/cmxup39aw07yuad0e87q7gs3m/traces/648c8995735e4d87a931397a69e76012"
   },
   {
     "framework": "crewai",
@@ -323,14 +358,14 @@
     "reason": "Incident and cause found correctly",
     "model_calls": 5,
     "call_limit": 60,
-    "seconds": 10.09,
-    "prompt_tokens": 15501,
-    "completion_tokens": 1727,
-    "cost": 0.002414,
+    "seconds": 9.48,
+    "prompt_tokens": 10966,
+    "completion_tokens": 2320,
+    "cost": 0.000518,
     "handoff": {
       "from_agent": "finder",
       "to_agent": "investigator",
-      "discovered": "Customers are repeatedly sent back to the sign-in page after entering valid credentials, see 'session is invalid', 401 Unauthorized errors, or being logged out every few seconds; SSO users are also bounced back to sign-in. Password resets do not resolve it.",
+      "discovered": "Customers are repeatedly bounced back to the sign-in screen or logged out immediately after signing in, with session-invalid and 401 Unauthorized errors.",
       "info": {
         "ticket_ids": [
           "T-2007",
@@ -362,9 +397,8 @@
         "caller": "investigator",
         "tool": "list_service_deploys",
         "arguments": {
-          "service": "auth-service",
           "start": "2026-03-16T06:00:00Z",
-          "end": "2026-03-16T08:03:00Z"
+          "end": "2026-03-16T08:10:00Z"
         },
         "ok": true,
         "error": null
@@ -373,10 +407,11 @@
         "caller": "investigator",
         "tool": "search_service_logs",
         "arguments": {
-          "level": "ERROR",
-          "start": "2026-03-16T07:00:00Z",
-          "end": "2026-03-16T08:02:41Z",
-          "limit": 50
+          "service": "auth-service",
+          "code": "TOKEN_SIGNATURE_INVALID",
+          "start": "2026-03-16T08:00:00Z",
+          "end": "2026-03-16T08:05:00Z",
+          "limit": 5
         },
         "ok": true,
         "error": null
@@ -392,7 +427,7 @@
         "T-2014",
         "T-2017"
       ],
-      "symptom": "Customers are repeatedly sent back to the sign-in page after entering valid credentials, see 'session is invalid', 401 Unauthorized errors, or being logged out every few seconds; SSO users are also bounced back to sign-in. Password resets do not resolve it.",
+      "symptom": "Customers are repeatedly bounced back to the sign-in screen or logged out immediately after signing in, with session-invalid and 401 Unauthorized errors.",
       "root_cause_service": "auth-service",
       "root_cause_code": "TOKEN_SIGNATURE_INVALID",
       "causal_deploy_id": "d-4004",
@@ -400,7 +435,7 @@
         "L-000097",
         "L-000098",
         "L-000099",
-        "L-000100"
+        "L-000102"
       ]
     },
     "check": {
@@ -415,8 +450,8 @@
       "cause_correct": true,
       "reasons": []
     },
-    "run_id": "584f579d53d4",
-    "trace_url": "https://cloud.langfuse.com/project/cmxup39aw07yuad0e87q7gs3m/traces/6f8cecef3663ce8d8ad3a5d70c11b507"
+    "run_id": "1becf1a4cbfe",
+    "trace_url": "https://cloud.langfuse.com/project/cmxup39aw07yuad0e87q7gs3m/traces/3c9ba425201e95e26da5dda46f159da6"
   },
   {
     "framework": "langgraph",
@@ -426,14 +461,14 @@
     "reason": "Incident and cause found correctly",
     "model_calls": 6,
     "call_limit": 60,
-    "seconds": 8.84,
-    "prompt_tokens": 12849,
-    "completion_tokens": 1187,
-    "cost": 0.001878,
+    "seconds": 6.36,
+    "prompt_tokens": 9646,
+    "completion_tokens": 719,
+    "cost": 0.000894,
     "handoff": {
       "from_agent": "pattern_detector",
       "to_agent": "incident_analyst",
-      "discovered": "I1: Customers cannot load or download their invoices: the invoice stays on 'Generating', downloaded PDFs are 0 KB or fail to open, the 'Could not render invoice' error appears, the invoices page times out, and invoice emails arrive without the PDF attached.",
+      "discovered": "I1: Invoice PDFs fail to generate or load: invoices stuck on 'Generating', pages time out, downloads are empty, and invoice emails arrive without a PDF attachment.",
       "info": {
         "ticket_ids": [
           "T-3010",
@@ -454,9 +489,9 @@
         "tool": "search_service_logs",
         "arguments": {
           "level": "ERROR",
-          "start": "2026-03-19T10:00:00Z",
-          "end": "2026-03-19T11:10:00Z",
-          "limit": 50
+          "start": "2026-03-19T09:30:00Z",
+          "end": "2026-03-19T11:30:00Z",
+          "limit": 30
         },
         "ok": true,
         "error": null
@@ -465,8 +500,8 @@
         "caller": "incident_analyst",
         "tool": "list_service_deploys",
         "arguments": {
-          "start": "2026-03-19T09:00:00Z",
-          "end": "2026-03-19T10:10:00Z"
+          "start": "2026-03-19T08:00:00Z",
+          "end": "2026-03-19T11:30:00Z"
         },
         "ok": true,
         "error": null
@@ -477,9 +512,10 @@
         "arguments": {
           "service": "billing-api",
           "level": "ERROR",
+          "code": "PDF_RENDER_OOM",
           "start": "2026-03-19T09:30:00Z",
-          "end": "2026-03-19T10:05:00Z",
-          "limit": 10
+          "end": "2026-03-19T10:06:00Z",
+          "limit": 5
         },
         "ok": true,
         "error": null
@@ -495,14 +531,16 @@
         "T-3017",
         "T-3018"
       ],
-      "symptom": "Customers cannot load or download their invoices: the invoice stays on 'Generating', downloaded PDFs are 0 KB or fail to open, the 'Could not render invoice' error appears, the invoices page times out, and invoice emails arrive without the PDF attached.",
+      "symptom": "Invoice PDFs fail to generate or load: invoices stuck on 'Generating', pages time out, downloads are empty, and invoice emails arrive without a PDF attachment.",
       "root_cause_service": "billing-api",
       "root_cause_code": "PDF_RENDER_OOM",
       "causal_deploy_id": "d-6005",
       "cited_log_ids": [
         "L-000173",
         "L-000174",
-        "L-000176"
+        "L-000176",
+        "L-000179",
+        "L-000180"
       ]
     },
     "check": {
@@ -517,8 +555,8 @@
       "cause_correct": true,
       "reasons": []
     },
-    "run_id": "175896879cc3",
-    "trace_url": "https://cloud.langfuse.com/project/cmxup39aw07yuad0e87q7gs3m/traces/f02b115ca5ef14d6a16073d7badb02d0"
+    "run_id": "be5e8b49b8d7",
+    "trace_url": "https://cloud.langfuse.com/project/cmxup39aw07yuad0e87q7gs3m/traces/f5802ee0032c4bff310ed61feccb5894"
   },
   {
     "framework": "crewai",
@@ -526,16 +564,16 @@
     "success": true,
     "status": "completed",
     "reason": "Incident and cause found correctly",
-    "model_calls": 5,
+    "model_calls": 6,
     "call_limit": 60,
-    "seconds": 13.29,
-    "prompt_tokens": 17161,
-    "completion_tokens": 2689,
-    "cost": 0.003061,
+    "seconds": 13.54,
+    "prompt_tokens": 15353,
+    "completion_tokens": 3391,
+    "cost": 0.000961,
     "handoff": {
       "from_agent": "finder",
       "to_agent": "investigator",
-      "discovered": "Customers cannot access or download invoices: invoice PDFs stay on 'Generating...', download as 0 KB or fail to render ('Could not render invoice'), the invoices page times out, and invoice emails arrive with no PDF attached.",
+      "discovered": "Invoice PDFs fail to generate or load: invoices stay on 'Generating...', downloaded PDFs are empty, invoice emails arrive without attachments, and the invoice page errors or times out.",
       "info": {
         "ticket_ids": [
           "T-3010",
@@ -567,10 +605,10 @@
         "caller": "investigator",
         "tool": "search_service_logs",
         "arguments": {
-          "service": "billing-api",
-          "start": "2026-03-19T09:00:00Z",
+          "level": "ERROR",
+          "start": "2026-03-19T08:00:00Z",
           "end": "2026-03-19T10:05:00Z",
-          "limit": 50
+          "limit": 20
         },
         "ok": true,
         "error": null
@@ -580,7 +618,20 @@
         "tool": "list_service_deploys",
         "arguments": {
           "start": "2026-03-19T08:00:00Z",
-          "end": "2026-03-19T10:05:00Z"
+          "end": "2026-03-19T10:30:00Z"
+        },
+        "ok": true,
+        "error": null
+      },
+      {
+        "caller": "investigator",
+        "tool": "search_service_logs",
+        "arguments": {
+          "service": "notifications-service",
+          "level": "ERROR",
+          "start": "2026-03-19T10:00:00Z",
+          "end": "2026-03-19T10:10:00Z",
+          "limit": 5
         },
         "ok": true,
         "error": null
@@ -596,7 +647,7 @@
         "T-3017",
         "T-3018"
       ],
-      "symptom": "Customers cannot access or download invoices: invoice PDFs stay on 'Generating...', download as 0 KB or fail to render ('Could not render invoice'), the invoices page times out, and invoice emails arrive with no PDF attached.",
+      "symptom": "Invoice PDFs fail to generate or load: invoices stay on 'Generating...', downloaded PDFs are empty, invoice emails arrive without attachments, and the invoice page errors or times out.",
       "root_cause_service": "billing-api",
       "root_cause_code": "PDF_RENDER_OOM",
       "causal_deploy_id": "d-6005",
@@ -604,7 +655,7 @@
         "L-000173",
         "L-000174",
         "L-000176",
-        "L-000179"
+        "L-000180"
       ]
     },
     "check": {
@@ -619,7 +670,7 @@
       "cause_correct": true,
       "reasons": []
     },
-    "run_id": "5639a119e845",
-    "trace_url": "https://cloud.langfuse.com/project/cmxup39aw07yuad0e87q7gs3m/traces/62eed2d6403f99804ca0149cb72d20bc"
+    "run_id": "9ca4bcc5a931",
+    "trace_url": "https://cloud.langfuse.com/project/cmxup39aw07yuad0e87q7gs3m/traces/f68208a29c879e51f4cdc8e9a2d40ff1"
   }
 ]
