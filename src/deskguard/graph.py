@@ -5,8 +5,8 @@
                                    yes: incident_analyst ┴─> findings_ready ┘          └─(needs revision)─> drafter
                                    no: ───────────────────────^
 
-Course method reused: LangGraph worker/evaluator loop with conditional edges, as in the course's sidekick (here the
-Critic evaluates the Drafter's replies and sends them back for revision, bounded by max_revisions)."""
+Worker/evaluator loop with conditional edges: the Critic evaluates the Drafter's replies and sends them back for
+revision, bounded by max_revisions."""
 
 import logging
 import operator

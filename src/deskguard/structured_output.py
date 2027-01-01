@@ -1,7 +1,6 @@
 """Asks a model for an answer that must fit a Pydantic model (a typed decision), with one counted repair attempt.
 
-Course method reused: Pydantic models as the typed output of each agent, as in the course's deep_research planner and
-sidekick evaluator (there via output_type / with_structured_output; here done over plain HTTP so the budget sees every call)."""
+Each agent's output is a Pydantic model. Requests go over plain HTTP so the call budget sees every one."""
 
 import json
 import re

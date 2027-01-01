@@ -1,8 +1,21 @@
 # DeskGuard: support escalation swarm
 
-DeskGuard is a command-line tool in which six agents handle a day of support tickets for a fictional app, Ledgerly. They triage the
-tickets, answer the ones the knowledge base covers, spot an outage hidden in the ticket stream, find its cause in the service logs
-through an MCP tool, write policy-checked replies, and review each other's work.
+**Six AI agents work through a day of support tickets and find the outage hidden among them.** They triage the tickets, answer the ones the knowledge base covers, trace the outage to its cause in the service logs, and write replies that must pass a policy check.
+
+[Watch the demo](https://drive.google.com/file/d/1RHC5rSgbwzrw19kq7JTLgJMOtNmCd2oJ/view)
+
+- **Success is checked by code, not by a model:** each run is scored against answer keys the agents can't see
+- **Built to fail safely:** call limits, and test modes that break the log tool or plant a flawed draft
+- **Two frameworks compared:** the same small workflow in LangGraph and CrewAI
+- **275 tests**, all offline
+
+| Outage finder, 3 scenarios | LangGraph | CrewAI |
+|---|---|---|
+| Outage found | 3 of 3 | 3 of 3 |
+| Time per run | 6.4 to 7.5 s | 9.5 to 13.9 s |
+| Tokens per run | 10,365 to 10,915 | 13,286 to 18,889 |
+
+One run per scenario, so treat the differences as indicative. All tickets and logs are synthetic, for a fictional app called Ledgerly.
 
 Task check: a run only counts as a success when it passes a check kept in the code (`policy_checker`, `incident_score`,
 `coverage_score`, `task_verdict`), judged against the answer keys in `evaluation/answer_keys/`.
